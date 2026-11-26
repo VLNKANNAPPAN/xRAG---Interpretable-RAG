@@ -1,0 +1,28 @@
+{
+  "method": "CUA in-app browser against real HTTP backend and Groq provider",
+  "checks_passed": [
+    "three-document upload",
+    "SHAP + LIME method selection",
+    "six-extra-call budget displayed",
+    "live answer and citation",
+    "signed SHAP and LIME source bars",
+    "baseline 0 and full context 1 displayed",
+    "SHAP reconstruction 1 and additivity error 0",
+    "LIME R-squared 0.9999 and residual 0.0041 displayed",
+    "eight actual source subsets and answers displayed",
+    "390px layout without horizontal overflow",
+    "zero browser runtime errors"
+  ],
+  "observed_support_source_shap": 1.0,
+  "observed_irrelevant_source_shap": [
+    0.0,
+    0.0
+  ],
+  "first_request_total_ms": 117843.55,
+  "first_request_retrieval_ms": 56272.46,
+  "explanation_ms": 57211.57,
+  "notes": [
+    "First cold request included embedding/model initialization and SHAP import/JIT overhead.",
+    "Explanation requests use a longer frontend timeout; extra generation remains opt-in and bounded."
+  ]
+}

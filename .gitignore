@@ -38,7 +38,7 @@ Thumbs.db
 rag_metadata.db
 
 # Embeddings & Models - Large binary files
-embeddings/
+/embeddings/
 *.faiss
 *.index
 rag_index.faiss
@@ -59,3 +59,11 @@ frontend/build/
 
 # Artifacts from brain
 .gemini/
+
+# Runtime and test caches
+/data/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.env.*
+!.env.example

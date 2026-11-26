@@ -1,0 +1,18 @@
+{
+  "vulnerabilities": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "dependencies": {
+    "prod": 113,
+    "dev": 118,
+    "optional": 29,
+    "peer": 2,
+    "peerOptional": 0,
+    "total": 232
+  }
+}

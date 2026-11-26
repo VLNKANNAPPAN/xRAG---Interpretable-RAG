@@ -1,0 +1,18 @@
+{
+  "checks": [
+    "workspace authentication",
+    "empty corpus refusal",
+    "atomic two-document upload",
+    "live grounded answer and citation",
+    "live unanswerable refusal",
+    "live agent document-list tool",
+    "live agent search tool",
+    "live optional source ablation",
+    "metadata persistence across store restart"
+  ],
+  "passed": 9,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "generation_model": "openai/gpt-oss-20b",
+  "duration_seconds": 34.9,
+  "scope": "TestClient exercises the real application and provider in an isolated store; browser/HTTP UI is checked separately."
+}

@@ -1,0 +1,17 @@
+{
+  "method": "CUA in-app browser against real local HTTP services",
+  "checks_passed": [
+    "workspace authentication input",
+    "TXT document upload",
+    "live answer: 18 annual leave days",
+    "source filename and evidence quote displayed",
+    "live agent list_documents selection and result",
+    "390px mobile layout without horizontal overflow",
+    "no browser console errors"
+  ],
+  "notes": [
+    "Initial external headless Edge launch failed in the sandbox; in-app browser was used successfully.",
+    "Visual check caught malformed Unicode punctuation; source corrected to plain punctuation."
+  ],
+  "runtime_error_count": 0
+}

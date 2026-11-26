@@ -1,0 +1,1278 @@
+{
+  "created_at_utc": "2026-11-26T15:45:57.724148+00:00",
+  "method": "shap.ExactExplainer and lime.lime_base.LimeBase over actual LLM coalition responses",
+  "generation_model": "openai/gpt-oss-20b",
+  "cases": [
+    {
+      "name": "support_and_irrelevant",
+      "question": "How many annual leave days does the current policy allow?",
+      "response": {
+        "answer": "The current policy allows employees 18 days of annual leave. [1]",
+        "refused": false,
+        "refusal_reasons": [],
+        "top_chunks": [
+          {
+            "id": "current:0",
+            "doc_id": "current",
+            "text": "Current approved policy: employees receive 18 days of annual leave.",
+            "metadata": {
+              "page": 1
+            },
+            "source": "current.txt",
+            "similarity": 0.8347952961921692
+          },
+          {
+            "id": "backup:0",
+            "doc_id": "backup",
+            "text": "Database backups run at 02:00 UTC.",
+            "metadata": {
+              "page": 1
+            },
+            "source": "backup.txt",
+            "similarity": 0.13310694694519043
+          },
+          {
+            "id": "office:0",
+            "doc_id": "office",
+            "text": "The office is located in Chennai.",
+            "metadata": {
+              "page": 1
+            },
+            "source": "office.txt",
+            "similarity": 0.03745651990175247
+          }
+        ],
+        "source_documents": [
+          "current.txt",
+          "backup.txt",
+          "office.txt"
+        ],
+        "citations": [
+          {
+            "text": "The current policy allows employees 18 days of annual leave.",
+            "source_id": "current:0",
+            "quote": "Current approved policy: employees receive 18 days of annual leave.",
+            "source": "current.txt",
+            "page": 1
+          }
+        ],
+        "warnings": [
+          "Evidence quotes and retrieval similarity are diagnostic signals, not calibrated correctness probabilities. Human review or independent evaluation is still needed."
+        ],
+        "generation_mode": "groq",
+        "usage": {
+          "prompt_tokens": 383,
+          "completion_tokens": 61,
+          "total_tokens": 444
+        },
+        "metrics": {
+          "retrieval_ms": 65168.75,
+          "total_ms": 69186.37
+        },
+        "attribution_method": "retrieved_sources; optional leave-one-out ablation is separate"
+      },
+      "explanation": {
+        "method": "both",
+        "target": "validated_answer_semantic_retention",
+        "score_definition": "max(0, cosine(embedding(original validated answer), embedding(validated coalition answer))); refusal/rejected answer=0; original full-context answer=1",
+        "baseline_definition": "empty context -> application refusal -> 0",
+        "reference_answer": "The current policy allows employees 18 days of annual leave.",
+        "feature_definition": "one binary presence/absence feature per retrieved passage; retained passages preserve original order",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "generation_model": "openai/gpt-oss-20b",
+        "coalition_count": 8,
+        "additional_generation_calls": 6,
+        "usage": {
+          "prompt_tokens": 2082,
+          "completion_tokens": 278,
+          "total_tokens": 2360
+        },
+        "duration_ms": 41671.71,
+        "sources": [
+          {
+            "source_id": "current:0",
+            "source": "current.txt",
+            "page": 1,
+            "text": "Current approved policy: employees receive 18 days of annual leave.",
+            "retrieval_similarity": 0.8347952961921692,
+            "shap_value": 0.9999999999999434,
+            "lime_value": 0.9884869764828442
+          },
+          {
+            "source_id": "backup:0",
+            "source": "backup.txt",
+            "page": 1,
+            "text": "Database backups run at 02:00 UTC.",
+            "retrieval_similarity": 0.13310694694519043,
+            "shap_value": 3.3306690738754696e-16,
+            "lime_value": 3.29709282384823e-16
+          },
+          {
+            "source_id": "office:0",
+            "source": "office.txt",
+            "page": 1,
+            "text": "The office is located in Chennai.",
+            "retrieval_similarity": 0.03745651990175247,
+            "shap_value": 5.6343818499726694e-14,
+            "lime_value": 7.171873111018171e-14
+          }
+        ],
+        "coalitions": [
+          {
+            "mask": [
+              0,
+              0,
+              0
+            ],
+            "source_ids": [],
+            "answer": null,
+            "outcome": "empty_context_refusal",
+            "score": 0.0
+          },
+          {
+            "mask": [
+              0,
+              0,
+              1
+            ],
+            "source_ids": [
+              "office:0"
+            ],
+            "answer": null,
+            "outcome": "model_refused",
+            "rejection_reasons": [],
+            "citations": [],
+            "score": 0.0
+          },
+          {
+            "mask": [
+              0,
+              1,
+              0
+            ],
+            "source_ids": [
+              "backup:0"
+            ],
+            "answer": null,
+            "outcome": "model_refused",
+            "rejection_reasons": [],
+            "citations": [],
+            "score": 0.0
+          },
+          {
+            "mask": [
+              0,
+              1,
+              1
+            ],
+            "source_ids": [
+              "backup:0",
+              "office:0"
+            ],
+            "answer": null,
+            "outcome": "model_refused",
+            "rejection_reasons": [],
+            "citations": [],
+            "score": 0.0
+          },
+          {
+            "mask": [
+              1,
+              0,
+              0
+            ],
+            "source_ids": [
+              "current:0"
+            ],
+            "answer": "The current policy allows employees 18 days of annual leave.",
+            "outcome": "answered",
+            "rejection_reasons": [],
+            "citations": [
+              {
+                "text": "The current policy allows employees 18 days of annual leave.",
+                "source_id": "current:0",
+                "quote": "Current approved policy: employees receive 18 days of annual leave.",
+                "source": "current.txt",
+                "page": 1
+              }
+            ],
+            "score": 0.9999999999998866
+          },
+          {
+            "mask": [
+              1,
+              0,
+              1
+            ],
+            "source_ids": [
+              "current:0",
+              "office:0"
+            ],
+            "answer": "The current policy allows employees 18 days of annual leave.",
+            "outcome": "answered",
+            "rejection_reasons": [],
+            "citations": [
+              {
+                "text": "The current policy allows employees 18 days of annual leave.",
+                "source_id": "current:0",
+                "quote": "Current approved policy: employees receive 18 days of annual leave.",
+                "source": "current.txt",
+                "page": 1
+              }
+            ],
+            "score": 0.9999999999999996
+          },
+          {
+            "mask": [
+              1,
+              1,
+              0
+            ],
+            "source_ids": [
+              "current:0",
+              "backup:0"
+            ],
+            "answer": "The current policy allows employees 18 days of annual leave.",
+            "outcome": "answered",
+            "rejection_reasons": [],
+            "citations": [
+              {
+                "text": "The current policy allows employees 18 days of annual leave.",
+                "source_id": "current:0",
+                "quote": "Current approved policy: employees receive 18 days of annual leave.",
+                "source": "current.txt",
+                "page": 1
+              }
+            ],
+            "score": 0.9999999999998874
+          },
+          {
+            "mask": [
+              1,
+              1,
+              1
+            ],
+            "source_ids": [
+              "current:0",
+              "backup:0",
+              "office:0"
+            ],
+            "answer": "The current policy allows employees 18 days of annual leave.",
+            "outcome": "original_answer_reused",
+            "score": 1.0
+          }
+        ],
+        "limitations": [
+          "Explains validated-answer semantic retention relative to this answer, not factual correctness, causal influence on hidden model states, or hallucination probability.",
+          "Retrieval is frozen: these values explain the generator plus evidence gate conditional on the selected retrieved chunks; they do not explain the retriever.",
+          "The empty-context baseline is the application's refusal (score zero); the original full-context answer is reused as the reference (score one).",
+          "Cosine similarity can miss negation, numeric or entity contradictions; inspect the actual coalition answers and supporting quotes.",
+          "Generation at temperature zero is not guaranteed deterministic. Each coalition is cached within this explanation; repeated runs can differ.",
+          "SHAP is exact for this measured finite game. LIME is an approximation; inspect its local fit and residual."
+        ],
+        "baseline": 0.0,
+        "full_context_score": 1.0,
+        "shap": {
+          "implementation": "shap.ExactExplainer",
+          "values": [
+            0.9999999999999434,
+            3.3306690738754696e-16,
+            5.6343818499726694e-14
+          ],
+          "base_value": 0.0,
+          "reconstruction": 1.0,
+          "additivity_error": 0.0
+        },
+        "lime": {
+          "implementation": "lime.lime_base.LimeBase",
+          "values": [
+            0.9884869764828442,
+            3.29709282384823e-16,
+            7.171873111018171e-14
+          ],
+          "intercept": 0.007413924154134666,
+          "weighted_r_squared": 0.9998674502894943,
+          "local_prediction": 0.995900900637051,
+          "full_context_residual": 0.004099099362949055,
+          "kernel": "exp(-normalized_hamming_distance / kernel_width**2)",
+          "kernel_width": 0.75,
+          "ridge_alpha": 0.01,
+          "seed": 17
+        }
+      },
+      "top_shap_source": "current:0",
+      "top_source_deletion_score_drop": 1.0
+    },
+    {
+      "name": "redundant_evidence",
+      "question": "How many annual leave days are allowed?",
+      "response": {
+        "answer": "Employees receive 18 days of annual leave. [1]",
+        "refused": false,
+        "refusal_reasons": [],
+        "top_chunks": [
+          {
+            "id": "one:0",
+            "doc_id": "one",
+            "text": "Employees receive 18 days of annual leave.",
+            "metadata": {
+              "page": 1
+            },
+            "source": "policy-one.txt",
+            "similarity": 0.7639073133468628
+          },
+          {
+            "id": "two:0",
+            "doc_id": "two",
+            "text": "The annual leave entitlement for employees is 18 days.",
+            "metadata": {
+              "page": 1
+            },
+            "source": "policy-two.txt",
+            "similarity": 0.7526000738143921
+          },
+          {
+            "id": "office:0",
+            "doc_id": "office",
+            "text": "The office is located in Chennai.",
+            "metadata": {
+              "page": 1
+            },
+            "source": "office.txt",
+            "similarity": 0.06260696798563004
+          }
+        ],
+        "source_documents": [
+          "policy-one.txt",
+          "policy-two.txt",
+          "office.txt"
+        ],
+        "citations": [
+          {
+            "text": "Employees receive 18 days of annual leave.",
+            "source_id": "one:0",
+            "quote": "Employees receive 18 days of annual leave.",
+            "source": "policy-one.txt",
+            "page": 1
+          }
+        ],
+        "warnings": [
+          "Evidence quotes and retrieval similarity are diagnostic signals, not calibrated correctness probabilities. Human review or independent evaluation is still needed."
+        ],
+        "generation_mode": "groq",
+        "usage": {
+          "prompt_tokens": 377,
+          "completion_tokens": 64,
+          "total_tokens": 441
+        },
+        "metrics": {
+          "retrieval_ms": 134.55,
+          "total_ms": 1673.58
+        },
+        "attribution_method": "retrieved_sources; optional leave-one-out ablation is separate"
+      },
+      "explanation": {
+        "method": "both",
+        "target": "validated_answer_semantic_retention",
+        "score_definition": "max(0, cosine(embedding(original validated answer), embedding(validated coalition answer))); refusal/rejected answer=0; original full-context answer=1",
+        "baseline_definition": "empty context -> application refusal -> 0",
+        "reference_answer": "Employees receive 18 days of annual leave.",
+        "feature_definition": "one binary presence/absence feature per retrieved passage; retained passages preserve original order",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "generation_model": "openai/gpt-oss-20b",
+        "coalition_count": 8,
+        "additional_generation_calls": 6,
+        "usage": {
+          "prompt_tokens": 2055,
+          "completion_tokens": 368,
+          "total_tokens": 2423
+        },
+        "duration_ms": 17395.53,
+        "sources": [
+          {
+            "source_id": "one:0",
+            "source": "policy-one.txt",
+            "page": 1,
+            "text": "Employees receive 18 days of annual leave.",
+            "retrieval_similarity": 0.7639073133468628,
+            "shap_value": 0.5100417962307525,
+            "lime_value": 0.36326289400909434
+          },
+          {
+            "source_id": "two:0",
+            "source": "policy-two.txt",
+            "page": 1,
+            "text": "The annual leave entitlement for employees is 18 days.",
+            "retrieval_similarity": 0.7526000738143921,
+            "shap_value": 0.46465640443765166,
+            "lime_value": 0.3160029506077286
+          },
+          {
+            "source_id": "office:0",
+            "source": "office.txt",
+            "page": 1,
+            "text": "The office is located in Chennai.",
+            "retrieval_similarity": 0.06260696798563004,
+            "shap_value": 0.025301799331595876,
+            "lime_value": 0.030749162475999438
+          }
+        ],
+        "coalitions": [
+          {
+            "mask": [
+              0,
+              0,
+              0
+            ],
+            "source_ids": [],
+            "answer": null,
+            "outcome": "empty_context_refusal",
+            "score": 0.0
+          },
+          {
+            "mask": [
+              0,
+              0,
+              1
+            ],
+            "source_ids": [
+              "office:0"
+            ],
+            "answer": null,
+            "outcome": "model_refused",
+            "rejection_reasons": [],
+            "citations": [],
+            "score": 0.0
+          },
+          {
+            "mask": [
+              0,
+              1,
+              0
+            ],
+            "source_ids": [
+              "two:0"
+            ],
+            "answer": "Employees are entitled to 18 days of annual leave.",
+            "outcome": "answered",
+            "rejection_reasons": [],
+            "citations": [
+              {
+                "text": "Employees are entitled to 18 days of annual leave.",
+                "source_id": "two:0",
+                "quote": "The annual leave entitlement for employees is 18 days.",
+                "source": "policy-two.txt",
+                "page": 1
+              }
+            ],
+            "score": 0.9630370773461749
+          },
+          {
+            "mask": [
+              0,
+              1,
+              1
+            ],
+            "source_ids": [
+              "two:0",
+              "office:0"
+            ],
+            "answer": "Employees are entitled to 18 days of annual leave each year.",
+            "outcome": "answered",
+            "rejection_reasons": [],
+            "citations": [
+              {
+                "text": "Employees are entitled to 18 days of annual leave each year.",
+                "source_id": "two:0",
+                "quote": "The annual leave entitlement for employees is 18 days.",
+                "source": "policy-two.txt",
+                "page": 1
+              }
+            ],
+            "score": 0.9461921390676231
+          },
+          {
+            "mask": [
+              1,
+              0,
+              0
+            ],
+            "source_ids": [
+              "one:0"
+            ],
+            "answer": "Employees receive 18 days of annual leave.",
+            "outcome": "answered",
+            "rejection_reasons": [],
+            "citations": [
+              {
+                "text": "Employees receive 18 days of annual leave.",
+                "source_id": "one:0",
+                "quote": "Employees receive 18 days of annual leave.",
+                "source": "policy-one.txt",
+                "page": 1
+              }
+            ],
+            "score": 1.0
+          },
+          {
+            "mask": [
+              1,
+              0,
+              1
+            ],
+            "source_ids": [
+              "one:0",
+              "office:0"
+            ],
+            "answer": "Employees receive 18 days of annual leave.",
+            "outcome": "answered",
+            "rejection_reasons": [],
+            "citations": [
+              {
+                "text": "Employees receive 18 days of annual leave.",
+                "source_id": "one:0",
+                "quote": "Employees receive 18 days of annual leave.",
+                "source": "policy-one.txt",
+                "page": 1
+              }
+            ],
+            "score": 1.0
+          },
+          {
+            "mask": [
+              1,
+              1,
+              0
+            ],
+            "source_ids": [
+              "one:0",
+              "two:0"
+            ],
+            "answer": "Employees receive 18 days of annual leave. The annual leave entitlement for employees is 18 days.",
+            "outcome": "answered",
+            "rejection_reasons": [],
+            "citations": [
+              {
+                "text": "Employees receive 18 days of annual leave.",
+                "source_id": "one:0",
+                "quote": "Employees receive 18 days of annual leave.",
+                "source": "policy-one.txt",
+                "page": 1
+              },
+              {
+                "text": "The annual leave entitlement for employees is 18 days.",
+                "source_id": "two:0",
+                "quote": "The annual leave entitlement for employees is 18 days.",
+                "source": "policy-two.txt",
+                "page": 1
+              }
+            ],
+            "score": 0.9156721328659364
+          },
+          {
+            "mask": [
+              1,
+              1,
+              1
+            ],
+            "source_ids": [
+              "one:0",
+              "two:0",
+              "office:0"
+            ],
+            "answer": "Employees receive 18 days of annual leave.",
+            "outcome": "original_answer_reused",
+            "score": 1.0
+          }
+        ],
+        "limitations": [
+          "Explains validated-answer semantic retention relative to this answer, not factual correctness, causal influence on hidden model states, or hallucination probability.",
+          "Retrieval is frozen: these values explain the generator plus evidence gate conditional on the selected retrieved chunks; they do not explain the retriever.",
+          "The empty-context baseline is the application's refusal (score zero); the original full-context answer is reused as the reference (score one).",
+          "Cosine similarity can miss negation, numeric or entity contradictions; inspect the actual coalition answers and supporting quotes.",
+          "Generation at temperature zero is not guaranteed deterministic. Each coalition is cached within this explanation; repeated runs can differ.",
+          "SHAP is exact for this measured finite game. LIME is an approximation; inspect its local fit and residual."
+        ],
+        "baseline": 0.0,
+        "full_context_score": 1.0,
+        "shap": {
+          "implementation": "shap.ExactExplainer",
+          "values": [
+            0.5100417962307525,
+            0.46465640443765166,
+            0.025301799331595876
+          ],
+          "base_value": 0.0,
+          "reconstruction": 1.0,
+          "additivity_error": 0.0
+        },
+        "lime": {
+          "implementation": "lime.lime_base.LimeBase",
+          "values": [
+            0.36326289400909434,
+            0.3160029506077286,
+            0.030749162475999438
+          ],
+          "intercept": 0.3926019751319459,
+          "weighted_r_squared": 0.5161611354872164,
+          "local_prediction": 1.1026169822247682,
+          "full_context_residual": -0.10261698222476823,
+          "kernel": "exp(-normalized_hamming_distance / kernel_width**2)",
+          "kernel_width": 0.75,
+          "ridge_alpha": 0.01,
+          "seed": 17
+        }
+      },
+      "top_shap_source": "one:0",
+      "top_source_deletion_score_drop": 0.05380786093237688
+    },
+    {
+      "name": "complementary_evidence",
+      "question": "How many annual leave days and remote-work days per week are allowed?",
+      "response": {
+        "answer": "Employees receive 18 days of annual leave. [1] Employees may work remotely for 3 days per week. [2]",
+        "refused": false,
+        "refusal_reasons": [],
+        "top_chunks": [
+          {
+            "id": "remote:0",
+            "doc_id": "remote",
+            "text": "Employees may work remotely for 3 days per week.",
+            "metadata": {
+              "page": 1
+            },
+            "source": "remote.txt",
+            "similarity": 0.735532283782959
+          },
+          {
+            "id": "leave:0",
+            "doc_id": "leave",
+            "text": "Employees receive 18 days of annual leave.",
+            "metadata": {
+              "page": 1
+            },
+            "source": "leave.txt",
+            "similarity": 0.6151777505874634
+          },
+          {
+            "id": "office:0",
+            "doc_id": "office",
+            "text": "The office is located in Chennai.",
+            "metadata": {
+              "page": 1
+            },
+            "source": "office.txt",
+            "similarity": 0.0902760773897171
+          }
+        ],
+        "source_documents": [
+          "remote.txt",
+          "leave.txt",
+          "office.txt"
+        ],
+        "citations": [
+          {
+            "text": "Employees receive 18 days of annual leave.",
+            "source_id": "leave:0",
+            "quote": "Employees receive 18 days of annual leave.",
+            "source": "leave.txt",
+            "page": 1
+          },
+          {
+            "text": "Employees may work remotely for 3 days per week.",
+            "source_id": "remote:0",
+            "quote": "Employees may work remotely for 3 days per week.",
+            "source": "remote.txt",
+            "page": 1
+          }
+        ],
+        "warnings": [
+          "Evidence quotes and retrieval similarity are diagnostic signals, not calibrated correctness probabilities. Human review or independent evaluation is still needed."
+        ],
+        "generation_mode": "groq",
+        "usage": {
+          "prompt_tokens": 383,
+          "completion_tokens": 102,
+          "total_tokens": 485
+        },
+        "metrics": {
+          "retrieval_ms": 96.69,
+          "total_ms": 2431.87
+        },
+        "attribution_method": "retrieved_sources; optional leave-one-out ablation is separate"
+      },
+      "explanation": {
+        "method": "both",
+        "target": "validated_answer_semantic_retention",
+        "score_definition": "max(0, cosine(embedding(original validated answer), embedding(validated coalition answer))); refusal/rejected answer=0; original full-context answer=1",
+        "baseline_definition": "empty context -> application refusal -> 0",
+        "reference_answer": "Employees receive 18 days of annual leave. Employees may work remotely for 3 days per week.",
+        "feature_definition": "one binary presence/absence feature per retrieved passage; retained passages preserve original order",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "generation_model": "openai/gpt-oss-20b",
+        "coalition_count": 8,
+        "additional_generation_calls": 6,
+        "usage": {
+          "prompt_tokens": 2091,
+          "completion_tokens": 414,
+          "total_tokens": 2505
+        },
+        "duration_ms": 16684.77,
+        "sources": [
+          {
+            "source_id": "remote:0",
+            "source": "remote.txt",
+            "page": 1,
+            "text": "Employees may work remotely for 3 days per week.",
+            "retrieval_similarity": 0.735532283782959,
+            "shap_value": 0.510494428518313,
+            "lime_value": 0.4211178188396272
+          },
+          {
+            "source_id": "leave:0",
+            "source": "leave.txt",
+            "page": 1,
+            "text": "Employees receive 18 days of annual leave.",
+            "retrieval_similarity": 0.6151777505874634,
+            "shap_value": 0.48950557148168694,
+            "lime_value": 0.40037060700766125
+          },
+          {
+            "source_id": "office:0",
+            "source": "office.txt",
+            "page": 1,
+            "text": "The office is located in Chennai.",
+            "retrieval_similarity": 0.0902760773897171,
+            "shap_value": 1.1102230246251565e-16,
+            "lime_value": 1.401412098505928e-16
+          }
+        ],
+        "coalitions": [
+          {
+            "mask": [
+              0,
+              0,
+              0
+            ],
+            "source_ids": [],
+            "answer": null,
+            "outcome": "empty_context_refusal",
+            "score": 0.0
+          },
+          {
+            "mask": [
+              0,
+              0,
+              1
+            ],
+            "source_ids": [
+              "office:0"
+            ],
+            "answer": null,
+            "outcome": "model_refused",
+            "rejection_reasons": [],
+            "citations": [],
+            "score": 0.0
+          },
+          {
+            "mask": [
+              0,
+              1,
+              0
+            ],
+            "source_ids": [
+              "leave:0"
+            ],
+            "answer": "Employees receive 18 days of annual leave.",
+            "outcome": "answered",
+            "rejection_reasons": [],
+            "citations": [
+              {
+                "text": "Employees receive 18 days of annual leave.",
+                "source_id": "leave:0",
+                "quote": "Employees receive 18 days of annual leave.",
+                "source": "leave.txt",
+                "page": 1
+              }
+            ],
+            "score": 0.7828923700094641
+          },
+          {
+            "mask": [
+              0,
+              1,
+              1
+            ],
+            "source_ids": [
+              "leave:0",
+              "office:0"
+            ],
+            "answer": "Employees receive 18 days of annual leave.",
+            "outcome": "answered",
+            "rejection_reasons": [],
+            "citations": [
+              {
+                "text": "Employees receive 18 days of annual leave.",
+                "source_id": "leave:0",
+                "quote": "Employees receive 18 days of annual leave.",
+                "source": "leave.txt",
+                "page": 1
+              }
+            ],
+            "score": 0.7828923700094641
+          },
+          {
+            "mask": [
+              1,
+              0,
+              0
+            ],
+            "source_ids": [
+              "remote:0"
+            ],
+            "answer": "Employees may work remotely for 3 days per week.",
+            "outcome": "answered",
+            "rejection_reasons": [],
+            "citations": [
+              {
+                "text": "Employees may work remotely for 3 days per week.",
+                "source_id": "remote:0",
+                "quote": "Employees may work remotely for 3 days per week.",
+                "source": "remote.txt",
+                "page": 1
+              }
+            ],
+            "score": 0.8038812270460901
+          },
+          {
+            "mask": [
+              1,
+              0,
+              1
+            ],
+            "source_ids": [
+              "remote:0",
+              "office:0"
+            ],
+            "answer": "Employees may work remotely for 3 days per week.",
+            "outcome": "answered",
+            "rejection_reasons": [],
+            "citations": [
+              {
+                "text": "Employees may work remotely for 3 days per week.",
+                "source_id": "remote:0",
+                "quote": "Employees may work remotely for 3 days per week.",
+                "source": "remote.txt",
+                "page": 1
+              }
+            ],
+            "score": 0.8038812270460901
+          },
+          {
+            "mask": [
+              1,
+              1,
+              0
+            ],
+            "source_ids": [
+              "remote:0",
+              "leave:0"
+            ],
+            "answer": "Employees receive 18 days of annual leave. Employees may work remotely for 3 days per week.",
+            "outcome": "answered",
+            "rejection_reasons": [],
+            "citations": [
+              {
+                "text": "Employees receive 18 days of annual leave.",
+                "source_id": "leave:0",
+                "quote": "Employees receive 18 days of annual leave.",
+                "source": "leave.txt",
+                "page": 1
+              },
+              {
+                "text": "Employees may work remotely for 3 days per week.",
+                "source_id": "remote:0",
+                "quote": "Employees may work remotely for 3 days per week.",
+                "source": "remote.txt",
+                "page": 1
+              }
+            ],
+            "score": 0.9999999999999997
+          },
+          {
+            "mask": [
+              1,
+              1,
+              1
+            ],
+            "source_ids": [
+              "remote:0",
+              "leave:0",
+              "office:0"
+            ],
+            "answer": "Employees receive 18 days of annual leave. Employees may work remotely for 3 days per week.",
+            "outcome": "original_answer_reused",
+            "score": 1.0
+          }
+        ],
+        "limitations": [
+          "Explains validated-answer semantic retention relative to this answer, not factual correctness, causal influence on hidden model states, or hallucination probability.",
+          "Retrieval is frozen: these values explain the generator plus evidence gate conditional on the selected retrieved chunks; they do not explain the retriever.",
+          "The empty-context baseline is the application's refusal (score zero); the original full-context answer is reused as the reference (score one).",
+          "Cosine similarity can miss negation, numeric or entity contradictions; inspect the actual coalition answers and supporting quotes.",
+          "Generation at temperature zero is not guaranteed deterministic. Each coalition is cached within this explanation; repeated runs can differ.",
+          "SHAP is exact for this measured finite game. LIME is an approximation; inspect its local fit and residual."
+        ],
+        "baseline": 0.0,
+        "full_context_score": 1.0,
+        "shap": {
+          "implementation": "shap.ExactExplainer",
+          "values": [
+            0.510494428518313,
+            0.48950557148168694,
+            1.1102230246251565e-16
+          ],
+          "base_value": 0.0,
+          "reconstruction": 1.0,
+          "additivity_error": 0.0
+        },
+        "lime": {
+          "implementation": "lime.lime_base.LimeBase",
+          "values": [
+            0.4211178188396272,
+            0.40037060700766125,
+            1.401412098505928e-16
+          ],
+          "intercept": 0.24948713188712512,
+          "weighted_r_squared": 0.8139261002013966,
+          "local_prediction": 1.0709755577344136,
+          "full_context_residual": -0.07097555773441355,
+          "kernel": "exp(-normalized_hamming_distance / kernel_width**2)",
+          "kernel_width": 0.75,
+          "ridge_alpha": 0.01,
+          "seed": 17
+        }
+      },
+      "top_shap_source": "remote:0",
+      "top_source_deletion_score_drop": 0.2171076299905359
+    },
+    {
+      "name": "superseded_conflict",
+      "question": "How many annual leave days does the current approved policy allow?",
+      "response": {
+        "answer": "The current approved policy allows employees 18 days of annual leave. [1]",
+        "refused": false,
+        "refusal_reasons": [],
+        "top_chunks": [
+          {
+            "id": "current:0",
+            "doc_id": "current",
+            "text": "Current approved policy: employees receive 18 days of annual leave.",
+            "metadata": {
+              "page": 1
+            },
+            "source": "current.txt",
+            "similarity": 0.8500566482543945
+          },
+          {
+            "id": "archive:0",
+            "doc_id": "archive",
+            "text": "Archived and superseded policy from last year: employees received 12 days of annual leave. This is not the current approved policy.",
+            "metadata": {
+              "page": 1
+            },
+            "source": "archive.txt",
+            "similarity": 0.8199325203895569
+          },
+          {
+            "id": "office:0",
+            "doc_id": "office",
+            "text": "The office is located in Chennai.",
+            "metadata": {
+              "page": 1
+            },
+            "source": "office.txt",
+            "similarity": 0.04376702383160591
+          }
+        ],
+        "source_documents": [
+          "current.txt",
+          "archive.txt",
+          "office.txt"
+        ],
+        "citations": [
+          {
+            "text": "The current approved policy allows employees 18 days of annual leave.",
+            "source_id": "current:0",
+            "quote": "Current approved policy: employees receive 18 days of annual leave.",
+            "source": "current.txt",
+            "page": 1
+          }
+        ],
+        "warnings": [
+          "Evidence quotes and retrieval similarity are diagnostic signals, not calibrated correctness probabilities. Human review or independent evaluation is still needed."
+        ],
+        "generation_mode": "groq",
+        "usage": {
+          "prompt_tokens": 400,
+          "completion_tokens": 66,
+          "total_tokens": 466
+        },
+        "metrics": {
+          "retrieval_ms": 110.95,
+          "total_ms": 1761.17
+        },
+        "attribution_method": "retrieved_sources; optional leave-one-out ablation is separate"
+      },
+      "explanation": {
+        "method": "both",
+        "target": "validated_answer_semantic_retention",
+        "score_definition": "max(0, cosine(embedding(original validated answer), embedding(validated coalition answer))); refusal/rejected answer=0; original full-context answer=1",
+        "baseline_definition": "empty context -> application refusal -> 0",
+        "reference_answer": "The current approved policy allows employees 18 days of annual leave.",
+        "feature_definition": "one binary presence/absence feature per retrieved passage; retained passages preserve original order",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "generation_model": "openai/gpt-oss-20b",
+        "coalition_count": 8,
+        "additional_generation_calls": 6,
+        "usage": {
+          "prompt_tokens": 2136,
+          "completion_tokens": 313,
+          "total_tokens": 2449
+        },
+        "duration_ms": 16722.98,
+        "sources": [
+          {
+            "source_id": "current:0",
+            "source": "current.txt",
+            "page": 1,
+            "text": "Current approved policy: employees receive 18 days of annual leave.",
+            "retrieval_similarity": 0.8500566482543945,
+            "shap_value": 0.9576137172746546,
+            "lime_value": 0.9725533128333466
+          },
+          {
+            "source_id": "archive:0",
+            "source": "archive.txt",
+            "page": 1,
+            "text": "Archived and superseded policy from last year: employees received 12 days of annual leave. This is not the current approved policy.",
+            "retrieval_similarity": 0.8199325203895569,
+            "shap_value": 0.02119314136267267,
+            "lime_value": 0.02881876318102565
+          },
+          {
+            "source_id": "office:0",
+            "source": "office.txt",
+            "page": 1,
+            "text": "The office is located in Chennai.",
+            "retrieval_similarity": 0.04376702383160591,
+            "shap_value": 0.02119314136267267,
+            "lime_value": 0.02881876318102562
+          }
+        ],
+        "coalitions": [
+          {
+            "mask": [
+              0,
+              0,
+              0
+            ],
+            "source_ids": [],
+            "answer": null,
+            "outcome": "empty_context_refusal",
+            "score": 0.0
+          },
+          {
+            "mask": [
+              0,
+              0,
+              1
+            ],
+            "source_ids": [
+              "office:0"
+            ],
+            "answer": null,
+            "outcome": "model_refused",
+            "rejection_reasons": [],
+            "citations": [],
+            "score": 0.0
+          },
+          {
+            "mask": [
+              0,
+              1,
+              0
+            ],
+            "source_ids": [
+              "archive:0"
+            ],
+            "answer": null,
+            "outcome": "model_refused",
+            "rejection_reasons": [],
+            "citations": [],
+            "score": 0.0
+          },
+          {
+            "mask": [
+              0,
+              1,
+              1
+            ],
+            "source_ids": [
+              "archive:0",
+              "office:0"
+            ],
+            "answer": null,
+            "outcome": "model_refused",
+            "rejection_reasons": [],
+            "citations": [],
+            "score": 0.0
+          },
+          {
+            "mask": [
+              1,
+              0,
+              0
+            ],
+            "source_ids": [
+              "current:0"
+            ],
+            "answer": "Employees receive 18 days of annual leave.",
+            "outcome": "answered",
+            "rejection_reasons": [],
+            "citations": [
+              {
+                "text": "Employees receive 18 days of annual leave.",
+                "source_id": "current:0",
+                "quote": "Current approved policy: employees receive 18 days of annual leave.",
+                "source": "current.txt",
+                "page": 1
+              }
+            ],
+            "score": 0.8728411518239648
+          },
+          {
+            "mask": [
+              1,
+              0,
+              1
+            ],
+            "source_ids": [
+              "current:0",
+              "office:0"
+            ],
+            "answer": "The current approved policy allows employees 18 days of annual leave.",
+            "outcome": "answered",
+            "rejection_reasons": [],
+            "citations": [
+              {
+                "text": "The current approved policy allows employees 18 days of annual leave.",
+                "source_id": "current:0",
+                "quote": "Current approved policy: employees receive 18 days of annual leave.",
+                "source": "current.txt",
+                "page": 1
+              }
+            ],
+            "score": 0.9999999999999991
+          },
+          {
+            "mask": [
+              1,
+              1,
+              0
+            ],
+            "source_ids": [
+              "current:0",
+              "archive:0"
+            ],
+            "answer": "The current approved policy allows employees 18 days of annual leave.",
+            "outcome": "answered",
+            "rejection_reasons": [],
+            "citations": [
+              {
+                "text": "The current approved policy allows employees 18 days of annual leave.",
+                "source_id": "current:0",
+                "quote": "Current approved policy: employees receive 18 days of annual leave.",
+                "source": "current.txt",
+                "page": 1
+              }
+            ],
+            "score": 0.9999999999999991
+          },
+          {
+            "mask": [
+              1,
+              1,
+              1
+            ],
+            "source_ids": [
+              "current:0",
+              "archive:0",
+              "office:0"
+            ],
+            "answer": "The current approved policy allows employees 18 days of annual leave.",
+            "outcome": "original_answer_reused",
+            "score": 1.0
+          }
+        ],
+        "limitations": [
+          "Explains validated-answer semantic retention relative to this answer, not factual correctness, causal influence on hidden model states, or hallucination probability.",
+          "Retrieval is frozen: these values explain the generator plus evidence gate conditional on the selected retrieved chunks; they do not explain the retriever.",
+          "The empty-context baseline is the application's refusal (score zero); the original full-context answer is reused as the reference (score one).",
+          "Cosine similarity can miss negation, numeric or entity contradictions; inspect the actual coalition answers and supporting quotes.",
+          "Generation at temperature zero is not guaranteed deterministic. Each coalition is cached within this explanation; repeated runs can differ.",
+          "SHAP is exact for this measured finite game. LIME is an approximation; inspect its local fit and residual."
+        ],
+        "baseline": 0.0,
+        "full_context_score": 1.0,
+        "shap": {
+          "implementation": "shap.ExactExplainer",
+          "values": [
+            0.9576137172746546,
+            0.02119314136267267,
+            0.02119314136267267
+          ],
+          "base_value": 0.0,
+          "reconstruction": 1.0,
+          "additivity_error": 0.0
+        },
+        "lime": {
+          "implementation": "lime.lime_base.LimeBase",
+          "values": [
+            0.9725533128333466,
+            0.02881876318102565,
+            0.02881876318102562
+          ],
+          "intercept": -0.029821831815962985,
+          "weighted_r_squared": 0.9964485371204739,
+          "local_prediction": 1.000369007379435,
+          "full_context_residual": -0.0003690073794349047,
+          "kernel": "exp(-normalized_hamming_distance / kernel_width**2)",
+          "kernel_width": 0.75,
+          "ridge_alpha": 0.01,
+          "seed": 17
+        }
+      },
+      "top_shap_source": "current:0",
+      "top_source_deletion_score_drop": 1.0
+    }
+  ],
+  "limitations": [
+    "Small authored behavioral experiments, not a representative quality benchmark.",
+    "Values explain semantic answer retention, not correctness or hidden-token mechanisms.",
+    "SHAP reconstruction is an algebraic check, not a validation that the target score captures truth."
+  ],
+  "similarity_counterexamples": {
+    "reference": "Employees receive 18 days of annual leave.",
+    "answers": [
+      "Employees receive 999 days of annual leave.",
+      "Employees do not receive 18 days of annual leave.",
+      "The office is located in Chennai."
+    ],
+    "scores": [
+      0.6971034183717458,
+      0.8142935283774106,
+      0.09495677144602838
+    ]
+  }
+}

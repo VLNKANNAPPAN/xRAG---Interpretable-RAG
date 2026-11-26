@@ -1,0 +1,21 @@
+services:
+  backend:
+    build: .
+    env_file: .env
+    environment:
+      XRAG_DATA_DIR: /app/data
+      HF_HOME: /app/model-cache
+    volumes:
+      - rag-data:/app/data
+      - model-cache:/app/model-cache
+    restart: unless-stopped
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+volumes:
+  rag-data:
+  model-cache:

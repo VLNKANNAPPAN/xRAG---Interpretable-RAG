@@ -1,0 +1,15 @@
+{
+  "fastapi": "0.115.6",
+  "pydantic": "2.10.4",
+  "openai": "2.15.0",
+  "torch": "2.8.0",
+  "sentence-transformers": "5.1.1",
+  "faiss-cpu": "1.13.2",
+  "numpy": "2.2.6",
+  "pypdf": "5.1.0",
+  "langgraph": "1.0.7",
+  "pytest": "8.4.2",
+  "shap": "0.50.0",
+  "lime": "0.2.0.1",
+  "scikit-learn": "1.7.2"
+}
