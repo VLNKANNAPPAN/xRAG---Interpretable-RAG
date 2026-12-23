@@ -70,25 +70,9 @@ def main():
         )
         assert response.status_code == 200 and response.json()["refused"]
         checks.append("live unanswerable refusal")
-        response = client.post(
-            "/agent/query",
-            headers=headers,
-            json={"query": "List the available documents."},
-        )
-        assert response.status_code == 200, response.text
-        assert response.json()["agent_trace"][0]["tool"] == "list_documents"
-        checks.append("live agent document-list tool")
-        response = client.post(
-            "/agent/query",
-            headers=headers,
-            json={"query": "How many days of annual leave does the policy allow?"},
-        )
-        assert response.status_code == 200, response.text
-        assert (
-            response.json()["agent_trace"][0]["tool"] == "search_documents"
-            and "18" in response.json()["answer"]
-        )
-        checks.append("live agent search tool")
+        response = client.get("/documents", headers=headers)
+        assert response.status_code == 200 and len(response.json()) == 2
+        checks.append("direct document list")
         response = client.post(
             "/query",
             headers=headers,

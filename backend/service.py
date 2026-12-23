@@ -4,41 +4,10 @@ import re
 import time
 
 from backend.generation.generator import generate_claims
+from backend.publication import publish_baseline
+from backend.verification.baseline import validate_claims
 
 DISCLAIMER = "Evidence quotes and retrieval similarity are diagnostic signals, not calibrated correctness probabilities. Human review or independent evaluation is still needed."
-
-
-def normalize(text):
-    return " ".join(text.split()).casefold()
-
-
-def validate_claims(claims, sources):
-    by_id = {s["id"]: s for s in sources}
-    accepted, rejected = [], []
-    for claim in claims:
-        if not isinstance(claim, dict) or any(
-            not isinstance(claim.get(k), str) or not claim[k].strip()
-            for k in ("text", "source_id", "quote")
-        ):
-            rejected.append("Malformed claim")
-            continue
-        source = by_id.get(claim["source_id"])
-        if source is None or normalize(claim["quote"]) not in normalize(source["text"]):
-            rejected.append("Unknown source or evidence quote absent from source")
-            continue
-        numbers = set(re.findall(r"\b\d+(?:\.\d+)?\b", claim["text"]))
-        quote_numbers = set(re.findall(r"\b\d+(?:\.\d+)?\b", claim["quote"]))
-        if not numbers <= quote_numbers:
-            rejected.append("Claim contains a number absent from its quoted evidence")
-            continue
-        accepted.append(
-            {
-                **claim,
-                "source": source["source"],
-                "page": source["metadata"].get("page"),
-            }
-        )
-    return accepted, rejected
 
 
 class RagService:
@@ -51,6 +20,8 @@ class RagService:
         sources = self.store.search(question, k)
         retrieved_ms = (time.perf_counter() - start) * 1000
         base = {
+            "api_version": "0.3",
+            "evidence_validation": "not_performed",
             "answer": None,
             "refused": True,
             "refusal_reasons": [],
@@ -95,23 +66,8 @@ class RagService:
             accepted, rejected = validate_claims(claims, sources)
             base["usage"] = usage
             base["warnings"].extend(rejected)
-            if rejected:
-                # Reject the whole draft instead of silently presenting an incomplete answer.
-                base["refusal_reasons"] = [
-                    "Generated answer failed evidence validation."
-                ]
-            elif not accepted:
-                base["refusal_reasons"] = [
-                    "The sources do not contain enough information to answer."
-                ]
-            else:
-                base.update(
-                    answer=" ".join(
-                        f"{c['text']} [{i + 1}]" for i, c in enumerate(accepted)
-                    ),
-                    refused=False,
-                    citations=accepted,
-                )
+            base["evidence_validation"] = "legacy_quote_and_number_checks"
+            base.update(publish_baseline(accepted, rejected))
         else:
             raise ValueError("Unknown generation mode")
         base["metrics"]["total_ms"] = round((time.perf_counter() - start) * 1000, 2)

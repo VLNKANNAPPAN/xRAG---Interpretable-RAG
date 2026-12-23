@@ -318,32 +318,14 @@ def test_database_connections_close(store):
         connection.execute("SELECT 1")
 
 
-def test_agent_can_list_documents(populated):
-    from backend.agent import run_agent
-
-    result = run_agent("Which files?", populated, planner=lambda _: "list_documents")
-    assert "policy.txt" in result["answer"]
-    assert result["agent_trace"][-1]["step"] == "stop"
-
-
-def test_agent_can_search_documents(populated):
-    from backend.agent import run_agent
-
-    result = run_agent(
-        "Leave?",
-        populated,
-        generator=good_generator,
-        planner=lambda _: "search_documents",
-    )
-    assert not result["refused"] and result["citations"]
-    assert len(result["agent_trace"]) == 3
-
-
-def test_agent_rejects_unknown_tools(populated):
-    from backend.agent import run_agent
-
-    with pytest.raises(ProviderError):
-        run_agent("Delete files", populated, planner=lambda _: "delete_files")
+def test_retired_agent_endpoint_has_actionable_migration(populated):
+    client = TestClient(create_app(populated))
+    response = client.post("/agent/query", json={"query": "Which files?"})
+    assert response.status_code == 410
+    assert "POST /query" in response.json()["detail"]
+    assert "GET /documents" in response.json()["detail"]
+    assert client.get("/documents").json()[0]["filename"] == "policy.txt"
+    assert client.get("/openapi.json").json()["paths"]["/agent/query"]["post"]["deprecated"]
 
 
 def test_ablation_with_only_one_source(populated):

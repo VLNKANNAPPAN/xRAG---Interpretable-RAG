@@ -1,0 +1,233 @@
+{
+  "answers": {
+    "abstained": {
+      "answer_id": "illustration-1",
+      "api_version": "1.0",
+      "evidence_snapshot_id": "illustrative-snapshot-1",
+      "failure_reason": null,
+      "original_question": "How much annual and parental leave is provided?",
+      "published_claims": [],
+      "stage_timings_ms": {},
+      "status": "abstained",
+      "unmet_facets": [
+        "annual leave",
+        "parental leave"
+      ],
+      "usage": {},
+      "withheld_claims": [
+        {
+          "claim": {
+            "claim_id": "leave",
+            "evidence": [
+              {
+                "end": 42,
+                "passage_id": "policy-v1:0",
+                "quote": "Employees receive 18 days of annual leave.",
+                "role": "support",
+                "start": 0
+              }
+            ],
+            "requested_question_facet": "annual leave",
+            "text": "Employees receive 18 days of annual leave.",
+            "type": "direct"
+          },
+          "verification": {
+            "deterministic_checks": {
+              "span_alignment": true
+            },
+            "raw_diagnostic_scores": {},
+            "reason": "Illustrative insufficient evidence label.",
+            "relevant_spans": [
+              {
+                "end": 42,
+                "passage_id": "policy-v1:0",
+                "quote": "Employees receive 18 days of annual leave.",
+                "role": "support",
+                "start": 0
+              }
+            ],
+            "status": "insufficient_evidence",
+            "verifier_id": "fixture-only",
+            "verifier_version": "1"
+          }
+        }
+      ]
+    },
+    "answered": {
+      "answer_id": "illustration-1",
+      "api_version": "1.0",
+      "evidence_snapshot_id": "illustrative-snapshot-1",
+      "failure_reason": null,
+      "original_question": "How much annual leave is provided?",
+      "published_claims": [
+        {
+          "claim": {
+            "claim_id": "leave",
+            "evidence": [
+              {
+                "end": 42,
+                "passage_id": "policy-v1:0",
+                "quote": "Employees receive 18 days of annual leave.",
+                "role": "support",
+                "start": 0
+              }
+            ],
+            "requested_question_facet": "annual leave",
+            "text": "Employees receive 18 days of annual leave.",
+            "type": "direct"
+          },
+          "verification": {
+            "deterministic_checks": {
+              "span_alignment": true
+            },
+            "raw_diagnostic_scores": {},
+            "reason": "Illustrative fixture label; no verifier was run.",
+            "relevant_spans": [
+              {
+                "end": 42,
+                "passage_id": "policy-v1:0",
+                "quote": "Employees receive 18 days of annual leave.",
+                "role": "support",
+                "start": 0
+              }
+            ],
+            "status": "supported",
+            "verifier_id": "fixture-only",
+            "verifier_version": "1"
+          }
+        }
+      ],
+      "stage_timings_ms": {},
+      "status": "answered",
+      "unmet_facets": [],
+      "usage": {},
+      "withheld_claims": []
+    },
+    "failed": {
+      "answer_id": "illustration-1",
+      "api_version": "1.0",
+      "evidence_snapshot_id": "illustrative-snapshot-1",
+      "failure_reason": "Illustrative verifier infrastructure failure.",
+      "original_question": "How much annual and parental leave is provided?",
+      "published_claims": [],
+      "stage_timings_ms": {},
+      "status": "failed",
+      "unmet_facets": [
+        "annual leave",
+        "parental leave"
+      ],
+      "usage": {},
+      "withheld_claims": [
+        {
+          "claim": {
+            "claim_id": "unverified-leave",
+            "evidence": [
+              {
+                "end": 42,
+                "passage_id": "policy-v1:0",
+                "quote": "Employees receive 18 days of annual leave.",
+                "role": "support",
+                "start": 0
+              }
+            ],
+            "requested_question_facet": "annual leave",
+            "text": "Employees receive 18 days of annual leave.",
+            "type": "direct"
+          },
+          "verification": {
+            "deterministic_checks": {},
+            "raw_diagnostic_scores": {},
+            "reason": "Illustrative verifier timeout.",
+            "relevant_spans": [
+              {
+                "end": 42,
+                "passage_id": "policy-v1:0",
+                "quote": "Employees receive 18 days of annual leave.",
+                "role": "support",
+                "start": 0
+              }
+            ],
+            "status": "verification_unavailable",
+            "verifier_id": "fixture-only",
+            "verifier_version": "1"
+          }
+        }
+      ]
+    },
+    "partial": {
+      "answer_id": "illustration-1",
+      "api_version": "1.0",
+      "evidence_snapshot_id": "illustrative-snapshot-1",
+      "failure_reason": null,
+      "original_question": "How much annual and parental leave is provided?",
+      "published_claims": [
+        {
+          "claim": {
+            "claim_id": "leave",
+            "evidence": [
+              {
+                "end": 42,
+                "passage_id": "policy-v1:0",
+                "quote": "Employees receive 18 days of annual leave.",
+                "role": "support",
+                "start": 0
+              }
+            ],
+            "requested_question_facet": "annual leave",
+            "text": "Employees receive 18 days of annual leave.",
+            "type": "direct"
+          },
+          "verification": {
+            "deterministic_checks": {
+              "span_alignment": true
+            },
+            "raw_diagnostic_scores": {},
+            "reason": "Illustrative fixture label; no verifier was run.",
+            "relevant_spans": [
+              {
+                "end": 42,
+                "passage_id": "policy-v1:0",
+                "quote": "Employees receive 18 days of annual leave.",
+                "role": "support",
+                "start": 0
+              }
+            ],
+            "status": "supported",
+            "verifier_id": "fixture-only",
+            "verifier_version": "1"
+          }
+        }
+      ],
+      "stage_timings_ms": {},
+      "status": "partial",
+      "unmet_facets": [
+        "parental leave"
+      ],
+      "usage": {},
+      "withheld_claims": []
+    }
+  },
+  "document_version": {
+    "content_digest": "cc0737ed359b0eae2f690ecc454e9c0201b65585d7f2c69d10b071aa1be43ffc",
+    "document_id": "policy",
+    "extraction_version": "fixture-1",
+    "filename": "policy.txt",
+    "imported_at": "2026-12-23T00:00:00Z",
+    "title": "Illustrative policy",
+    "version_id": "policy-v1"
+  },
+  "passage": {
+    "document_id": "policy",
+    "embedding_version": "fixture-only",
+    "end": 42,
+    "page": 1,
+    "passage_id": "policy-v1:0",
+    "start": 0,
+    "text": "Employees receive 18 days of annual leave.",
+    "text_digest": "cc0737ed359b0eae2f690ecc454e9c0201b65585d7f2c69d10b071aa1be43ffc",
+    "token_count": 10,
+    "tokenizer_version": "fixture-only",
+    "version_id": "policy-v1"
+  },
+  "scope": "Synthetic contract examples only. No generation or semantic verification was run."
+}

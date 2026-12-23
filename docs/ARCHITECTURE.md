@@ -9,20 +9,18 @@ flowchart LR
     API --> RET[Query embedding and top-k retrieval]
     INDEX --> RET
     RET --> GEN[Groq structured claims]
-    GEN --> CHECK[Source ID, exact quote and numeric checks]
-    CHECK --> OUTPUT[Cited answer or refusal]
+    GEN --> CHECK[Baseline source ID, normalized quote and numeric checks]
+    CHECK --> POLICY[Publication policy]
+    POLICY --> OUTPUT[Cited answer or refusal]
     OUTPUT --> COAL[Optional all-subset LLM evaluation]
     COAL --> EXPL[Exact SHAP and LIME source contributions]
-    API --> AGENT[Optional LangGraph tool selector]
-    AGENT --> RET
-    AGENT --> LIST[List documents]
 ```
 
-The supported pipeline lives in `store.py`, `service.py`, `generation/generator.py` and `main.py`. Older trustworthiness scores are not passed through as probabilities. Model initialization is lazy and cached. Database transactions close their connections explicitly, which matters for Windows file locking. Source metadata is selected by stable row/position mapping, never by assuming chunk text is unique.
+The supported pipeline lives in `store.py`, `service.py`, `generation/generator.py`, `verification/baseline.py`, `publication.py` and `main.py`. `contracts.py` describes the current response and target v1 evidence records. Older trustworthiness scores are not passed through as probabilities. Model initialization is lazy and cached. Database transactions close their connections explicitly, which matters for Windows file locking. Source metadata is selected by stable row/position mapping, never by assuming chunk text is unique.
 
-The graph agent makes one provider tool-selection call, executes one of two allowlisted read-only tools, then stops. It has no arbitrary shell/SQL/file-write tool. It does not implement multi-step autonomous planning, conversational memory or MCP integration. A route trace is exposed; private reasoning is not.
+The one-step LangGraph agent has been retired. Its endpoint returns an authenticated HTTP 410 with migration instructions, and its code is archived outside `backend`. LangGraph is no longer an application dependency.
 
-Quote checks reject fabricated sources, fabricated quotations and numbers absent from the cited evidence. They do not establish logical entailment, source authority or contradiction resolution. Both the question and source text are explicitly framed as untrusted input. An adversarial document can still mislead retrieval or generation; evaluation includes this case.
+Baseline quote checks reject fabricated sources, quotations absent after whitespace/case normalization and numbers absent from the cited evidence. They do not establish exact character-span alignment, logical entailment, source authority or contradiction resolution. Publication preserves the baseline all-or-nothing policy and only adds citation markers to accepted text. Both the question and source text are explicitly framed as untrusted input. An adversarial document can still mislead retrieval or generation; evaluation includes this case. Target v1 publication invariants are separate from this baseline; [contract boundaries](contracts/README.md) describe what remains unimplemented.
 
 This is a single-process, single-workspace application. The in-process lock and SQLite transaction coordinate ingestion within a worker. Multi-worker/multi-host scale, RBAC, per-user document ACLs, per-client rate limiting, OCR, data retention automation and deployment monitoring remain future work. Enforce HTTPS and workspace auth before remote access. Do not expose a workspace containing private documents as a public demo. Upload authorization must include use with the configured external LLM provider.
 

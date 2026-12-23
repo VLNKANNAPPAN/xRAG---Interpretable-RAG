@@ -14,6 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 from backend.config import DATA_DIR, GENERATION_MODE
+from backend.contracts import QueryResponse
 from backend.generation.generator import ProviderError
 from backend.ingestion.chunker import chunk_documents
 from backend.ingestion.loader import load_document
@@ -54,7 +55,7 @@ class QueryRequest(BaseModel):
 
 
 def create_app(store=None, generator=None):
-    app = FastAPI(title="xRAG - Source-grounded document Q&A", version="0.2.0")
+    app = FastAPI(title="xRAG - Source-grounded document Q&A", version="0.3.0")
     app.state.store = store
     app.state.generator = generator
 
@@ -171,7 +172,12 @@ def create_app(store=None, generator=None):
         get_store().reset()
         return {"message": "Knowledge base reset."}
 
-    @app.post("/query", dependencies=[Depends(require_access)])
+    @app.post(
+        "/query",
+        dependencies=[Depends(require_access)],
+        response_model=QueryResponse,
+        response_model_exclude_unset=True,
+    )
     def query(req: QueryRequest):
         started = time.perf_counter()
         try:
@@ -230,19 +236,13 @@ def create_app(store=None, generator=None):
         except ProviderError as exc:
             raise HTTPException(503, str(exc)) from exc
 
-    @app.post("/agent/query", dependencies=[Depends(require_access)])
-    def agent_query(req: QueryRequest):
-        from backend.agent import run_agent
-
-        if req.explanation_method != "none" or req.explain_sources:
-            raise HTTPException(
-                422,
-                "Use /query for source explanations; agent mode has no explanation option",
-            )
-        try:
-            return run_agent(req.query, get_store(), req.k, app.state.generator)
-        except ProviderError as exc:
-            raise HTTPException(503, str(exc)) from exc
+    @app.post("/agent/query", dependencies=[Depends(require_access)], deprecated=True)
+    def retired_agent_query():
+        # Keep an explicit migration response for the existing smoke-script/client.
+        raise HTTPException(
+            410,
+            "Agent mode has been retired. Use POST /query for questions or GET /documents to list files.",
+        )
 
     return app
 

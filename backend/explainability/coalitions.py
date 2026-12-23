@@ -10,7 +10,7 @@ import numpy as np
 
 from backend.embeddings.embedder import embed_texts
 from backend.generation.generator import ProviderError
-from backend.service import validate_claims
+from backend.verification.baseline import validate_claims
 
 MAX_SOURCES = 4
 LIMITATIONS = [

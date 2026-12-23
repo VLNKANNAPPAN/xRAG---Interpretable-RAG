@@ -1,0 +1,992 @@
+{
+  "AnswerV1": {
+    "$defs": {
+      "AssessedClaim": {
+        "additionalProperties": false,
+        "properties": {
+          "claim": {
+            "$ref": "#/$defs/Claim"
+          },
+          "verification": {
+            "$ref": "#/$defs/Verification"
+          }
+        },
+        "required": [
+          "claim",
+          "verification"
+        ],
+        "title": "AssessedClaim",
+        "type": "object"
+      },
+      "Claim": {
+        "additionalProperties": false,
+        "properties": {
+          "claim_id": {
+            "minLength": 1,
+            "title": "Claim Id",
+            "type": "string"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/$defs/EvidenceSpan"
+            },
+            "minItems": 1,
+            "title": "Evidence",
+            "type": "array"
+          },
+          "requested_question_facet": {
+            "minLength": 1,
+            "title": "Requested Question Facet",
+            "type": "string"
+          },
+          "text": {
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "direct",
+              "comparison",
+              "derived"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "claim_id",
+          "text",
+          "type",
+          "evidence",
+          "requested_question_facet"
+        ],
+        "title": "Claim",
+        "type": "object"
+      },
+      "EvidenceSpan": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "minimum": 0,
+            "title": "End",
+            "type": "integer"
+          },
+          "passage_id": {
+            "minLength": 1,
+            "title": "Passage Id",
+            "type": "string"
+          },
+          "quote": {
+            "minLength": 1,
+            "title": "Quote",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "support",
+              "contradiction",
+              "operand",
+              "qualifier"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "start": {
+            "minimum": 0,
+            "title": "Start",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "passage_id",
+          "start",
+          "end",
+          "quote",
+          "role"
+        ],
+        "title": "EvidenceSpan",
+        "type": "object"
+      },
+      "Verification": {
+        "additionalProperties": false,
+        "properties": {
+          "deterministic_checks": {
+            "title": "Deterministic Checks",
+            "type": "object"
+          },
+          "raw_diagnostic_scores": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Raw Diagnostic Scores",
+            "type": "object"
+          },
+          "reason": {
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "relevant_spans": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/EvidenceSpan"
+            },
+            "title": "Relevant Spans",
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "supported",
+              "contradicted",
+              "insufficient_evidence",
+              "verification_unavailable"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "verifier_id": {
+            "minLength": 1,
+            "title": "Verifier Id",
+            "type": "string"
+          },
+          "verifier_version": {
+            "minLength": 1,
+            "title": "Verifier Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "reason",
+          "verifier_id",
+          "verifier_version"
+        ],
+        "title": "Verification",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "answer_id": {
+        "minLength": 1,
+        "title": "Answer Id",
+        "type": "string"
+      },
+      "api_version": {
+        "const": "1.0",
+        "default": "1.0",
+        "title": "Api Version",
+        "type": "string"
+      },
+      "evidence_snapshot_id": {
+        "minLength": 1,
+        "title": "Evidence Snapshot Id",
+        "type": "string"
+      },
+      "failure_reason": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Failure Reason"
+      },
+      "original_question": {
+        "minLength": 1,
+        "title": "Original Question",
+        "type": "string"
+      },
+      "published_claims": {
+        "default": [],
+        "items": {
+          "$ref": "#/$defs/AssessedClaim"
+        },
+        "title": "Published Claims",
+        "type": "array"
+      },
+      "stage_timings_ms": {
+        "additionalProperties": {
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "title": "Stage Timings Ms",
+        "type": "object"
+      },
+      "status": {
+        "enum": [
+          "answered",
+          "partial",
+          "abstained",
+          "failed"
+        ],
+        "title": "Status",
+        "type": "string"
+      },
+      "unmet_facets": {
+        "default": [],
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "title": "Unmet Facets",
+        "type": "array"
+      },
+      "usage": {
+        "additionalProperties": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "title": "Usage",
+        "type": "object"
+      },
+      "withheld_claims": {
+        "default": [],
+        "items": {
+          "$ref": "#/$defs/AssessedClaim"
+        },
+        "title": "Withheld Claims",
+        "type": "array"
+      }
+    },
+    "required": [
+      "answer_id",
+      "original_question",
+      "evidence_snapshot_id",
+      "status"
+    ],
+    "title": "AnswerV1",
+    "type": "object"
+  },
+  "Claim": {
+    "$defs": {
+      "EvidenceSpan": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "minimum": 0,
+            "title": "End",
+            "type": "integer"
+          },
+          "passage_id": {
+            "minLength": 1,
+            "title": "Passage Id",
+            "type": "string"
+          },
+          "quote": {
+            "minLength": 1,
+            "title": "Quote",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "support",
+              "contradiction",
+              "operand",
+              "qualifier"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "start": {
+            "minimum": 0,
+            "title": "Start",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "passage_id",
+          "start",
+          "end",
+          "quote",
+          "role"
+        ],
+        "title": "EvidenceSpan",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "claim_id": {
+        "minLength": 1,
+        "title": "Claim Id",
+        "type": "string"
+      },
+      "evidence": {
+        "items": {
+          "$ref": "#/$defs/EvidenceSpan"
+        },
+        "minItems": 1,
+        "title": "Evidence",
+        "type": "array"
+      },
+      "requested_question_facet": {
+        "minLength": 1,
+        "title": "Requested Question Facet",
+        "type": "string"
+      },
+      "text": {
+        "minLength": 1,
+        "title": "Text",
+        "type": "string"
+      },
+      "type": {
+        "enum": [
+          "direct",
+          "comparison",
+          "derived"
+        ],
+        "title": "Type",
+        "type": "string"
+      }
+    },
+    "required": [
+      "claim_id",
+      "text",
+      "type",
+      "evidence",
+      "requested_question_facet"
+    ],
+    "title": "Claim",
+    "type": "object"
+  },
+  "DocumentVersion": {
+    "additionalProperties": false,
+    "properties": {
+      "authority": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Authority"
+      },
+      "authority_provenance": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Authority Provenance"
+      },
+      "content_digest": {
+        "pattern": "^[a-f0-9]{64}$",
+        "title": "Content Digest",
+        "type": "string"
+      },
+      "document_id": {
+        "minLength": 1,
+        "title": "Document Id",
+        "type": "string"
+      },
+      "effective_date_provenance": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Effective Date Provenance"
+      },
+      "effective_from": {
+        "anyOf": [
+          {
+            "format": "date",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Effective From"
+      },
+      "effective_to": {
+        "anyOf": [
+          {
+            "format": "date",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Effective To"
+      },
+      "extraction_version": {
+        "minLength": 1,
+        "title": "Extraction Version",
+        "type": "string"
+      },
+      "filename": {
+        "minLength": 1,
+        "title": "Filename",
+        "type": "string"
+      },
+      "imported_at": {
+        "format": "date-time",
+        "title": "Imported At",
+        "type": "string"
+      },
+      "jurisdiction": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Jurisdiction"
+      },
+      "scope": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Scope"
+      },
+      "supersedes_version_id": {
+        "anyOf": [
+          {
+            "minLength": 1,
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Supersedes Version Id"
+      },
+      "title": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Title"
+      },
+      "version_id": {
+        "minLength": 1,
+        "title": "Version Id",
+        "type": "string"
+      }
+    },
+    "required": [
+      "document_id",
+      "version_id",
+      "content_digest",
+      "filename",
+      "extraction_version",
+      "imported_at"
+    ],
+    "title": "DocumentVersion",
+    "type": "object"
+  },
+  "EvidenceSpan": {
+    "additionalProperties": false,
+    "properties": {
+      "end": {
+        "minimum": 0,
+        "title": "End",
+        "type": "integer"
+      },
+      "passage_id": {
+        "minLength": 1,
+        "title": "Passage Id",
+        "type": "string"
+      },
+      "quote": {
+        "minLength": 1,
+        "title": "Quote",
+        "type": "string"
+      },
+      "role": {
+        "enum": [
+          "support",
+          "contradiction",
+          "operand",
+          "qualifier"
+        ],
+        "title": "Role",
+        "type": "string"
+      },
+      "start": {
+        "minimum": 0,
+        "title": "Start",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "passage_id",
+      "start",
+      "end",
+      "quote",
+      "role"
+    ],
+    "title": "EvidenceSpan",
+    "type": "object"
+  },
+  "Passage": {
+    "additionalProperties": false,
+    "properties": {
+      "document_id": {
+        "minLength": 1,
+        "title": "Document Id",
+        "type": "string"
+      },
+      "embedding_version": {
+        "minLength": 1,
+        "title": "Embedding Version",
+        "type": "string"
+      },
+      "end": {
+        "minimum": 0,
+        "title": "End",
+        "type": "integer"
+      },
+      "page": {
+        "minimum": 1,
+        "title": "Page",
+        "type": "integer"
+      },
+      "passage_id": {
+        "minLength": 1,
+        "title": "Passage Id",
+        "type": "string"
+      },
+      "section": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Section"
+      },
+      "start": {
+        "minimum": 0,
+        "title": "Start",
+        "type": "integer"
+      },
+      "text": {
+        "minLength": 1,
+        "title": "Text",
+        "type": "string"
+      },
+      "text_digest": {
+        "pattern": "^[a-f0-9]{64}$",
+        "title": "Text Digest",
+        "type": "string"
+      },
+      "token_count": {
+        "minimum": 0,
+        "title": "Token Count",
+        "type": "integer"
+      },
+      "tokenizer_version": {
+        "minLength": 1,
+        "title": "Tokenizer Version",
+        "type": "string"
+      },
+      "version_id": {
+        "minLength": 1,
+        "title": "Version Id",
+        "type": "string"
+      }
+    },
+    "required": [
+      "passage_id",
+      "document_id",
+      "version_id",
+      "page",
+      "start",
+      "end",
+      "token_count",
+      "text",
+      "text_digest",
+      "tokenizer_version",
+      "embedding_version"
+    ],
+    "title": "Passage",
+    "type": "object"
+  },
+  "QueryResponse": {
+    "$defs": {
+      "Citation": {
+        "additionalProperties": false,
+        "properties": {
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          },
+          "quote": {
+            "title": "Quote",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "source_id": {
+            "minLength": 1,
+            "title": "Source Id",
+            "type": "string"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Text"
+          }
+        },
+        "required": [
+          "source_id",
+          "source",
+          "page",
+          "quote"
+        ],
+        "title": "Citation",
+        "type": "object"
+      },
+      "RetrievedChunk": {
+        "additionalProperties": false,
+        "properties": {
+          "doc_id": {
+            "minLength": 1,
+            "title": "Doc Id",
+            "type": "string"
+          },
+          "id": {
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "metadata": {
+            "title": "Metadata",
+            "type": "object"
+          },
+          "similarity": {
+            "title": "Similarity",
+            "type": "number"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "doc_id",
+          "text",
+          "metadata",
+          "source",
+          "similarity"
+        ],
+        "title": "RetrievedChunk",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "description": "Compatible baseline response. No semantic support verdict is implied.",
+    "properties": {
+      "answer": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Answer"
+      },
+      "api_version": {
+        "const": "0.3",
+        "title": "Api Version",
+        "type": "string"
+      },
+      "attribution_method": {
+        "title": "Attribution Method",
+        "type": "string"
+      },
+      "citations": {
+        "items": {
+          "$ref": "#/$defs/Citation"
+        },
+        "title": "Citations",
+        "type": "array"
+      },
+      "evidence_validation": {
+        "enum": [
+          "not_performed",
+          "legacy_quote_and_number_checks"
+        ],
+        "title": "Evidence Validation",
+        "type": "string"
+      },
+      "explanation": {
+        "anyOf": [
+          {
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Explanation"
+      },
+      "explanation_error": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Explanation Error"
+      },
+      "generation_mode": {
+        "enum": [
+          "groq",
+          "extractive"
+        ],
+        "title": "Generation Mode",
+        "type": "string"
+      },
+      "metrics": {
+        "additionalProperties": {
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "title": "Metrics",
+        "type": "object"
+      },
+      "refusal_reasons": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Refusal Reasons",
+        "type": "array"
+      },
+      "refused": {
+        "title": "Refused",
+        "type": "boolean"
+      },
+      "source_ablation": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Source Ablation"
+      },
+      "source_documents": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Source Documents",
+        "type": "array"
+      },
+      "top_chunks": {
+        "items": {
+          "$ref": "#/$defs/RetrievedChunk"
+        },
+        "title": "Top Chunks",
+        "type": "array"
+      },
+      "usage": {
+        "additionalProperties": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "title": "Usage",
+        "type": "object"
+      },
+      "warnings": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Warnings",
+        "type": "array"
+      }
+    },
+    "required": [
+      "api_version",
+      "evidence_validation",
+      "answer",
+      "refused",
+      "refusal_reasons",
+      "top_chunks",
+      "source_documents",
+      "citations",
+      "warnings",
+      "generation_mode",
+      "usage",
+      "metrics",
+      "attribution_method"
+    ],
+    "title": "QueryResponse",
+    "type": "object"
+  },
+  "Verification": {
+    "$defs": {
+      "EvidenceSpan": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "minimum": 0,
+            "title": "End",
+            "type": "integer"
+          },
+          "passage_id": {
+            "minLength": 1,
+            "title": "Passage Id",
+            "type": "string"
+          },
+          "quote": {
+            "minLength": 1,
+            "title": "Quote",
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "support",
+              "contradiction",
+              "operand",
+              "qualifier"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "start": {
+            "minimum": 0,
+            "title": "Start",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "passage_id",
+          "start",
+          "end",
+          "quote",
+          "role"
+        ],
+        "title": "EvidenceSpan",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "deterministic_checks": {
+        "title": "Deterministic Checks",
+        "type": "object"
+      },
+      "raw_diagnostic_scores": {
+        "additionalProperties": {
+          "type": "number"
+        },
+        "title": "Raw Diagnostic Scores",
+        "type": "object"
+      },
+      "reason": {
+        "minLength": 1,
+        "title": "Reason",
+        "type": "string"
+      },
+      "relevant_spans": {
+        "default": [],
+        "items": {
+          "$ref": "#/$defs/EvidenceSpan"
+        },
+        "title": "Relevant Spans",
+        "type": "array"
+      },
+      "status": {
+        "enum": [
+          "supported",
+          "contradicted",
+          "insufficient_evidence",
+          "verification_unavailable"
+        ],
+        "title": "Status",
+        "type": "string"
+      },
+      "verifier_id": {
+        "minLength": 1,
+        "title": "Verifier Id",
+        "type": "string"
+      },
+      "verifier_version": {
+        "minLength": 1,
+        "title": "Verifier Version",
+        "type": "string"
+      }
+    },
+    "required": [
+      "status",
+      "reason",
+      "verifier_id",
+      "verifier_version"
+    ],
+    "title": "Verification",
+    "type": "object"
+  }
+}

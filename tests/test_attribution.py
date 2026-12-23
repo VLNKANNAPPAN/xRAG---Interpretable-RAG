@@ -272,11 +272,11 @@ def test_failed_explanation_preserves_valid_answer(populated, monkeypatch):
     assert data["usage"]["total_tokens"] == 13
 
 
-def test_agent_cannot_silently_ignore_explanation_request(store):
+def test_retired_agent_cannot_silently_ignore_explanation_request(store):
     result = TestClient(create_app(store)).post(
         "/agent/query", json={"query": "leave", "k": 3, "explanation_method": "shap"}
     )
-    assert result.status_code == 422
+    assert result.status_code == 410
 
 
 def test_legacy_shap_entry_point_uses_exact_method(monkeypatch):

@@ -12,7 +12,6 @@ export default function App() {
   const [error, setError] = useState("");
   const [key, setKey] = useState("");
   const [health, setHealth] = useState(null);
-  const [agentMode, setAgentMode] = useState(false);
   const [explanationMethod, setExplanationMethod] = useState("none");
   const [explanationSources, setExplanationSources] = useState(3);
   const refresh = async () => {
@@ -53,16 +52,15 @@ export default function App() {
     setAnswer(null);
     run(async () => {
       const response = await api.post(
-        agentMode ? "/agent/query" : "/query",
+        "/query",
         {
           query: question,
-          k:
-            !agentMode && explanationMethod !== "none" ? explanationSources : 5,
-          explanation_method: agentMode ? "none" : explanationMethod,
+          k: explanationMethod !== "none" ? explanationSources : 5,
+          explanation_method: explanationMethod,
         },
         {
           headers: authHeaders(key),
-          timeout: !agentMode && explanationMethod !== "none" ? 240000 : 120000,
+          timeout: explanationMethod !== "none" ? 240000 : 120000,
         },
       );
       setAnswer(response.data);
@@ -166,68 +164,57 @@ export default function App() {
               className="block w-full border rounded p-3 mt-3"
               disabled={busy}
             />
-            <label className="block mt-3 text-sm">
-              <input
-                type="checkbox"
-                checked={agentMode}
-                onChange={(e) => setAgentMode(e.target.checked)}
+            <div className="mt-4 rounded border bg-slate-50 p-3">
+              <label
+                htmlFor="explanation-method"
+                className="text-sm font-semibold block"
+              >
+                Explain source contributions
+              </label>
+              <select
+                id="explanation-method"
+                value={explanationMethod}
+                onChange={(e) => setExplanationMethod(e.target.value)}
                 disabled={busy}
-              />{" "}
-              Use agent workflow to choose a document tool
-            </label>
-            {!agentMode && (
-              <div className="mt-4 rounded border bg-slate-50 p-3">
-                <label
-                  htmlFor="explanation-method"
-                  className="text-sm font-semibold block"
-                >
-                  Explain source contributions
-                </label>
-                <select
-                  id="explanation-method"
-                  value={explanationMethod}
-                  onChange={(e) => setExplanationMethod(e.target.value)}
-                  disabled={busy}
-                  className="border rounded p-2 mt-2 text-sm w-full"
-                >
-                  <option value="none">Off - answer only</option>
-                  <option value="shap">Exact SHAP</option>
-                  <option value="lime">LIME</option>
-                  <option value="both">SHAP + LIME</option>
-                </select>
-                {explanationMethod !== "none" && (
-                  <>
-                    <label
-                      htmlFor="explanation-sources"
-                      className="text-sm block mt-2"
-                    >
-                      Retrieved passages to explain
-                    </label>
-                    <select
-                      id="explanation-sources"
-                      value={explanationSources}
-                      onChange={(e) =>
-                        setExplanationSources(Number(e.target.value))
-                      }
-                      disabled={busy}
-                      className="border rounded p-2 mt-1 text-sm"
-                    >
-                      {[1, 2, 3, 4].map((n) => (
-                        <option key={n} value={n}>
-                          {n} passage{n > 1 ? "s" : ""}
-                        </option>
-                      ))}
-                    </select>
-                    <p className="text-xs text-slate-600 mt-2">
-                      Up to {Math.max(0, 2 ** explanationSources - 2)}{" "}
-                      additional LLM calls to evaluate every subset. Both
-                      methods share the same calls. Explanations measure answer
-                      sensitivity, not factual correctness.
-                    </p>
-                  </>
-                )}
-              </div>
-            )}
+                className="border rounded p-2 mt-2 text-sm w-full"
+              >
+                <option value="none">Off - answer only</option>
+                <option value="shap">Exact SHAP</option>
+                <option value="lime">LIME</option>
+                <option value="both">SHAP + LIME</option>
+              </select>
+              {explanationMethod !== "none" && (
+                <>
+                  <label
+                    htmlFor="explanation-sources"
+                    className="text-sm block mt-2"
+                  >
+                    Retrieved passages to explain
+                  </label>
+                  <select
+                    id="explanation-sources"
+                    value={explanationSources}
+                    onChange={(e) =>
+                      setExplanationSources(Number(e.target.value))
+                    }
+                    disabled={busy}
+                    className="border rounded p-2 mt-1 text-sm"
+                  >
+                    {[1, 2, 3, 4].map((n) => (
+                      <option key={n} value={n}>
+                        {n} passage{n > 1 ? "s" : ""}
+                      </option>
+                    ))}
+                  </select>
+                  <p className="text-xs text-slate-600 mt-2">
+                    Up to {Math.max(0, 2 ** explanationSources - 2)} additional
+                    LLM calls to evaluate every subset. Both methods share the
+                    same calls. Explanations measure answer sensitivity, not
+                    factual correctness.
+                  </p>
+                </>
+              )}
+            </div>
             <button
               disabled={busy || !question.trim()}
               className="bg-indigo-700 text-white rounded px-5 py-2 mt-3 disabled:opacity-50"
@@ -269,14 +256,6 @@ export default function App() {
                 )}
               </div>
               <h3 className="font-semibold mt-5">Cited evidence</h3>
-              {answer.agent_trace && (
-                <p className="text-xs text-slate-500 mt-2">
-                  Workflow:{" "}
-                  {answer.agent_trace
-                    .map((s) => s.tool || s.step)
-                    .join("  ->  ")}
-                </p>
-              )}
               <ol className="space-y-3 mt-3">
                 {answer.citations.map((c, i) => (
                   <li

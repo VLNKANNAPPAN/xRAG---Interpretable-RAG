@@ -1,7 +1,7 @@
 """Optional source sensitivity analysis. Not SHAP, LIME or proof of causality."""
 
 from backend.explainability.similarity import semantic_similarity
-from backend.service import validate_claims
+from backend.verification.baseline import validate_claims
 
 
 def source_ablation(question, sources, base_answer, generator, limit=3):

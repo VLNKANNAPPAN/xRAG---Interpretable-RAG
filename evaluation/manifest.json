@@ -1,0 +1,162 @@
+{
+  "manifest_version": "1.0",
+  "corpus_sha256": "11c4b531a85c36c90ff4f3e5bb18b11b4725b90164f4a46082a639b8b365d6da",
+  "questions_sha256": "092d94898be7773691c6e8db845ad65196c887d9326f72dccffc82fa67aa55e5",
+  "source_revision": "bbb9b951e98fed1ca8aa1a4380ee52c7672b3bbd",
+  "annotation_status": "historical authored synthetic cases; independent adjudication unfinished",
+  "split_roles": {
+    "dev": "historical_development",
+    "test": "historical_regression"
+  },
+  "case_ids_by_split": {
+    "dev": [
+      "q01",
+      "q02",
+      "q03",
+      "q04",
+      "q05",
+      "q06",
+      "q07",
+      "q08"
+    ],
+    "test": [
+      "q09",
+      "q10",
+      "q11",
+      "q12",
+      "q13",
+      "q14",
+      "q15",
+      "q16",
+      "q17",
+      "q18",
+      "q19",
+      "q20",
+      "q21",
+      "q22",
+      "q23",
+      "q24",
+      "q25",
+      "q26",
+      "q27",
+      "q28",
+      "q29",
+      "q30",
+      "q31",
+      "q32",
+      "q33",
+      "q34",
+      "q35",
+      "q36"
+    ]
+  },
+  "evidence_families_by_case": {
+    "q01": [
+      "leave"
+    ],
+    "q02": [
+      "remote"
+    ],
+    "q03": [
+      "expenses"
+    ],
+    "q04": [
+      "security"
+    ],
+    "q05": [
+      "support"
+    ],
+    "q06": [
+      "retention"
+    ],
+    "q07": [
+      "onboarding"
+    ],
+    "q08": [],
+    "q09": [
+      "leave"
+    ],
+    "q10": [
+      "leave"
+    ],
+    "q11": [
+      "remote"
+    ],
+    "q12": [
+      "remote"
+    ],
+    "q13": [
+      "expenses"
+    ],
+    "q14": [
+      "expenses"
+    ],
+    "q15": [
+      "security"
+    ],
+    "q16": [
+      "security"
+    ],
+    "q17": [
+      "support"
+    ],
+    "q18": [
+      "support"
+    ],
+    "q19": [
+      "retention"
+    ],
+    "q20": [
+      "retention"
+    ],
+    "q21": [
+      "product"
+    ],
+    "q22": [
+      "product"
+    ],
+    "q23": [
+      "product"
+    ],
+    "q24": [
+      "refunds"
+    ],
+    "q25": [
+      "refunds"
+    ],
+    "q26": [
+      "onboarding"
+    ],
+    "q27": [
+      "backup"
+    ],
+    "q28": [
+      "backup"
+    ],
+    "q29": [
+      "retention"
+    ],
+    "q30": [
+      "leave",
+      "remote"
+    ],
+    "q31": [
+      "expenses",
+      "refunds"
+    ],
+    "q32": [],
+    "q33": [],
+    "q34": [],
+    "q35": [],
+    "q36": [
+      "leave"
+    ]
+  },
+  "locked_holdout_case_ids": [],
+  "limitations": [
+    "The historical test split informed earlier fixes and is regression data.",
+    "Document families cross historical splits; no split independence is claimed.",
+    "No new holdout or 60-question development suite has been authored yet.",
+    "Evidence families are derived from canonical source IDs, not independent human grouping."
+  ]
+}

@@ -12,6 +12,7 @@ jobs:
       - run: pip install --index-url https://download.pytorch.org/whl/cpu torch
       - run: pip install -r requirements-dev.txt
       - run: python -m pytest -q
+      - run: python -m scripts.export_contracts --check
       - run: python -m compileall -q backend scripts
       - run: python -m scripts.evaluate --mode retrieval --split test --output artifacts/ci-retrieval.json
       - uses: actions/upload-artifact@v4
