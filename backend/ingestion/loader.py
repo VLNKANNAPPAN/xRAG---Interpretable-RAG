@@ -8,7 +8,8 @@ from pypdf import PdfReader
 def load_document(file_path):
     path = Path(file_path)
     if path.suffix.lower() == ".txt":
-        segments = [{"text": path.read_text(encoding="utf-8-sig"), "page": 1}]
+        with path.open(encoding="utf-8-sig", newline="") as source:
+            segments = [{"text": source.read(), "page": 1}]
     elif path.suffix.lower() == ".pdf":
         reader = PdfReader(path)
         if reader.is_encrypted:

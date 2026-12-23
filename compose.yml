@@ -5,6 +5,7 @@ services:
     environment:
       XRAG_DATA_DIR: /app/data
       HF_HOME: /app/model-cache
+      XRAG_API_KEY: ${XRAG_API_KEY:-}
     volumes:
       - rag-data:/app/data
       - model-cache:/app/model-cache

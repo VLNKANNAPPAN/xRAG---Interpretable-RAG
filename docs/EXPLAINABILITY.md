@@ -1,5 +1,11 @@
 # Genuine source-level SHAP and LIME
 
+This document describes the historical 0.3 `/query` experiment. The active v1 UI
+uses saved-answer asynchronous generator sensitivity and claim support attribution,
+with fixed excluded context and persisted jobs. See the [current workflow](../README.md#optional-source-experiments),
+[architecture](ARCHITECTURE.md) and [release evidence](RELEASE_REPORT.md). The older
+UI selection instructions below apply only to that historical implementation.
+
 ## What is being explained?
 
 The features are binary: is each retrieved passage present in the LLM context? Retrieval and the question stay fixed. Retained passages keep their original order. We explain the generator plus the application's evidence gate, conditional on those retrieved passages. We do not explain the retriever, hidden attention weights, individual tokens, or factual truth.

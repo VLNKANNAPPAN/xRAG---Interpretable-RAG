@@ -1,31 +1,21 @@
-# xRAG - Explainable, source-grounded document Q&A
+# xRAG — document answers with inspectable evidence
 
-A FastAPI + React application for answering questions from uploaded documents with inspectable citations. FAISS retrieves sentence-transformer embeddings; SQLite durably stores chunk IDs, source filenames and page metadata. Groq generates structured claims, and the server checks each cited quote before publishing an answer.
+xRAG is a local FastAPI/React application for English text-based PDF and UTF-8 TXT documents. It retrieves passages, generates atomic claims, checks exact quotes and deterministic constraints, and runs a semantic verifier before publishing each claim. Answers, evidence snapshots and optional source experiments persist in SQLite.
 
-## Implemented
+The active UI uses `POST /v1/query`. Answers are **answered**, **partial**, **abstained** or **failed**. Only supported claims enter the published answer; withheld candidates, conflicting evidence and unmet question facets remain inspectable. Support describes the verifier's assessment of the supplied evidence, not external truth or calibrated confidence.
 
-- Text-based PDF and UTF-8 TXT ingestion, page-aware overlapping chunks, bounded uploads and atomic batch persistence.
-- Real normalized MiniLM embeddings and FAISS inner-product retrieval. Source identity follows chunk IDs, including identical text in different documents.
-- Structured LLM answers with cited evidence, numeric checks, explicit refusals and explicit provider errors.
-- Genuine source-level SHAP (`shap.ExactExplainer`) and LIME (`LimeBase`) over measured source-subset LLM answers, with signed contribution charts, SHAP reconstruction checks and LIME local-fit diagnostics. [Method and limitations](docs/EXPLAINABILITY.md).
-- Optional legacy leave-one-source-out sensitivity analysis via `explain_sources: true` remains available separately.
-- React upload, Q&A, evidence inspection, SHAP/LIME source-contribution dashboard and session-only workspace access key.
-- A typed, versioned baseline API, separate evidence/publication stages and target claim-verification contracts. [Execution progress](docs/IMPLEMENTATION_PROGRESS.md) and [contract boundaries](docs/contracts/README.md).
-- Dataset-backed retrieval evaluation, live generation evaluation, review support, regression tests and GitHub Actions.
-- Docker/Compose configuration for later deployment. No live deployment is claimed.
+## Run locally
 
-## Quick start (PowerShell)
-
-Python 3.12 or 3.13 and Node.js 22.14+ are recommended. First model loading downloads MiniLM unless it is already cached. Keep only one backend worker.
+Use Python 3.12 and Node.js 22.14+. First use downloads the embedding model. Keep one backend worker.
 
 ```powershell
-git clone https://github.com/VLNKANNAPPAN/xRAG---Interpretable-RAG.git
-cd xRAG---Interpretable-RAG
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt -c requirements-lock.txt
+.\.venv\Scripts\python.exe -m pip check
 Copy-Item .env.example .env
-# Set GROQ_API_KEY in .env. Never put it in frontend variables.
-.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+# Set GROQ_API_KEY and XRAG_API_KEY in the uncommitted .env.
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --workers 1
 ```
 
 In another terminal:
@@ -36,62 +26,69 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:5173. The Vite development proxy forwards `/api` to the backend. `XRAG_BACKEND_URL` can change the development proxy target; `VITE_API_BASE_URL` changes the frontend API base at build time.
+Open [the local app](http://localhost:5173). Enter the workspace key; it stays in memory. The Vite proxy uses `XRAG_BACKEND_URL` when configured. The provider key stays on the server. No deployment is required.
 
-`GROQ_MODEL` defaults to `openai/gpt-oss-20b`. Model availability depends on the account and changes over time. The previous Llama default returned 404 during this work. Select a supported text model if your account differs; no silent model fallback hides such failures.
+For a fixture-only UI demonstration with no provider calls or model downloads:
 
-## Configuration and data
+```powershell
+python -m uvicorn scripts.offline_demo:create_demo --factory --host 127.0.0.1 --port 8765
+# In the frontend terminal:
+$env:XRAG_BACKEND_URL='http://127.0.0.1:8765'
+npm run dev
+```
 
-See [.env.example](.env.example). Set `XRAG_API_KEY` to protect all workspace data endpoints with a bearer token before remote access. This is a shared workspace key, not multi-user identity or tenant isolation. `/health` is public and reports configuration status without secret values. Local data is in `data/corpus.sqlite3`; deleting it deletes the workspace. Existing legacy `rag_metadata.db` is not automatically migrated or deleted; re-upload source files to populate the new store.
+Use workspace key `demo-workspace-key`. The UI labels fixture responses explicitly. This demo uses disposable synthetic data, synthetic embeddings and a fixture verifier; it is not a quality benchmark. Ordinary `XRAG_GENERATION_MODE=extractive` is a legacy excerpt mode and cannot activate the v1 provider path.
 
-The FAISS index is a disposable in-memory snapshot rebuilt from ordered SQLite rows when the corpus revision changes. This avoids a second independently persisted index drifting from the database, but startup/index rebuild costs grow with corpus size. This is a bounded single-process design, not a horizontally scaled vector database.
+## Documents and retrieval
 
-`XRAG_GENERATION_MODE=extractive` is an explicitly labeled offline excerpt demo. It is not an LLM answer and is never counted as a successful generation benchmark. `XRAG_LOCAL_MODELS_ONLY=1` prevents model downloads when testing against an existing local cache.
+Uploads retain exact extracted page text, character offsets, hashes, document/version IDs and tokenizer/model fingerprints. Token and character bounded chunking checks the actual embedding window, including special tokens; no silent embedding truncation is allowed. Vectors persist and are reused across uploads/restarts when their content and model identity match. Identical passages can share vectors while keeping separate provenance.
+
+Optional dates, jurisdiction, scope and supersession metadata control applicability. Authority and effective dates require traceable provenance; unknown values stay unknown. An as-of filter excludes records without known applicability dates. Neither upload order nor similarity establishes source authority. Old records lacking retained page text must be reuploaded for exact v1 verification. Back up an existing workspace before migration.
+
+Dense retrieval is the default. Hybrid FTS5/BM25 plus reciprocal rank fusion is selectable; a cross-encoder remains a research comparison. See the [release report](docs/RELEASE_REPORT.md) for measured tradeoffs. Scanned PDFs need OCR, which is not implemented; DOCX is unsupported.
 
 ## API
 
-| Endpoint | Behavior |
+All workspace routes use the configured bearer key. This is one shared workspace, not per-user authorization.
+
+| Route | Purpose |
 | --- | --- |
-| `GET /health` | Health and configuration status |
-| `POST /upload` | Multipart `files`; up to 10 files, 10 MB/file and 2000 chunks/batch |
-| `GET /documents` | Document IDs, names and chunk counts |
-| `POST /query` | `{"query":"...","k":5,"explain_sources":false}` |
-| `POST /agent/query` | Deprecated; authenticated HTTP 410 with migration instructions |
-| `DELETE /reset` | Clears this workspace; never invoked by the evaluation runner |
+| `GET /health` | Public configuration health, without secret values |
+| `POST /upload` | Multipart `files`, optional filename-keyed `metadata_json`; 10 files, 10 MB/file, 2000 chunks/batch |
+| `GET /documents` | Stored versions and metadata |
+| `GET /documents/{version_id}/pages/{page}` | Retained extraction text |
+| `DELETE /documents/{version_id}` | Delete version and dependent saved answers/jobs |
+| `POST /v1/query` | Verified answer plus immutable evidence snapshot |
+| `GET /answers/{id}` | Reopen saved answer |
+| `POST /answers/{id}/explanations` | Queue a bounded source experiment; returns 202 |
+| `GET /answers/{id}/explanations` | Recent persisted jobs for the answer |
+| `GET /explanations/{id}` | Job state, progress, measured results or failure |
+| `POST /warmup` | Explicit model warm-up |
+| `POST /query` | Deprecated 0.3 baseline, historical quote/number checks |
+| `POST /agent/query` | Retired, authenticated 410 |
+| `DELETE /reset` | Clear workspace and dependent records |
 
-The default chunker uses 120 words with 20-word overlap, preserving page boundaries. Word counts are an approximation; unusually token-dense text can still exceed the embedder's token window. Scanned PDFs require OCR, which is not implemented. DOCX is not supported.
+Example v1 body: `{"query":"How much annual leave?","k":5,"requested_facets":["annual leave"],"retrieval_method":"dense","filters":{}}`. See [contracts](docs/contracts/README.md) and the local `/docs` OpenAPI page.
 
-`POST /query` returns `api_version: "0.3"` and an explicit `evidence_validation`
-label while preserving existing response fields. The retired agent path no longer
-loads LangGraph. Use `/query` for document questions and `/documents` to list files.
-The target v1 verified-answer schema is documented but is not active yet.
+## Optional source experiments
 
-## Explain source contributions
+Experiments run after the answer is saved. **Generator sensitivity** regenerates under source subsets and records claim retention, refusal, contradiction and semantic retention. **Claim support attribution** holds one original claim fixed and varies the verifier's evidence, explaining its supported-verdict indicator.
 
-In the question form, select Exact SHAP, LIME or SHAP + LIME. Start with three passages (eight subsets, up to six additional LLM calls). Read the signed source bars, SHAP reconstruction check, LIME fit and actual subset answers. The target is answer semantic retention, not factual certainty.
+Exact SHAP supports at most four passage/group features. Excluded context stays fixed and results are labelled conditional. Full-context results reuse the original answer. Failed coalitions invalidate the experiment, preserve known costs and leave the answer usable. Restarted workers mark interrupted jobs incomplete. There is no provider retry, model fallback or automatic repair. Calls/tokens and limitations are visible; attribution is not confidence or hidden model reasoning. Historical LIME comparisons remain in [the earlier method report](docs/EXPLAINABILITY.md).
 
-API example: `{"query":"How many annual leave days?","k":3,"explanation_method":"both"}`. Larger explanation requests are rejected rather than silently truncated. [Full method](docs/EXPLAINABILITY.md).
-
-## Test and evaluate
+## Validation
 
 ```powershell
 python -m pytest -q
 python -m scripts.export_contracts --check
-python -m scripts.capture_baseline --output artifacts/my-run-manifest.json
-python -m scripts.evaluate --mode retrieval --split test --output artifacts/retrieval-test.json
-python -m scripts.evaluate --mode groq --split test --output artifacts/groq-test.json
-python -m scripts.evaluate_attribution
+python -m scripts.build_development_suite --check
+python -m scripts.compare_retrieval --output artifacts/my-retrieval.json
+python -m scripts.evaluate_verified --component deterministic --output artifacts/my-rules.json
 cd frontend
 npm run build
-npm audit
+npm audit --audit-level=high
 ```
 
-The first command uses deterministic synthetic embeddings to verify application contracts without keys or downloads. The second uses the real MiniLM model and FAISS. The third uses the actual provider, evidence checks and refusal path. These are distinct kinds of evidence.
+Offline tests use controlled embeddings/provider fixtures. Retrieval comparisons use real models. Live evaluation requires an explicit provider-call budget and available quota; it is separate from offline tests. Reports preserve all attempted cases and unavailable checks.
 
-See [SHAP/LIME experiment results](docs/EXPLAINABILITY_RESULTS.md), [evaluation design and interview answer](docs/RAG_TESTING.md), [measured results](docs/EVALUATION_RESULTS.md), [architecture and limits](docs/ARCHITECTURE.md), and [deployment preparation](DEPLOYMENT.md).
-
-## What the checks do not prove
-
-A verbatim quote proves that the text exists, not that it logically supports every generated claim. A numeric match does not verify the relationship between quantities, dates or entities. Neither retrieval similarity, SHAP/LIME source contributions nor source-ablation sensitivity is calibrated answer confidence. Full answer correctness and claim faithfulness require independent review. Prompt separation and read-only tools reduce risk but do not solve prompt injection.
-
-This release does not claim production readiness, benchmark generalization, calibrated uncertainty, cross-encoder reranking, hybrid retrieval, OCR, multi-tenant isolation, token streaming or cloud deployment. Unused backend scoring, validation, persistence, retrieval and agent prototypes are archived under `experiments/archive`, outside the application package and Docker image. Unused dashboard components remain experimental reference. They are not counted as measured capabilities.
+The 60-case development suite is self-authored synthetic data. Independent adjudication, grouped validation/locked holdout, repeated-provider stability experiments and user studies remain unfinished. This is a qualified local demonstration, not a production-readiness or benchmark-generalization claim. See [execution status](docs/IMPLEMENTATION_PROGRESS.md), [release evidence](docs/RELEASE_REPORT.md), [architecture](docs/ARCHITECTURE.md) and [local operations](DEPLOYMENT.md).

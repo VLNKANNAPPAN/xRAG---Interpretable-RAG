@@ -1,45 +1,23 @@
 # Evidence contracts
 
-`backend/contracts.py` is the source of truth. Regenerate the JSON artifacts with
-`python -m scripts.export_contracts`; CI checks them with `--check`.
+`backend/contracts.py` is the source of truth. Regenerate with `python -m scripts.export_contracts`; `--check` detects export drift.
 
-## Current API (0.3)
+## Active v1
 
-`POST /query` uses the typed `QueryResponse` model in OpenAPI. Existing answer,
-refusal, citation, retrieval, usage and explanation fields remain compatible.
-Two additive fields identify the response version (`api_version: "0.3"`) and the
-checks actually performed (`evidence_validation: "legacy_quote_and_number_checks"`
-or `"not_performed"`). Optional explanation fields remain absent unless supplied.
-Provider errors remain HTTP 503, separate from evidence-based refusal.
+`POST /v1/query` and `GET /answers/{id}` return `AnswerDetail`: an `AnswerV1` and immutable `EvidenceSnapshot`. SQLite stores the complete records.
 
-The legacy gate normalizes whitespace/case and compares sets of numeric strings.
-It does not verify exact character offsets, negation, entity relationships, units,
-dates, arithmetic, applicability or semantic support. The negation counterexample
-in `tests/test_contracts.py` records this known baseline defect. Passing this gate
-does not receive a `supported` verdict.
+- A document has a logical family ID, physical version ID, digest, import/extraction identity and optional traceable applicability/authority metadata. Unknown authority/dates remain null.
+- Passage offsets are end-exclusive Python character indices into retained page text; evidence offsets are into the identified passage. Exact text, IDs and digests are checked.
+- Claims retain multiple evidence spans, requested facets and optional declared arithmetic. A schema alone does not establish support.
+- Verdicts are supported, contradicted, insufficient evidence or verification unavailable, with reasons, verifier identity/version and raw diagnostics.
+- Only supported claims enter published text. Publication joins exactly those claim texts and citation markers, adding no factual prose. Partial answers expose unmet facets. Failed infrastructure remains separate from abstention.
+- Snapshots record generation and verifier contexts/settings, filters, corpus revision and embedding identity. Answer-detail validation rejects unknown passage IDs and invalid spans.
+- `ExplanationRequest` names generator sensitivity or claim support attribution, with one to four nonempty disjoint passage groups. The latter requires a claim ID.
 
-## Target verified-answer contract (1.0)
+Provider schemas restrict source IDs to the supplied context and require null model offsets. The server resolves a unique exact quote; a malformed response is unavailable verification, not evidence of contradiction. Existing legacy records without retained extraction text need reupload for exact verification.
 
-`DocumentVersion`, `Passage`, `EvidenceSpan`, `Claim`, `Verification` and `AnswerV1`
-define the next slice. They are **not yet emitted by a live endpoint or stored in
-SQLite**. No conversion invents versions, offsets, snapshots, metadata authority
-or verifier results for existing data. Database migration and API activation are
-later work packages.
+## Deprecated baseline 0.3
 
-- Passage offsets are Python character indices into retained extracted page text;
-  evidence offsets are character indices into the identified passage. All end
-  offsets are exclusive. `EvidenceSpan.validate_against` checks ID and exact text.
-- Quote alignment is a distinct check from semantic support. A schema can validate
-  the shape of a verdict; only the future verifier can establish its justification.
-- Unknown authority/effective dates remain null; supplied values require provenance.
-- Only `supported` claims may appear in `published_claims`. Partial answers require
-  visible unmet facets. Failed checks retain `verification_unavailable` diagnostics;
-  infrastructure failures have `status: "failed"` and an explicit failure reason.
-- Records prohibit extra fields and non-finite scores. They retain raw diagnostic
-  scores without combining them into a correctness percentage.
+`POST /query` retains `QueryResponse` for regression compatibility and historical SHAP/LIME experiments. `evidence_validation: "legacy_quote_and_number_checks"` describes normalized quote/number checks, not semantic support. Its known negation defect remains a permanent baseline test. The UI uses v1. The agent route returns 410.
 
-`examples.json` contains synthetic, fixture-labelled examples of answered, partial,
-abstained and failed records. They are contract illustrations, not quality results.
-Derived-operand execution, conflict search, snapshot persistence and influence-job
-records will be added with their implementations; the current schemas do not
-establish those capabilities.
+`examples.json` contains synthetic fixture-labelled answered, partial, abstained and failed illustrations. They are contract examples, not measured quality results.

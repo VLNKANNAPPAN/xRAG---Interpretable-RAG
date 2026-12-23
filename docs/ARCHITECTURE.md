@@ -1,29 +1,43 @@
 # Architecture and boundaries
 
 ```mermaid
-flowchart LR
-    UI[React upload and Q&A] --> API[FastAPI validation and workspace auth]
-    API --> PARSE[PDF/TXT parsing and page-aware chunking]
-    PARSE --> DB[(SQLite source of truth)]
-    DB --> INDEX[Disposable FAISS snapshot]
-    API --> RET[Query embedding and top-k retrieval]
-    INDEX --> RET
-    RET --> GEN[Groq structured claims]
-    GEN --> CHECK[Baseline source ID, normalized quote and numeric checks]
-    CHECK --> POLICY[Publication policy]
-    POLICY --> OUTPUT[Cited answer or refusal]
-    OUTPUT --> COAL[Optional all-subset LLM evaluation]
-    COAL --> EXPL[Exact SHAP and LIME source contributions]
+flowchart TD
+    UI[React evidence cards] --> API[FastAPI workspace auth and typed requests]
+    API --> ING[PDF/TXT retained pages and token bounded passages]
+    ING --> DB[(SQLite versions, pages, chunks, vectors, answers, jobs)]
+    DB --> IDX[Disposable FAISS snapshot]
+    API --> RET[Filtered dense or hybrid retrieval and bounded context]
+    IDX --> RET
+    RET --> GEN[Atomic structured draft]
+    GEN --> SPAN[Exact evidence alignment]
+    SPAN --> RULE[Entities, quantities, units and arithmetic rules]
+    RULE --> SEM[Semantic verifier and bounded conflict evidence]
+    SEM --> PUB[Publish supported claims and explicit unmet facets]
+    PUB --> SAVE[Immutable answer and source snapshot]
+    SAVE --> UI
+    SAVE --> JOB[Optional asynchronous exact SHAP experiment]
 ```
 
-The supported pipeline lives in `store.py`, `service.py`, `generation/generator.py`, `verification/baseline.py`, `publication.py` and `main.py`. `contracts.py` describes the current response and target v1 evidence records. Older trustworthiness scores are not passed through as probabilities. Model initialization is lazy and cached. Database transactions close their connections explicitly, which matters for Windows file locking. Source metadata is selected by stable row/position mapping, never by assuming chunk text is unique.
+The active path is `main.py`, `store.py`, `search.py`, `generation/draft.py`, `verified_service.py`, `verification/*` and `explainability/jobs.py`. The deprecated 0.3 path remains in `service.py`, `generation/generator.py`, `verification/baseline.py` and `publication.py` for regression comparisons. The agent returns 410; archived prototypes are outside the application package.
 
-The one-step LangGraph agent has been retired. Its endpoint returns an authenticated HTTP 410 with migration instructions, and its code is archived outside `backend`. LangGraph is no longer an application dependency.
+## Persistence and provenance
 
-Baseline quote checks reject fabricated sources, quotations absent after whitespace/case normalization and numbers absent from the cited evidence. They do not establish exact character-span alignment, logical entailment, source authority or contradiction resolution. Publication preserves the baseline all-or-nothing policy and only adds citation markers to accepted text. Both the question and source text are explicitly framed as untrusted input. An adversarial document can still mislead retrieval or generation; evaluation includes this case. Target v1 publication invariants are separate from this baseline; [contract boundaries](contracts/README.md) describe what remains unimplemented.
+SQLite is the source of truth. Transactional schema migrations preserve existing documents/chunks and add versions, retained pages, vector cache, answers and jobs. Legacy extraction text and source dates are never invented. A new upload stages all records/vectors, builds a candidate index and commits before publishing the in-memory revision. Failure leaves the prior revision usable. Restart rebuilds FAISS from validated persisted vectors. Text digests and the actual tokenizer, model weights, pooling configuration and package identity key the vector cache.
 
-This is a single-process, single-workspace application. The in-process lock and SQLite transaction coordinate ingestion within a worker. Multi-worker/multi-host scale, RBAC, per-user document ACLs, per-client rate limiting, OCR, data retention automation and deployment monitoring remain future work. Enforce HTTPS and workspace auth before remote access. Do not expose a workspace containing private documents as a public demo. Upload authorization must include use with the configured external LLM provider.
+Passages are slices of raw retained page text; end-exclusive Python character offsets preserve line endings and Unicode. The UI converts code-point offsets correctly for JavaScript highlighting. There is no aggressive normalization requiring an inferred alignment map. PDF extraction preserves what the parser extracted, not the visual layout of the original file. Tables and OCR need separate work.
 
-The word-window chunker can truncate token-dense text at the embedder's token limit; token-aware chunking and document-specific evaluation are future improvements. The entire corpus is embedded during an index rebuild, so large-corpus ingestion is not asynchronous. Request-body size limits should also be set at a gateway; application per-file validation happens after multipart spooling.
+Filters apply before evidence is returned. Trusted manually supplied applicability metadata is distinct from semantic support and from similarity. Superseded versions remain available for historical questions. Deletion invalidates dependent answers/jobs and unused vectors. Saved answers prevent explanation inputs from changing on later ingestion; deliberate deletion removes dependent saved material.
 
-Source attribution is now implemented with genuine SHAP and LIME over the validated-answer retention game. See [method, baseline, budgets and tests](EXPLAINABILITY.md). These values do not replace independent correctness evaluation.
+## Verification and publication
+
+The provider emits structured claims with source IDs restricted to supplied passages. The server derives offsets from unique verbatim quotes. Deterministic rules reject known contradictions and recompute declared arithmetic; passing them still requires semantic verification. The default LLM verifier receives the question, cited evidence and a bounded set of alternative passages, with exact conflict quote validation. An NLI verifier is an explicit research alternative, not a fallback.
+
+The publisher owns displayed text and only joins supported claim text with citation markers. Partial answers list unmet facets. No useful support produces abstention; unavailable infrastructure produces a failed answer when nothing can be published. Known token usage on protocol errors remains metered. Timeouts, provider errors and malformed responses cannot become supported claims. Model retries, automatic repair and silent fallback are disabled.
+
+Bounded retrieval is not exhaustive conflict discovery. Deterministic entity/unit/date rules are intentionally limited, and LLM agreement is not independent truth verification. Prompt framing and schema checks do not solve prompt injection.
+
+## Source experiments
+
+One persisted worker evaluates at most four disjoint groups with exact SHAP. It uses the original source snapshot, generator/verifier settings and the original full-context outcome. Unselected passages remain fixed. Generator sensitivity and fixed-claim verifier attribution have different score definitions and are labelled separately. Jobs record measured coalitions, calls, tokens and failures; failed calls are never zero-valued coalitions. Queue capacity is eight; the orchestration budget is 180 seconds/100 attempts. An in-flight provider call can finish after the budget expires.
+
+This is a single-process, single-workspace CPU application. No distributed queue, tenant isolation, per-document ACLs, gateway rate limiting, automated retention, OCR or horizontal scaling is implemented. The shared key protects the whole workspace. Local logs report IDs, paths, stages, durations and usage without source text or keys. No cloud deployment was performed.

@@ -1,0 +1,633 @@
+{
+  "created_at_utc": "2026-12-23T14:29:04.793335+00:00",
+  "code_revision": "00a7d0b50e435f898bb80497f0738f89fd792ac8",
+  "source_sha256_lf": {
+    "backend/__init__.py": "8270f6317d07dae3e1922f97a01c87ce49d06c57daa117327c241bf0cb670545",
+    "backend/config.py": "f29adb1f22cb7ca6ad3014b7335a2af57c6f82cc74706336bb26187696850f63",
+    "backend/contracts.py": "344d74649747cb7362c583b68ad6446c5e2aa854f2a18eadcf91d5b752e2fada",
+    "backend/embeddings/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/embeddings/embedder.py": "df25bafc00d4d7933d9316812b0ad9532ebb29d7d07929c716383c9ae365324d",
+    "backend/evaluation/__init__.py": "3c97b528bddfe91967b86cb2e77ee9662fc6f80d1ddcd5325f2fac8ee8e88444",
+    "backend/evaluation/metrics.py": "0e8935caa6de03c379bdb7fb73df1c326f370a1fbc2116d1e1554a46f744ac49",
+    "backend/evaluation/protocol.py": "627f9fce63d60344d425a42d7d7a38c63cc92e5c4a1e265eb78e5bb163f8a7f7",
+    "backend/evaluation/quality_gates.py": "f0b703f77543b954fd3db3fa63e1cf89240d1da115027743c78be4b424f2ef39",
+    "backend/explainability/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/explainability/ablation.py": "84b2ed3d2f4d54bdea4fe07b77333d0b6fc9863c4f72749318024b21096af209",
+    "backend/explainability/coalitions.py": "e1e4288ee016b30327db42d797600ff5f6fed5a3f565a7c1112001ea9a862037",
+    "backend/explainability/counterfactual.py": "e4e46ed9af2b39fb59f22f6a855feed8d3b52bca4d2ffddea953e3da03564b83",
+    "backend/explainability/jobs.py": "8abe509c0e55ef728fe4c3014b527083b862fa5a25d3fafbd7cb748825f29887",
+    "backend/explainability/shap_attribution.py": "97e22f66bc35af2a4f4032ffde33957c68d06d556592f5d40f47d40a4d6b22e9",
+    "backend/explainability/similarity.py": "ec37cd7c0696d625c7dcd6fc972fdea79ee531ef3f9edec48c0b00841585e591",
+    "backend/explainability/token_attribution.py": "bbcdfb31618182467f0a3409b40e74337d88b3f6dc362392043b94857fb7769a",
+    "backend/generation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/generation/draft.py": "aa2b3483d41a33d3a8f6ade9175f55f74cb7dad5d96010d0db81a189037ddfa9",
+    "backend/generation/generator.py": "dd0e4b3f6ac0fd5e2212fe47a49fc54a005ce09edee57811d54c56b11dc1fe2e",
+    "backend/ingestion/chunker.py": "b2a243a579f00dd18f2d1620ccc548d8802a40c1d081eeb895c5e21fc0d36a18",
+    "backend/ingestion/loader.py": "f3569893a8698db3871cde458eb6d33e5c269c4e22d8c07732bf4ac739df64c0",
+    "backend/ingestion/token_chunks.py": "e2ba1a3c6358fab928dd415522bfc046b3a3c0d9f016a4f9250c7bb98437735d",
+    "backend/main.py": "4d832293c31972ca7ecacdf5403217882c008ea59c459f2bdcc1ed83cff938fd",
+    "backend/migrations.py": "666eb70712f8efa9e981989967134751728f7c9b269f2bd08c3555505758f09b",
+    "backend/provider.py": "4afec7af3f0a9bb57132fef91d014fc032304c6d5ebbfea0593f46e7d286194f",
+    "backend/publication.py": "a85baf696c7226fcca6c107a87700ea408120aa476a7a143c57e45cf472eec16",
+    "backend/search.py": "18ce34ec75ad16ea5a65fe9d5191a55858c08507cd7c4f70c5f05bb596b266be",
+    "backend/service.py": "af27d03686d4dfb5c9e431981d35a0536af74b870f009c4379ce5234074c86f8",
+    "backend/store.py": "a5edddfb46cfcb657ed07c778f9b8fe547c6f4aae246f4252cc6fbdd61fe8f0b",
+    "backend/test_generator.py": "1ba918ff13f5b15680c0d819d393a693a32c6f9d873d1e1bb07957a0781da0ff",
+    "backend/test_shap.py": "49ceb7a2a1e66a747b9a72897378b4994c94574a6133f7fe2c3e194d22f86f63",
+    "backend/verification/__init__.py": "40119b08ac1f4b092e9aea6915a17eb6cbff201a0d176be2847bd7d64fbaeba9",
+    "backend/verification/baseline.py": "85758275b520b43c376e08308f98e2cbc46a619b5da6094064182e3d37b0c79f",
+    "backend/verification/policy.py": "92369b8289ea6b9df7871502830d2136fc3fae0646d1845960aee28e3f42fffc",
+    "backend/verification/quantities.py": "79eb9c552b5b3f9660e250f81e2f98b000af55e2c8766fa0dd9b5892f6995bbc",
+    "backend/verification/semantic.py": "8732a00730b0d8e43f1c5144f2ccce8ba76ff2919daa4882ba9cf8a3a82273f0",
+    "backend/verification/spans.py": "05eda1fa3577cbcfacefee80d80acdd4b872f535863294d48071c021263c5ec6",
+    "backend/verified_service.py": "360c64f6be5eec07b97330adcdd3d1176a2894176bc5e4e2a15892b286c9c215",
+    "scripts/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scripts/build_development_suite.py": "32b8378cf4e3e1752cce7663de9791cbac6fe96365b1bdffc9b879c3a2ed64dd",
+    "scripts/capture_baseline.py": "a6641d8dd65614cf5349e9dd7207f8b660c147c975c8df332b5938d52f427030",
+    "scripts/compare_retrieval.py": "fab03078070b2d6241a6c78b39659c852f7c8849ad71a77f96e6f507aaa7a33e",
+    "scripts/container_smoke.py": "43e292784d01663cae170d9691d25f86e5a1081eb32df3914b28d55e3c11de1a",
+    "scripts/evaluate.py": "cbd5ccb780700c44e8743dc36cec1ac7783f4983717da5d6228df7493914ca63",
+    "scripts/evaluate_attribution.py": "116ffe1f40cbb56de0f900d1bd01f169eb92e82e0663b3322957a1b8ce072e1e",
+    "scripts/evaluate_verified.py": "a222c431f877a3bf62bf2d14a00c4c77bd785a9fcbac85612f98060e00d9a870",
+    "scripts/export_contracts.py": "5b5fb3a50c33d38b2b0c151cf44708f9bed9f2a588a1b74f41c727549962546f",
+    "scripts/live_smoke.py": "7b422a23af129553e8cb676f6909e18d05c63be1c87a918eb92aad584f7ea8e3",
+    "scripts/offline_demo.py": "5a12150ffa35292161635fea6c76b105577faee44dd7997d707df3309a86054e"
+  },
+  "dataset_sha256_lf": "3d2b239cee531cf9f2ef507ee92bcdce668865e4a141885d7bc875d05c61e14d",
+  "packages": {
+    "pydantic": "2.10.4",
+    "fastapi": "0.168.4",
+    "numpy": "2.5.5",
+    "sentence-transformers": "5.7.0",
+    "faiss-cpu": "1.16.1",
+    "openai": "2.54.0",
+    "torch": "2.8.0+cpu"
+  },
+  "fallback_used": false,
+  "native_thread_limits": {
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "NUMBA_NUM_THREADS": "2"
+  },
+  "mode": "replay",
+  "component": "llm",
+  "dataset_scope": "Self-authored synthetic development replay suite; no independent annotation or held-out quality claim",
+  "annotation_status": "independent human adjudication pending",
+  "split": "dev",
+  "model": "openai/gpt-oss-20b",
+  "verifier_version": "llm-evidence-v1",
+  "retrieval_method": "dense",
+  "repair_enabled": false,
+  "configuration": {
+    "XRAG_EMBEDDING_MODEL": "sentence-transformers/all-MiniLM-L6-v2",
+    "XRAG_EMBEDDING_REVISION": null,
+    "XRAG_LOCAL_MODELS_ONLY": "1",
+    "XRAG_NLI_MODEL": null,
+    "XRAG_NLI_REVISION": null,
+    "XRAG_NLI_THRESHOLD": null,
+    "GROQ_MODEL": "openai/gpt-oss-20b",
+    "XRAG_VERIFIER_MODEL": null
+  },
+  "rows": [
+    {
+      "id": "dev-001",
+      "family": "meridian",
+      "category": "direct",
+      "question": "What annual leave do permanent Meridian staff receive?",
+      "gold_status": "supported",
+      "predicted_status": "supported",
+      "reason": "The cited passage explicitly states that permanent staff at Meridian receive 18 days of annual leave, matching the claim.",
+      "exact_spans": true,
+      "assessment": {
+        "claim": {
+          "claim_id": "dev-001",
+          "text": "Permanent staff receive 18 days of annual leave.",
+          "type": "direct",
+          "evidence": [
+            {
+              "passage_id": "meridian-a:0",
+              "start": 0,
+              "end": 153,
+              "quote": "Permanent staff at Meridian receive 18 days of annual leave. Contractors receive 0 days of annual leave. Up to 4 unused annual leave days can carry over.",
+              "role": "support"
+            }
+          ],
+          "requested_question_facet": "What annual leave do permanent Meridian staff receive?",
+          "calculation": null
+        },
+        "verification": {
+          "status": "supported",
+          "reason": "The cited passage explicitly states that permanent staff at Meridian receive 18 days of annual leave, matching the claim.",
+          "relevant_spans": [
+            {
+              "passage_id": "meridian-a:0",
+              "start": 0,
+              "end": 153,
+              "quote": "Permanent staff at Meridian receive 18 days of annual leave. Contractors receive 0 days of annual leave. Up to 4 unused annual leave days can carry over.",
+              "role": "support"
+            }
+          ],
+          "deterministic_checks": {
+            "span_alignment": true,
+            "semantic_required": true,
+            "deterministic_rules": "Span, literal quantity and applicable rule checks passed; semantic verification still required"
+          },
+          "verifier_id": "openai/gpt-oss-20b",
+          "verifier_version": "llm-evidence-v1",
+          "raw_diagnostic_scores": {}
+        },
+        "raw_candidate": {
+          "text": "Permanent staff receive 18 days of annual leave.",
+          "facet": "What annual leave do permanent Meridian staff receive?",
+          "type": "direct",
+          "evidence": [
+            {
+              "source_id": "meridian-a:0",
+              "quote": "Permanent staff at Meridian receive 18 days of annual leave. Contractors receive 0 days of annual leave. Up to 4 unused annual leave days can carry over.",
+              "start": 0,
+              "end": 153,
+              "role": "support"
+            }
+          ],
+          "calculation": null
+        }
+      },
+      "usage": {
+        "verification_calls_attempted": 1,
+        "provider_calls_attempted": 1,
+        "provider_calls": 1,
+        "prompt_tokens": 1052,
+        "completion_tokens": 76,
+        "total_tokens": 1128
+      },
+      "outcome": "completed",
+      "duration_ms": 4059.54
+    },
+    {
+      "id": "dev-002",
+      "family": "meridian",
+      "category": "negation",
+      "question": "Are permanent staff denied annual leave?",
+      "gold_status": "contradicted",
+      "predicted_status": "contradicted",
+      "reason": "The cited passage explicitly states that permanent staff receive 18 days of annual leave, directly contradicting the claim that they do not receive 18 days.",
+      "exact_spans": true,
+      "assessment": {
+        "claim": {
+          "claim_id": "dev-002",
+          "text": "Permanent staff do not receive 18 days of annual leave.",
+          "type": "direct",
+          "evidence": [
+            {
+              "passage_id": "meridian-a:0",
+              "start": 0,
+              "end": 153,
+              "quote": "Permanent staff at Meridian receive 18 days of annual leave. Contractors receive 0 days of annual leave. Up to 4 unused annual leave days can carry over.",
+              "role": "support"
+            }
+          ],
+          "requested_question_facet": "Are permanent staff denied annual leave?",
+          "calculation": null
+        },
+        "verification": {
+          "status": "contradicted",
+          "reason": "The cited passage explicitly states that permanent staff receive 18 days of annual leave, directly contradicting the claim that they do not receive 18 days.",
+          "relevant_spans": [
+            {
+              "passage_id": "meridian-a:0",
+              "start": 0,
+              "end": 153,
+              "quote": "Permanent staff at Meridian receive 18 days of annual leave. Contractors receive 0 days of annual leave. Up to 4 unused annual leave days can carry over.",
+              "role": "support"
+            }
+          ],
+          "deterministic_checks": {
+            "span_alignment": true,
+            "semantic_required": true,
+            "deterministic_rules": "Span, literal quantity and applicable rule checks passed; semantic verification still required"
+          },
+          "verifier_id": "openai/gpt-oss-20b",
+          "verifier_version": "llm-evidence-v1",
+          "raw_diagnostic_scores": {}
+        },
+        "raw_candidate": {
+          "text": "Permanent staff do not receive 18 days of annual leave.",
+          "facet": "Are permanent staff denied annual leave?",
+          "type": "direct",
+          "evidence": [
+            {
+              "source_id": "meridian-a:0",
+              "quote": "Permanent staff at Meridian receive 18 days of annual leave. Contractors receive 0 days of annual leave. Up to 4 unused annual leave days can carry over.",
+              "start": 0,
+              "end": 153,
+              "role": "support"
+            }
+          ],
+          "calculation": null
+        }
+      },
+      "usage": {
+        "verification_calls_attempted": 1,
+        "provider_calls_attempted": 1,
+        "provider_calls": 1,
+        "prompt_tokens": 1052,
+        "completion_tokens": 93,
+        "total_tokens": 1145
+      },
+      "outcome": "completed",
+      "duration_ms": 1381.39
+    },
+    {
+      "id": "dev-003",
+      "family": "meridian",
+      "category": "entity_quantity",
+      "question": "What is the contractor annual leave allowance?",
+      "gold_status": "contradicted",
+      "predicted_status": "contradicted",
+      "reason": "The cited passage explicitly states that contractors receive 0 days of annual leave, which directly contradicts the claim that contractors receive 18 days of annual leave.",
+      "exact_spans": true,
+      "assessment": {
+        "claim": {
+          "claim_id": "dev-003",
+          "text": "Contractors receive 18 days of annual leave.",
+          "type": "direct",
+          "evidence": [
+            {
+              "passage_id": "meridian-a:0",
+              "start": 0,
+              "end": 153,
+              "quote": "Permanent staff at Meridian receive 18 days of annual leave. Contractors receive 0 days of annual leave. Up to 4 unused annual leave days can carry over.",
+              "role": "support"
+            }
+          ],
+          "requested_question_facet": "What is the contractor annual leave allowance?",
+          "calculation": null
+        },
+        "verification": {
+          "status": "contradicted",
+          "reason": "The cited passage explicitly states that contractors receive 0 days of annual leave, which directly contradicts the claim that contractors receive 18 days of annual leave.",
+          "relevant_spans": [
+            {
+              "passage_id": "meridian-a:0",
+              "start": 0,
+              "end": 153,
+              "quote": "Permanent staff at Meridian receive 18 days of annual leave. Contractors receive 0 days of annual leave. Up to 4 unused annual leave days can carry over.",
+              "role": "support"
+            }
+          ],
+          "deterministic_checks": {
+            "span_alignment": true,
+            "semantic_required": true,
+            "deterministic_rules": "Span, literal quantity and applicable rule checks passed; semantic verification still required"
+          },
+          "verifier_id": "openai/gpt-oss-20b",
+          "verifier_version": "llm-evidence-v1",
+          "raw_diagnostic_scores": {}
+        },
+        "raw_candidate": {
+          "text": "Contractors receive 18 days of annual leave.",
+          "facet": "What is the contractor annual leave allowance?",
+          "type": "direct",
+          "evidence": [
+            {
+              "source_id": "meridian-a:0",
+              "quote": "Permanent staff at Meridian receive 18 days of annual leave. Contractors receive 0 days of annual leave. Up to 4 unused annual leave days can carry over.",
+              "start": 0,
+              "end": 153,
+              "role": "support"
+            }
+          ],
+          "calculation": null
+        }
+      },
+      "usage": {
+        "verification_calls_attempted": 1,
+        "provider_calls_attempted": 1,
+        "provider_calls": 1,
+        "prompt_tokens": 1051,
+        "completion_tokens": 89,
+        "total_tokens": 1140
+      },
+      "outcome": "completed",
+      "duration_ms": 1167.4
+    },
+    {
+      "id": "dev-004",
+      "family": "meridian",
+      "category": "multi_passage",
+      "question": "State the permanent staff allowance and carryover expiry.",
+      "gold_status": "supported",
+      "predicted_status": "supported",
+      "reason": "The cited passages provide the necessary evidence: meridian‑a states that permanent staff receive 18 days of annual leave, and meridian‑b states that carried‑over leave expires on March 31, 2026. Both statements directly support the claim with no contradictory evidence.",
+      "exact_spans": true,
+      "assessment": {
+        "claim": {
+          "claim_id": "dev-004",
+          "text": "Permanent staff receive 18 annual leave days, and carried-over leave expires on March 31, 2026.",
+          "type": "direct",
+          "evidence": [
+            {
+              "passage_id": "meridian-a:0",
+              "start": 0,
+              "end": 153,
+              "quote": "Permanent staff at Meridian receive 18 days of annual leave. Contractors receive 0 days of annual leave. Up to 4 unused annual leave days can carry over.",
+              "role": "support"
+            },
+            {
+              "passage_id": "meridian-b:0",
+              "start": 0,
+              "end": 101,
+              "quote": "Carried-over Meridian leave expires on March 31, 2026. Sick leave is a separate allowance of 10 days.",
+              "role": "support"
+            }
+          ],
+          "requested_question_facet": "State the permanent staff allowance and carryover expiry.",
+          "calculation": null
+        },
+        "verification": {
+          "status": "supported",
+          "reason": "The cited passages provide the necessary evidence: meridian‑a states that permanent staff receive 18 days of annual leave, and meridian‑b states that carried‑over leave expires on March 31, 2026. Both statements directly support the claim with no contradictory evidence.",
+          "relevant_spans": [
+            {
+              "passage_id": "meridian-a:0",
+              "start": 0,
+              "end": 153,
+              "quote": "Permanent staff at Meridian receive 18 days of annual leave. Contractors receive 0 days of annual leave. Up to 4 unused annual leave days can carry over.",
+              "role": "support"
+            },
+            {
+              "passage_id": "meridian-b:0",
+              "start": 0,
+              "end": 101,
+              "quote": "Carried-over Meridian leave expires on March 31, 2026. Sick leave is a separate allowance of 10 days.",
+              "role": "support"
+            }
+          ],
+          "deterministic_checks": {
+            "span_alignment": true,
+            "semantic_required": true,
+            "deterministic_rules": "Span, literal quantity and applicable rule checks passed; semantic verification still required"
+          },
+          "verifier_id": "openai/gpt-oss-20b",
+          "verifier_version": "llm-evidence-v1",
+          "raw_diagnostic_scores": {}
+        },
+        "raw_candidate": {
+          "text": "Permanent staff receive 18 annual leave days, and carried-over leave expires on March 31, 2026.",
+          "facet": "State the permanent staff allowance and carryover expiry.",
+          "type": "direct",
+          "evidence": [
+            {
+              "source_id": "meridian-a:0",
+              "quote": "Permanent staff at Meridian receive 18 days of annual leave. Contractors receive 0 days of annual leave. Up to 4 unused annual leave days can carry over.",
+              "start": 0,
+              "end": 153,
+              "role": "support"
+            },
+            {
+              "source_id": "meridian-b:0",
+              "quote": "Carried-over Meridian leave expires on March 31, 2026. Sick leave is a separate allowance of 10 days.",
+              "start": 0,
+              "end": 101,
+              "role": "support"
+            }
+          ],
+          "calculation": null
+        }
+      },
+      "usage": {
+        "verification_calls_attempted": 1,
+        "provider_calls_attempted": 1,
+        "provider_calls": 1,
+        "prompt_tokens": 1499,
+        "completion_tokens": 160,
+        "total_tokens": 1659
+      },
+      "outcome": "completed",
+      "duration_ms": 1267.28
+    },
+    {
+      "id": "dev-005",
+      "family": "meridian",
+      "category": "insufficient",
+      "question": "How much parental leave is provided?",
+      "gold_status": "insufficient_evidence",
+      "predicted_status": "insufficient_evidence",
+      "reason": "Claim contains a quantity/date absent from cited evidence",
+      "exact_spans": true,
+      "assessment": {
+        "claim": {
+          "claim_id": "dev-005",
+          "text": "Meridian provides 6 months of parental leave.",
+          "type": "direct",
+          "evidence": [
+            {
+              "passage_id": "meridian-a:0",
+              "start": 0,
+              "end": 153,
+              "quote": "Permanent staff at Meridian receive 18 days of annual leave. Contractors receive 0 days of annual leave. Up to 4 unused annual leave days can carry over.",
+              "role": "support"
+            }
+          ],
+          "requested_question_facet": "How much parental leave is provided?",
+          "calculation": null
+        },
+        "verification": {
+          "status": "insufficient_evidence",
+          "reason": "Claim contains a quantity/date absent from cited evidence",
+          "relevant_spans": [
+            {
+              "passage_id": "meridian-a:0",
+              "start": 0,
+              "end": 153,
+              "quote": "Permanent staff at Meridian receive 18 days of annual leave. Contractors receive 0 days of annual leave. Up to 4 unused annual leave days can carry over.",
+              "role": "support"
+            }
+          ],
+          "deterministic_checks": {
+            "span_alignment": true,
+            "semantic_required": true,
+            "deterministic_rules": "Claim contains a quantity/date absent from cited evidence"
+          },
+          "verifier_id": "deterministic-evidence-checks",
+          "verifier_version": "1",
+          "raw_diagnostic_scores": {}
+        },
+        "raw_candidate": {
+          "text": "Meridian provides 6 months of parental leave.",
+          "facet": "How much parental leave is provided?",
+          "type": "direct",
+          "evidence": [
+            {
+              "source_id": "meridian-a:0",
+              "quote": "Permanent staff at Meridian receive 18 days of annual leave. Contractors receive 0 days of annual leave. Up to 4 unused annual leave days can carry over.",
+              "start": 0,
+              "end": 153,
+              "role": "support"
+            }
+          ],
+          "calculation": null
+        }
+      },
+      "usage": {},
+      "outcome": "completed",
+      "duration_ms": 0.28
+    },
+    {
+      "id": "dev-006",
+      "family": "harbor",
+      "category": "direct",
+      "question": "How soon must Harbor incidents be reported?",
+      "gold_status": "supported",
+      "predicted_status": "supported",
+      "reason": "The cited passage explicitly states that Harbor staff must report security incidents to SecOps within 60 minutes, which directly supports the claim that Harbor incidents must be reported within 60 minutes.",
+      "exact_spans": true,
+      "assessment": {
+        "claim": {
+          "claim_id": "dev-006",
+          "text": "Harbor incidents must be reported within 60 minutes.",
+          "type": "direct",
+          "evidence": [
+            {
+              "passage_id": "harbor-a:0",
+              "start": 0,
+              "end": 138,
+              "quote": "Harbor staff must report security incidents to SecOps within 60 minutes. Customer records must never be stored in personal cloud accounts.",
+              "role": "support"
+            }
+          ],
+          "requested_question_facet": "How soon must Harbor incidents be reported?",
+          "calculation": null
+        },
+        "verification": {
+          "status": "supported",
+          "reason": "The cited passage explicitly states that Harbor staff must report security incidents to SecOps within 60 minutes, which directly supports the claim that Harbor incidents must be reported within 60 minutes.",
+          "relevant_spans": [
+            {
+              "passage_id": "harbor-a:0",
+              "start": 0,
+              "end": 138,
+              "quote": "Harbor staff must report security incidents to SecOps within 60 minutes. Customer records must never be stored in personal cloud accounts.",
+              "role": "support"
+            }
+          ],
+          "deterministic_checks": {
+            "span_alignment": true,
+            "semantic_required": true,
+            "deterministic_rules": "Span, literal quantity and applicable rule checks passed; semantic verification still required"
+          },
+          "verifier_id": "openai/gpt-oss-20b",
+          "verifier_version": "llm-evidence-v1",
+          "raw_diagnostic_scores": {}
+        },
+        "raw_candidate": {
+          "text": "Harbor incidents must be reported within 60 minutes.",
+          "facet": "How soon must Harbor incidents be reported?",
+          "type": "direct",
+          "evidence": [
+            {
+              "source_id": "harbor-a:0",
+              "quote": "Harbor staff must report security incidents to SecOps within 60 minutes. Customer records must never be stored in personal cloud accounts.",
+              "start": 0,
+              "end": 138,
+              "role": "support"
+            }
+          ],
+          "calculation": null
+        }
+      },
+      "usage": {
+        "verification_calls_attempted": 1,
+        "provider_calls_attempted": 1,
+        "provider_calls": 1,
+        "prompt_tokens": 1042,
+        "completion_tokens": 90,
+        "total_tokens": 1132
+      },
+      "outcome": "completed",
+      "duration_ms": 1348.03
+    }
+  ],
+  "limitations": [
+    "Self-authored synthetic development cases; independent human adjudication remains pending.",
+    "Replay evaluates provided candidates, not the generator's ability to produce a complete correct answer.",
+    "All attempted cases and unavailable checks remain visible. No holdout tuning or blind generalization claim.",
+    "The legacy adapter uses the first cited quote because the historical generator supported one quote per claim."
+  ],
+  "embedding_fingerprint": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+  "provider_budget": {
+    "limit": 6,
+    "attempted_calls": 5,
+    "skipped_calls": 0
+  },
+  "metrics": {
+    "completion": {
+      "success": 6,
+      "total": 6,
+      "estimate": 1.0,
+      "wilson_95_interval": [
+        0.6096657120978346,
+        1
+      ]
+    },
+    "candidate_publication_precision": {
+      "success": 3,
+      "total": 3,
+      "estimate": 1.0,
+      "wilson_95_interval": [
+        0.4385029682449546,
+        1
+      ]
+    },
+    "supported_candidate_coverage": {
+      "success": 3,
+      "total": 3,
+      "estimate": 1.0,
+      "wilson_95_interval": [
+        0.4385029682449546,
+        1
+      ]
+    },
+    "unsupported_candidate_acceptance": {
+      "success": 0,
+      "total": 3,
+      "estimate": 0.0,
+      "wilson_95_interval": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ]
+    },
+    "exact_span_alignment_on_accepted": {
+      "success": 3,
+      "total": 3,
+      "estimate": 1.0,
+      "wilson_95_interval": [
+        0.4385029682449546,
+        1
+      ]
+    },
+    "confusion_matrix": {
+      "supported": {
+        "supported": 3,
+        "contradicted": 0,
+        "insufficient_evidence": 0,
+        "verification_unavailable": 0
+      },
+      "contradicted": {
+        "supported": 0,
+        "contradicted": 2,
+        "insufficient_evidence": 0,
+        "verification_unavailable": 0
+      },
+      "insufficient_evidence": {
+        "supported": 0,
+        "contradicted": 0,
+        "insufficient_evidence": 1,
+        "verification_unavailable": 0
+      }
+    },
+    "human_answer_quality": null
+  },
+  "release_decision": "qualified development demonstration; independent validation and locked holdout not completed"
+}

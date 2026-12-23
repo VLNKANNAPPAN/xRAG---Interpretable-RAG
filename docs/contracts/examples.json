@@ -7,6 +7,7 @@
       "failure_reason": null,
       "original_question": "How much annual and parental leave is provided?",
       "published_claims": [],
+      "published_text": null,
       "stage_timings_ms": {},
       "status": "abstained",
       "unmet_facets": [
@@ -97,6 +98,7 @@
           }
         }
       ],
+      "published_text": "Employees receive 18 days of annual leave. [1]",
       "stage_timings_ms": {},
       "status": "answered",
       "unmet_facets": [],
@@ -110,6 +112,7 @@
       "failure_reason": "Illustrative verifier infrastructure failure.",
       "original_question": "How much annual and parental leave is provided?",
       "published_claims": [],
+      "published_text": null,
       "stage_timings_ms": {},
       "status": "failed",
       "unmet_facets": [
@@ -198,6 +201,7 @@
           }
         }
       ],
+      "published_text": "Employees receive 18 days of annual leave. [1]",
       "stage_timings_ms": {},
       "status": "partial",
       "unmet_facets": [

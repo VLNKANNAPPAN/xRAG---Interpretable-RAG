@@ -5,6 +5,7 @@ import numpy as np
 import pytest
 
 from backend.store import Store
+from tests.fakes import Tokenizer
 
 
 @pytest.fixture
@@ -21,6 +22,13 @@ def store(tmp_path, monkeypatch):
         return vectors / np.maximum(norm, 1e-9)
 
     monkeypatch.setattr("backend.store.embed_texts", fake_embed)
+    monkeypatch.setattr(
+        "backend.store.embedding_fingerprint", lambda: "test-embedding-v1"
+    )
+    monkeypatch.setattr(
+        "backend.store.tokenizer_config",
+        lambda: (Tokenizer(), 128, "test-embedding-v1"),
+    )
     return Store(tmp_path / "corpus")
 
 

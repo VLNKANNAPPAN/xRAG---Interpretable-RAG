@@ -1,0 +1,754 @@
+{
+  "created_at_utc": "2026-12-23T14:55:47.458944+00:00",
+  "code_revision": "00a7d0b50e435f898bb80497f0738f89fd792ac8",
+  "source_sha256_lf": {
+    "backend/__init__.py": "8270f6317d07dae3e1922f97a01c87ce49d06c57daa117327c241bf0cb670545",
+    "backend/config.py": "f29adb1f22cb7ca6ad3014b7335a2af57c6f82cc74706336bb26187696850f63",
+    "backend/contracts.py": "7006517b28e83374f622be6617f657c43a0b6ff58f5549d7251b0cb522b570f6",
+    "backend/embeddings/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/embeddings/embedder.py": "df25bafc00d4d7933d9316812b0ad9532ebb29d7d07929c716383c9ae365324d",
+    "backend/evaluation/__init__.py": "3c97b528bddfe91967b86cb2e77ee9662fc6f80d1ddcd5325f2fac8ee8e88444",
+    "backend/evaluation/metrics.py": "0e8935caa6de03c379bdb7fb73df1c326f370a1fbc2116d1e1554a46f744ac49",
+    "backend/evaluation/protocol.py": "627f9fce63d60344d425a42d7d7a38c63cc92e5c4a1e265eb78e5bb163f8a7f7",
+    "backend/evaluation/quality_gates.py": "f0b703f77543b954fd3db3fa63e1cf89240d1da115027743c78be4b424f2ef39",
+    "backend/evidence.py": "c691e01f1266f1e79ab04f270b9afa1c391ca1f673dcd5fe128db23f97e9c15d",
+    "backend/explainability/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/explainability/ablation.py": "84b2ed3d2f4d54bdea4fe07b77333d0b6fc9863c4f72749318024b21096af209",
+    "backend/explainability/coalitions.py": "e1e4288ee016b30327db42d797600ff5f6fed5a3f565a7c1112001ea9a862037",
+    "backend/explainability/counterfactual.py": "e4e46ed9af2b39fb59f22f6a855feed8d3b52bca4d2ffddea953e3da03564b83",
+    "backend/explainability/jobs.py": "9f8486c13dc1db64248dba19a2da28c38e61f80507e38b43facebe4dcf587da0",
+    "backend/explainability/shap_attribution.py": "97e22f66bc35af2a4f4032ffde33957c68d06d556592f5d40f47d40a4d6b22e9",
+    "backend/explainability/similarity.py": "ec37cd7c0696d625c7dcd6fc972fdea79ee531ef3f9edec48c0b00841585e591",
+    "backend/explainability/token_attribution.py": "bbcdfb31618182467f0a3409b40e74337d88b3f6dc362392043b94857fb7769a",
+    "backend/generation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/generation/draft.py": "4096f41d912073036989e5bf5f59b0a83d7eab9287e384fa0e1b0f6c7506c9cc",
+    "backend/generation/generator.py": "c360bd953dfa5c56ef29c2ba71b92149df5de92749acf7c5149747a301faf3aa",
+    "backend/ingestion/chunker.py": "b2a243a579f00dd18f2d1620ccc548d8802a40c1d081eeb895c5e21fc0d36a18",
+    "backend/ingestion/loader.py": "f3569893a8698db3871cde458eb6d33e5c269c4e22d8c07732bf4ac739df64c0",
+    "backend/ingestion/token_chunks.py": "d693f877344e8f8c2b6b1d71b66d81d9be07c2814728b3a264965af520d458bb",
+    "backend/main.py": "4a6f44be10ed9218efad519d8c1ba952b80ea224e056900837796a7aa8608d6a",
+    "backend/migrations.py": "666eb70712f8efa9e981989967134751728f7c9b269f2bd08c3555505758f09b",
+    "backend/provider.py": "4005e06edd2af44cb21ae70befa421d49348c928210d6afca22a95e0d3ba311f",
+    "backend/publication.py": "a85baf696c7226fcca6c107a87700ea408120aa476a7a143c57e45cf472eec16",
+    "backend/search.py": "4080b93c8872774e214a71536cf9d37a2e23b0211658415583d0f97534519499",
+    "backend/service.py": "af27d03686d4dfb5c9e431981d35a0536af74b870f009c4379ce5234074c86f8",
+    "backend/store.py": "a5edddfb46cfcb657ed07c778f9b8fe547c6f4aae246f4252cc6fbdd61fe8f0b",
+    "backend/test_generator.py": "1ba918ff13f5b15680c0d819d393a693a32c6f9d873d1e1bb07957a0781da0ff",
+    "backend/test_shap.py": "49ceb7a2a1e66a747b9a72897378b4994c94574a6133f7fe2c3e194d22f86f63",
+    "backend/verification/__init__.py": "40119b08ac1f4b092e9aea6915a17eb6cbff201a0d176be2847bd7d64fbaeba9",
+    "backend/verification/baseline.py": "85758275b520b43c376e08308f98e2cbc46a619b5da6094064182e3d37b0c79f",
+    "backend/verification/policy.py": "92369b8289ea6b9df7871502830d2136fc3fae0646d1845960aee28e3f42fffc",
+    "backend/verification/quantities.py": "79eb9c552b5b3f9660e250f81e2f98b000af55e2c8766fa0dd9b5892f6995bbc",
+    "backend/verification/semantic.py": "9dba47c0da2ca73ad60abcd50ce36d1d561f2802631779b570abb6ce43dc9bc7",
+    "backend/verification/spans.py": "05eda1fa3577cbcfacefee80d80acdd4b872f535863294d48071c021263c5ec6",
+    "backend/verified_service.py": "63a2e838084e1ea55d4d3e61057af786ac674996544de3e69fdcdee12a5aef1e",
+    "scripts/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scripts/build_development_suite.py": "32b8378cf4e3e1752cce7663de9791cbac6fe96365b1bdffc9b879c3a2ed64dd",
+    "scripts/capture_baseline.py": "a6641d8dd65614cf5349e9dd7207f8b660c147c975c8df332b5938d52f427030",
+    "scripts/compare_retrieval.py": "fab03078070b2d6241a6c78b39659c852f7c8849ad71a77f96e6f507aaa7a33e",
+    "scripts/container_smoke.py": "43e292784d01663cae170d9691d25f86e5a1081eb32df3914b28d55e3c11de1a",
+    "scripts/evaluate.py": "cbd5ccb780700c44e8743dc36cec1ac7783f4983717da5d6228df7493914ca63",
+    "scripts/evaluate_attribution.py": "116ffe1f40cbb56de0f900d1bd01f169eb92e82e0663b3322957a1b8ce072e1e",
+    "scripts/evaluate_verified.py": "48a42ae6a5650a73275e651ea0ce02011bf87b06ec79b92551ca77108d8539cc",
+    "scripts/export_contracts.py": "5b5fb3a50c33d38b2b0c151cf44708f9bed9f2a588a1b74f41c727549962546f",
+    "scripts/live_smoke.py": "7b422a23af129553e8cb676f6909e18d05c63be1c87a918eb92aad584f7ea8e3",
+    "scripts/offline_demo.py": "0bc7bedbdae89050a9caadf3fe78a4a30750cf57a364dd720bcd8a399795d632"
+  },
+  "dataset_sha256_lf": "3d2b239cee531cf9f2ef507ee92bcdce668865e4a141885d7bc875d05c61e14d",
+  "packages": {
+    "pydantic": "2.10.4",
+    "fastapi": "0.168.4",
+    "numpy": "2.5.5",
+    "sentence-transformers": "5.7.0",
+    "faiss-cpu": "1.16.1",
+    "openai": "2.54.0",
+    "torch": "2.8.0+cpu"
+  },
+  "fallback_used": false,
+  "native_thread_limits": {
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "NUMBA_NUM_THREADS": "2"
+  },
+  "mode": "replay",
+  "component": "llm",
+  "dataset_scope": "Self-authored synthetic development replay suite; no independent annotation or held-out quality claim",
+  "annotation_status": "independent human adjudication pending",
+  "split": "dev",
+  "model": "openai/gpt-oss-20b",
+  "verifier_version": "llm-evidence-v3",
+  "retrieval_method": "dense",
+  "repair_enabled": false,
+  "configuration": {
+    "XRAG_EMBEDDING_MODEL": "sentence-transformers/all-MiniLM-L6-v2",
+    "XRAG_EMBEDDING_REVISION": null,
+    "XRAG_LOCAL_MODELS_ONLY": "1",
+    "XRAG_NLI_MODEL": null,
+    "XRAG_NLI_REVISION": null,
+    "XRAG_NLI_THRESHOLD": null,
+    "GROQ_MODEL": "openai/gpt-oss-20b",
+    "XRAG_VERIFIER_MODEL": null
+  },
+  "rows": [
+    {
+      "id": "dev-001",
+      "family": "meridian",
+      "category": "direct",
+      "question": "What annual leave do permanent Meridian staff receive?",
+      "gold_status": "supported",
+      "predicted_status": "supported",
+      "reason": "The cited passage explicitly states that permanent staff receive 18 days of annual leave.",
+      "exact_spans": true,
+      "assessment": {
+        "claim": {
+          "claim_id": "dev-001",
+          "text": "Permanent staff receive 18 days of annual leave.",
+          "type": "direct",
+          "evidence": [
+            {
+              "passage_id": "meridian-a:0",
+              "start": 0,
+              "end": 153,
+              "quote": "Permanent staff at Meridian receive 18 days of annual leave. Contractors receive 0 days of annual leave. Up to 4 unused annual leave days can carry over.",
+              "role": "support"
+            }
+          ],
+          "requested_question_facet": "What annual leave do permanent Meridian staff receive?",
+          "calculation": null
+        },
+        "verification": {
+          "status": "supported",
+          "reason": "The cited passage explicitly states that permanent staff receive 18 days of annual leave.",
+          "relevant_spans": [
+            {
+              "passage_id": "meridian-a:0",
+              "start": 0,
+              "end": 153,
+              "quote": "Permanent staff at Meridian receive 18 days of annual leave. Contractors receive 0 days of annual leave. Up to 4 unused annual leave days can carry over.",
+              "role": "support"
+            }
+          ],
+          "deterministic_checks": {
+            "span_alignment": true,
+            "semantic_required": true,
+            "deterministic_rules": "Span, literal quantity and applicable rule checks passed; semantic verification still required"
+          },
+          "verifier_id": "openai/gpt-oss-20b",
+          "verifier_version": "llm-evidence-v3",
+          "raw_diagnostic_scores": {},
+          "diagnostics": {
+            "addresses_requested_facet": true
+          }
+        },
+        "raw_candidate": {
+          "text": "Permanent staff receive 18 days of annual leave.",
+          "facet": "What annual leave do permanent Meridian staff receive?",
+          "type": "direct",
+          "evidence": [
+            {
+              "source_id": "meridian-a:0",
+              "quote": "Permanent staff at Meridian receive 18 days of annual leave. Contractors receive 0 days of annual leave. Up to 4 unused annual leave days can carry over.",
+              "start": 0,
+              "end": 153,
+              "role": "support"
+            }
+          ],
+          "calculation": null
+        }
+      },
+      "usage": {
+        "verification_calls_attempted": 1,
+        "provider_calls_attempted": 1,
+        "provider_calls": 1,
+        "prompt_tokens": 785,
+        "completion_tokens": 83,
+        "total_tokens": 868
+      },
+      "outcome": "completed",
+      "duration_ms": 3778.21
+    },
+    {
+      "id": "dev-002",
+      "family": "meridian",
+      "category": "negation",
+      "question": "Are permanent staff denied annual leave?",
+      "gold_status": "contradicted",
+      "predicted_status": "contradicted",
+      "reason": "The cited evidence states that permanent staff receive 18 days of annual leave, directly contradicting the claim that they do not receive 18 days.",
+      "exact_spans": true,
+      "assessment": {
+        "claim": {
+          "claim_id": "dev-002",
+          "text": "Permanent staff do not receive 18 days of annual leave.",
+          "type": "direct",
+          "evidence": [
+            {
+              "passage_id": "meridian-a:0",
+              "start": 0,
+              "end": 153,
+              "quote": "Permanent staff at Meridian receive 18 days of annual leave. Contractors receive 0 days of annual leave. Up to 4 unused annual leave days can carry over.",
+              "role": "support"
+            }
+          ],
+          "requested_question_facet": "Are permanent staff denied annual leave?",
+          "calculation": null
+        },
+        "verification": {
+          "status": "contradicted",
+          "reason": "The cited evidence states that permanent staff receive 18 days of annual leave, directly contradicting the claim that they do not receive 18 days.",
+          "relevant_spans": [
+            {
+              "passage_id": "meridian-a:0",
+              "start": 0,
+              "end": 153,
+              "quote": "Permanent staff at Meridian receive 18 days of annual leave. Contractors receive 0 days of annual leave. Up to 4 unused annual leave days can carry over.",
+              "role": "support"
+            }
+          ],
+          "deterministic_checks": {
+            "span_alignment": true,
+            "semantic_required": true,
+            "deterministic_rules": "Span, literal quantity and applicable rule checks passed; semantic verification still required"
+          },
+          "verifier_id": "openai/gpt-oss-20b",
+          "verifier_version": "llm-evidence-v3",
+          "raw_diagnostic_scores": {},
+          "diagnostics": {
+            "addresses_requested_facet": true
+          }
+        },
+        "raw_candidate": {
+          "text": "Permanent staff do not receive 18 days of annual leave.",
+          "facet": "Are permanent staff denied annual leave?",
+          "type": "direct",
+          "evidence": [
+            {
+              "source_id": "meridian-a:0",
+              "quote": "Permanent staff at Meridian receive 18 days of annual leave. Contractors receive 0 days of annual leave. Up to 4 unused annual leave days can carry over.",
+              "start": 0,
+              "end": 153,
+              "role": "support"
+            }
+          ],
+          "calculation": null
+        }
+      },
+      "usage": {
+        "verification_calls_attempted": 1,
+        "provider_calls_attempted": 1,
+        "provider_calls": 1,
+        "prompt_tokens": 783,
+        "completion_tokens": 158,
+        "total_tokens": 941
+      },
+      "outcome": "completed",
+      "duration_ms": 1058.22
+    },
+    {
+      "id": "dev-006",
+      "family": "harbor",
+      "category": "direct",
+      "question": "How soon must Harbor incidents be reported?",
+      "gold_status": "supported",
+      "predicted_status": "supported",
+      "reason": "The cited passage explicitly states that Harbor staff must report security incidents to SecOps within 60 minutes, directly supporting the claim that Harbor incidents must be reported within 60 minutes.",
+      "exact_spans": true,
+      "assessment": {
+        "claim": {
+          "claim_id": "dev-006",
+          "text": "Harbor incidents must be reported within 60 minutes.",
+          "type": "direct",
+          "evidence": [
+            {
+              "passage_id": "harbor-a:0",
+              "start": 0,
+              "end": 138,
+              "quote": "Harbor staff must report security incidents to SecOps within 60 minutes. Customer records must never be stored in personal cloud accounts.",
+              "role": "support"
+            }
+          ],
+          "requested_question_facet": "How soon must Harbor incidents be reported?",
+          "calculation": null
+        },
+        "verification": {
+          "status": "supported",
+          "reason": "The cited passage explicitly states that Harbor staff must report security incidents to SecOps within 60 minutes, directly supporting the claim that Harbor incidents must be reported within 60 minutes.",
+          "relevant_spans": [
+            {
+              "passage_id": "harbor-a:0",
+              "start": 0,
+              "end": 138,
+              "quote": "Harbor staff must report security incidents to SecOps within 60 minutes. Customer records must never be stored in personal cloud accounts.",
+              "role": "support"
+            }
+          ],
+          "deterministic_checks": {
+            "span_alignment": true,
+            "semantic_required": true,
+            "deterministic_rules": "Span, literal quantity and applicable rule checks passed; semantic verification still required"
+          },
+          "verifier_id": "openai/gpt-oss-20b",
+          "verifier_version": "llm-evidence-v3",
+          "raw_diagnostic_scores": {},
+          "diagnostics": {
+            "addresses_requested_facet": true
+          }
+        },
+        "raw_candidate": {
+          "text": "Harbor incidents must be reported within 60 minutes.",
+          "facet": "How soon must Harbor incidents be reported?",
+          "type": "direct",
+          "evidence": [
+            {
+              "source_id": "harbor-a:0",
+              "quote": "Harbor staff must report security incidents to SecOps within 60 minutes. Customer records must never be stored in personal cloud accounts.",
+              "start": 0,
+              "end": 138,
+              "role": "support"
+            }
+          ],
+          "calculation": null
+        }
+      },
+      "usage": {
+        "verification_calls_attempted": 1,
+        "provider_calls_attempted": 1,
+        "provider_calls": 1,
+        "prompt_tokens": 770,
+        "completion_tokens": 120,
+        "total_tokens": 890
+      },
+      "outcome": "completed",
+      "duration_ms": 1127.35
+    },
+    {
+      "id": "dev-018",
+      "family": "cobalt",
+      "category": "entity_quantity",
+      "question": "How frequently can Cobalt requests be sent?",
+      "gold_status": "contradicted",
+      "predicted_status": "contradicted",
+      "reason": "Unresolved source conflict: The cited evidence states that a workspace may send 120 requests per minute, not per hour. The claim of 120 requests per hour is inconsistent with the provided evidence.",
+      "exact_spans": true,
+      "assessment": {
+        "claim": {
+          "claim_id": "dev-018",
+          "text": "A workspace may send 120 requests per hour.",
+          "type": "direct",
+          "evidence": [
+            {
+              "passage_id": "cobalt-a:0",
+              "start": 0,
+              "end": 130,
+              "quote": "Cobalt API accepts payloads up to 2 MB. A workspace may send 120 requests per minute. Exceeding the request rate returns HTTP 429.",
+              "role": "support"
+            }
+          ],
+          "requested_question_facet": "How frequently can Cobalt requests be sent?",
+          "calculation": null
+        },
+        "verification": {
+          "status": "contradicted",
+          "reason": "Unresolved source conflict: The cited evidence states that a workspace may send 120 requests per minute, not per hour. The claim of 120 requests per hour is inconsistent with the provided evidence.",
+          "relevant_spans": [
+            {
+              "passage_id": "cobalt-a:0",
+              "start": 0,
+              "end": 130,
+              "quote": "Cobalt API accepts payloads up to 2 MB. A workspace may send 120 requests per minute. Exceeding the request rate returns HTTP 429.",
+              "role": "support"
+            },
+            {
+              "passage_id": "cobalt-a:0",
+              "start": 40,
+              "end": 85,
+              "quote": "A workspace may send 120 requests per minute.",
+              "role": "contradiction"
+            }
+          ],
+          "deterministic_checks": {
+            "span_alignment": true,
+            "semantic_required": true,
+            "deterministic_rules": "Span, literal quantity and applicable rule checks passed; semantic verification still required"
+          },
+          "verifier_id": "openai/gpt-oss-20b",
+          "verifier_version": "llm-evidence-v3",
+          "raw_diagnostic_scores": {},
+          "diagnostics": {
+            "addresses_requested_facet": true
+          }
+        },
+        "raw_candidate": {
+          "text": "A workspace may send 120 requests per hour.",
+          "facet": "How frequently can Cobalt requests be sent?",
+          "type": "direct",
+          "evidence": [
+            {
+              "source_id": "cobalt-a:0",
+              "quote": "Cobalt API accepts payloads up to 2 MB. A workspace may send 120 requests per minute. Exceeding the request rate returns HTTP 429.",
+              "start": 0,
+              "end": 130,
+              "role": "support"
+            }
+          ],
+          "calculation": null
+        }
+      },
+      "usage": {
+        "verification_calls_attempted": 1,
+        "provider_calls_attempted": 1,
+        "provider_calls": 1,
+        "prompt_tokens": 785,
+        "completion_tokens": 132,
+        "total_tokens": 917
+      },
+      "outcome": "completed",
+      "duration_ms": 1273.91
+    },
+    {
+      "id": "dev-028",
+      "family": "kite",
+      "category": "date_time",
+      "question": "In which time zone are Kite support hours stated?",
+      "gold_status": "contradicted",
+      "predicted_status": "contradicted",
+      "reason": "Unresolved source conflict: The cited evidence states that Kite support hours are 09:00 to 17:00 UTC, not PST. The claim asserts PST, which is inconsistent with the evidence.",
+      "exact_spans": true,
+      "assessment": {
+        "claim": {
+          "claim_id": "dev-028",
+          "text": "Kite support is open 09:00 to 17:00 PST on weekdays.",
+          "type": "direct",
+          "evidence": [
+            {
+              "passage_id": "kite-a:0",
+              "start": 0,
+              "end": 200,
+              "quote": "Kite support is open only Monday through Friday, 09:00 to 17:00 UTC. Standard requests receive an initial response within 8 business hours. Priority-one incidents receive a response within 15 minutes.",
+              "role": "support"
+            }
+          ],
+          "requested_question_facet": "In which time zone are Kite support hours stated?",
+          "calculation": null
+        },
+        "verification": {
+          "status": "contradicted",
+          "reason": "Unresolved source conflict: The cited evidence states that Kite support hours are 09:00 to 17:00 UTC, not PST. The claim asserts PST, which is inconsistent with the evidence.",
+          "relevant_spans": [
+            {
+              "passage_id": "kite-a:0",
+              "start": 0,
+              "end": 200,
+              "quote": "Kite support is open only Monday through Friday, 09:00 to 17:00 UTC. Standard requests receive an initial response within 8 business hours. Priority-one incidents receive a response within 15 minutes.",
+              "role": "support"
+            },
+            {
+              "passage_id": "kite-a:0",
+              "start": 0,
+              "end": 68,
+              "quote": "Kite support is open only Monday through Friday, 09:00 to 17:00 UTC.",
+              "role": "contradiction"
+            }
+          ],
+          "deterministic_checks": {
+            "span_alignment": true,
+            "semantic_required": true,
+            "deterministic_rules": "Span, literal quantity and applicable rule checks passed; semantic verification still required"
+          },
+          "verifier_id": "openai/gpt-oss-20b",
+          "verifier_version": "llm-evidence-v3",
+          "raw_diagnostic_scores": {},
+          "diagnostics": {
+            "addresses_requested_facet": true
+          }
+        },
+        "raw_candidate": {
+          "text": "Kite support is open 09:00 to 17:00 PST on weekdays.",
+          "facet": "In which time zone are Kite support hours stated?",
+          "type": "direct",
+          "evidence": [
+            {
+              "source_id": "kite-a:0",
+              "quote": "Kite support is open only Monday through Friday, 09:00 to 17:00 UTC. Standard requests receive an initial response within 8 business hours. Priority-one incidents receive a response within 15 minutes.",
+              "start": 0,
+              "end": 200,
+              "role": "support"
+            }
+          ],
+          "calculation": null
+        }
+      },
+      "usage": {
+        "verification_calls_attempted": 1,
+        "provider_calls_attempted": 1,
+        "provider_calls": 1,
+        "prompt_tokens": 812,
+        "completion_tokens": 148,
+        "total_tokens": 960
+      },
+      "outcome": "completed",
+      "duration_ms": 1373.73
+    },
+    {
+      "id": "dev-042",
+      "family": "beacon",
+      "category": "entity_quantity",
+      "question": "Is Beacon's recovery point objective four hours?",
+      "gold_status": "contradicted",
+      "predicted_status": "contradicted",
+      "reason": "Unresolved source conflict: The cited passage explicitly states that Beacon’s recovery point objective (RPO) is 24 hours, not 4 hours. The claim that the RPO is 4 hours is therefore contradicted by the evidence.",
+      "exact_spans": true,
+      "assessment": {
+        "claim": {
+          "claim_id": "dev-042",
+          "text": "The recovery point objective is 4 hours.",
+          "type": "direct",
+          "evidence": [
+            {
+              "passage_id": "beacon-a:0",
+              "start": 0,
+              "end": 145,
+              "quote": "Beacon runs full database backups daily at 02:00 UTC in Mumbai. The recovery point objective is 24 hours. The recovery time objective is 4 hours.",
+              "role": "support"
+            }
+          ],
+          "requested_question_facet": "Is Beacon's recovery point objective four hours?",
+          "calculation": null
+        },
+        "verification": {
+          "status": "contradicted",
+          "reason": "Unresolved source conflict: The cited passage explicitly states that Beacon’s recovery point objective (RPO) is 24 hours, not 4 hours. The claim that the RPO is 4 hours is therefore contradicted by the evidence.",
+          "relevant_spans": [
+            {
+              "passage_id": "beacon-a:0",
+              "start": 0,
+              "end": 145,
+              "quote": "Beacon runs full database backups daily at 02:00 UTC in Mumbai. The recovery point objective is 24 hours. The recovery time objective is 4 hours.",
+              "role": "support"
+            },
+            {
+              "passage_id": "beacon-a:0",
+              "start": 64,
+              "end": 105,
+              "quote": "The recovery point objective is 24 hours.",
+              "role": "contradiction"
+            }
+          ],
+          "deterministic_checks": {
+            "span_alignment": true,
+            "semantic_required": true,
+            "deterministic_rules": "Span, literal quantity and applicable rule checks passed; semantic verification still required"
+          },
+          "verifier_id": "openai/gpt-oss-20b",
+          "verifier_version": "llm-evidence-v3",
+          "raw_diagnostic_scores": {},
+          "diagnostics": {
+            "addresses_requested_facet": true
+          }
+        },
+        "raw_candidate": {
+          "text": "The recovery point objective is 4 hours.",
+          "facet": "Is Beacon's recovery point objective four hours?",
+          "type": "direct",
+          "evidence": [
+            {
+              "source_id": "beacon-a:0",
+              "quote": "Beacon runs full database backups daily at 02:00 UTC in Mumbai. The recovery point objective is 24 hours. The recovery time objective is 4 hours.",
+              "start": 0,
+              "end": 145,
+              "role": "support"
+            }
+          ],
+          "calculation": null
+        }
+      },
+      "usage": {
+        "verification_calls_attempted": 1,
+        "provider_calls_attempted": 1,
+        "provider_calls": 1,
+        "prompt_tokens": 784,
+        "completion_tokens": 141,
+        "total_tokens": 925
+      },
+      "outcome": "completed",
+      "duration_ms": 1380.32
+    },
+    {
+      "id": "dev-049",
+      "family": "quill",
+      "category": "source_conflict",
+      "question": "Can the overlapping current Quill policies establish one unambiguous limit?",
+      "gold_status": "contradicted",
+      "predicted_status": "contradicted",
+      "reason": "Unresolved source conflict: The claim that the unambiguous Quill payload limit is 3 MB is contradicted by an alternative passage that states a 4 MB limit under an overlapping policy with no precedence information. Because both passages are applicable and no resolution is provided, the claim cannot be supported.",
+      "exact_spans": true,
+      "assessment": {
+        "claim": {
+          "claim_id": "dev-049",
+          "text": "The unambiguous Quill payload limit is 3 MB.",
+          "type": "direct",
+          "evidence": [
+            {
+              "passage_id": "quill-b:0",
+              "start": 0,
+              "end": 71,
+              "quote": "Quill standard edition accepts payloads up to 3 MB under policy Q-2025.",
+              "role": "support"
+            }
+          ],
+          "requested_question_facet": "Can the overlapping current Quill policies establish one unambiguous limit?",
+          "calculation": null
+        },
+        "verification": {
+          "status": "contradicted",
+          "reason": "Unresolved source conflict: The claim that the unambiguous Quill payload limit is 3 MB is contradicted by an alternative passage that states a 4 MB limit under an overlapping policy with no precedence information. Because both passages are applicable and no resolution is provided, the claim cannot be supported.",
+          "relevant_spans": [
+            {
+              "passage_id": "quill-b:0",
+              "start": 0,
+              "end": 71,
+              "quote": "Quill standard edition accepts payloads up to 3 MB under policy Q-2025.",
+              "role": "support"
+            },
+            {
+              "passage_id": "quill-c:0",
+              "start": 0,
+              "end": 161,
+              "quote": "An overlapping Quill standard-edition policy states a payload limit of 4 MB, effective January 1, 2025. No precedence between this policy and Q-2025 is supplied.",
+              "role": "contradiction"
+            }
+          ],
+          "deterministic_checks": {
+            "span_alignment": true,
+            "semantic_required": true,
+            "deterministic_rules": "Span, literal quantity and applicable rule checks passed; semantic verification still required"
+          },
+          "verifier_id": "openai/gpt-oss-20b",
+          "verifier_version": "llm-evidence-v3",
+          "raw_diagnostic_scores": {},
+          "diagnostics": {
+            "addresses_requested_facet": true
+          }
+        },
+        "raw_candidate": {
+          "text": "The unambiguous Quill payload limit is 3 MB.",
+          "facet": "Can the overlapping current Quill policies establish one unambiguous limit?",
+          "type": "direct",
+          "evidence": [
+            {
+              "source_id": "quill-b:0",
+              "quote": "Quill standard edition accepts payloads up to 3 MB under policy Q-2025.",
+              "start": 0,
+              "end": 71,
+              "role": "support"
+            }
+          ],
+          "calculation": null
+        }
+      },
+      "usage": {
+        "verification_calls_attempted": 1,
+        "provider_calls_attempted": 1,
+        "provider_calls": 1,
+        "prompt_tokens": 911,
+        "completion_tokens": 199,
+        "total_tokens": 1110
+      },
+      "outcome": "completed",
+      "duration_ms": 1226.74
+    }
+  ],
+  "limitations": [
+    "Self-authored synthetic development cases; independent human adjudication remains pending.",
+    "Replay evaluates provided candidates, not the generator's ability to produce a complete correct answer.",
+    "All attempted cases and unavailable checks remain visible. No holdout tuning or blind generalization claim.",
+    "The legacy adapter uses the first cited quote because the historical generator supported one quote per claim."
+  ],
+  "case_selection": [
+    "dev-001",
+    "dev-002",
+    "dev-006",
+    "dev-018",
+    "dev-028",
+    "dev-042",
+    "dev-049"
+  ],
+  "embedding_fingerprint": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+  "provider_budget": {
+    "limit": 7,
+    "attempted_calls": 7,
+    "skipped_calls": 0,
+    "blocked_reason": null,
+    "pacing_seconds": 15.0
+  },
+  "metrics": {
+    "completion": {
+      "success": 7,
+      "total": 7,
+      "estimate": 1.0,
+      "wilson_95_interval": [
+        0.6456695649333126,
+        1
+      ]
+    },
+    "candidate_publication_precision": {
+      "success": 2,
+      "total": 2,
+      "estimate": 1.0,
+      "wilson_95_interval": [
+        0.34238022750665303,
+        1
+      ]
+    },
+    "supported_candidate_coverage": {
+      "success": 2,
+      "total": 2,
+      "estimate": 1.0,
+      "wilson_95_interval": [
+        0.34238022750665303,
+        1
+      ]
+    },
+    "unsupported_candidate_acceptance": {
+      "success": 0,
+      "total": 5,
+      "estimate": 0.0,
+      "wilson_95_interval": [
+        0,
+        0.43448246478317476
+      ]
+    },
+    "exact_span_alignment_on_accepted": {
+      "success": 2,
+      "total": 2,
+      "estimate": 1.0,
+      "wilson_95_interval": [
+        0.34238022750665303,
+        1
+      ]
+    },
+    "confusion_matrix": {
+      "supported": {
+        "supported": 2,
+        "contradicted": 0,
+        "insufficient_evidence": 0,
+        "verification_unavailable": 0
+      },
+      "contradicted": {
+        "supported": 0,
+        "contradicted": 5,
+        "insufficient_evidence": 0,
+        "verification_unavailable": 0
+      },
+      "insufficient_evidence": {
+        "supported": 0,
+        "contradicted": 0,
+        "insufficient_evidence": 0,
+        "verification_unavailable": 0
+      }
+    },
+    "human_answer_quality": null
+  },
+  "release_decision": "qualified development demonstration; independent validation and locked holdout not completed"
+}

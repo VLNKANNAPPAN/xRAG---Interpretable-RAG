@@ -33,8 +33,12 @@ Keep timeouts, provider failures and all attempted cases visible in evaluation
 reports. Report completion, useful answer coverage and published-claim support
 precision together; do not remove failures from the denominator silently.
 
-The planned 60-case development slice and 180-case development/validation/holdout
-suite in [the plan](../docs/plans/xRAG_Action_Plan.md) remain to be authored and
-reviewed. `locked_holdout_case_ids` is empty until a genuinely new grouped holdout
+The 60-case development slice is now authored in `development_suite.json` by
+`scripts/build_development_suite.py`: 12 families and 26 synthetic documents,
+with exact evidence quotes and self-authored claim labels. Independent review
+remains pending. It is development data used during implementation, not validation.
+The proposed 180-case development/validation/holdout suite in
+[the plan](../docs/plans/xRAG_Action_Plan.md) remains unfinished.
+`locked_holdout_case_ids` is empty until a genuinely new grouped holdout
 is frozen. Thresholds must be recorded before that holdout is run, and holdout
 results must never guide prompt or threshold tuning.

@@ -1,0 +1,378 @@
+{
+  "created_at_utc": "2026-12-23T15:21:31.840752+00:00",
+  "code_revision": "00a7d0b50e435f898bb80497f0738f89fd792ac8",
+  "source_sha256_lf": {
+    "backend/__init__.py": "d978775ea614c3032dc47669d995f7333fd487e19fb9fbb9749b316f4dc7f74e",
+    "backend/config.py": "f29adb1f22cb7ca6ad3014b7335a2af57c6f82cc74706336bb26187696850f63",
+    "backend/contracts.py": "fa66ad1ed9916029f1b34913bb1fd82aea93c9e74ea596543487af4d38210786",
+    "backend/embeddings/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/embeddings/embedder.py": "71373d92463e45155a98843635c6ddb78288ce686c1cec19ec7e37b863efa7bb",
+    "backend/evaluation/__init__.py": "3c97b528bddfe91967b86cb2e77ee9662fc6f80d1ddcd5325f2fac8ee8e88444",
+    "backend/evaluation/metrics.py": "0e8935caa6de03c379bdb7fb73df1c326f370a1fbc2116d1e1554a46f744ac49",
+    "backend/evaluation/protocol.py": "1e83302488d53bca14a13d2ac434f4135d18645e12d6715ce1251065009676ca",
+    "backend/evaluation/quality_gates.py": "f0b703f77543b954fd3db3fa63e1cf89240d1da115027743c78be4b424f2ef39",
+    "backend/evidence.py": "d74c4ca676d0cf72777322149e1068d5d129001dee5464c9a02a3c9c70964f36",
+    "backend/explainability/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/explainability/ablation.py": "84b2ed3d2f4d54bdea4fe07b77333d0b6fc9863c4f72749318024b21096af209",
+    "backend/explainability/coalitions.py": "e1e4288ee016b30327db42d797600ff5f6fed5a3f565a7c1112001ea9a862037",
+    "backend/explainability/counterfactual.py": "e4e46ed9af2b39fb59f22f6a855feed8d3b52bca4d2ffddea953e3da03564b83",
+    "backend/explainability/jobs.py": "c96a8c60d198eb1b59c1ac2194b9e2df4560b1a6052681171044ec22f3a8fa6c",
+    "backend/explainability/shap_attribution.py": "97e22f66bc35af2a4f4032ffde33957c68d06d556592f5d40f47d40a4d6b22e9",
+    "backend/explainability/similarity.py": "ec37cd7c0696d625c7dcd6fc972fdea79ee531ef3f9edec48c0b00841585e591",
+    "backend/explainability/token_attribution.py": "bbcdfb31618182467f0a3409b40e74337d88b3f6dc362392043b94857fb7769a",
+    "backend/generation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/generation/draft.py": "e17e4bfbdbcfb91fe0fcf3bf260a2cbdf633e56826ab743309e1ba4e3f59cc08",
+    "backend/generation/generator.py": "c360bd953dfa5c56ef29c2ba71b92149df5de92749acf7c5149747a301faf3aa",
+    "backend/ingestion/chunker.py": "b2a243a579f00dd18f2d1620ccc548d8802a40c1d081eeb895c5e21fc0d36a18",
+    "backend/ingestion/loader.py": "f3569893a8698db3871cde458eb6d33e5c269c4e22d8c07732bf4ac739df64c0",
+    "backend/ingestion/token_chunks.py": "1f0b8bb921d08de528c8adc620b9ebd049e43cbdffcaed30cfdb6f58e7ad4d2a",
+    "backend/main.py": "f7b5fa9d84de355a47787701a6c1a3b01266e68043930c6cff6c9984526b06e3",
+    "backend/migrations.py": "666eb70712f8efa9e981989967134751728f7c9b269f2bd08c3555505758f09b",
+    "backend/provider.py": "7acd7dd826a92cb25b7ca0190688c5b1c80d767c0a735e0363c10274c42a48e3",
+    "backend/publication.py": "a85baf696c7226fcca6c107a87700ea408120aa476a7a143c57e45cf472eec16",
+    "backend/search.py": "87bb20c522cb2160d0bead94c95d4ffeb10b049ba0516ccca21cd3a87ad98a40",
+    "backend/service.py": "af27d03686d4dfb5c9e431981d35a0536af74b870f009c4379ce5234074c86f8",
+    "backend/store.py": "1ac255cb27724c11101ab1c96ce570144ceadcde68cf6ad25217ae2e950004dd",
+    "backend/test_generator.py": "1ba918ff13f5b15680c0d819d393a693a32c6f9d873d1e1bb07957a0781da0ff",
+    "backend/test_shap.py": "49ceb7a2a1e66a747b9a72897378b4994c94574a6133f7fe2c3e194d22f86f63",
+    "backend/verification/__init__.py": "40119b08ac1f4b092e9aea6915a17eb6cbff201a0d176be2847bd7d64fbaeba9",
+    "backend/verification/baseline.py": "85758275b520b43c376e08308f98e2cbc46a619b5da6094064182e3d37b0c79f",
+    "backend/verification/policy.py": "92369b8289ea6b9df7871502830d2136fc3fae0646d1845960aee28e3f42fffc",
+    "backend/verification/quantities.py": "f9ff04db80cead043ccf51b03ea5f41c18ea2a86c2e20cdcc1db9a5639e1a6f8",
+    "backend/verification/semantic.py": "eba224c9b9af92d215d8aab963d798ede7a0a91ada2b03727c3c829f10db6f5d",
+    "backend/verification/spans.py": "05eda1fa3577cbcfacefee80d80acdd4b872f535863294d48071c021263c5ec6",
+    "backend/verified_service.py": "c4b177b8e86a3168a2789eea7c68339e854fdb1f15e3f0f905ef609b32afad20",
+    "scripts/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scripts/build_development_suite.py": "f3c5681957031aac98592665b4a18c7c98a7a1a8c154b55a3c75a8be56bfaf06",
+    "scripts/capture_baseline.py": "a6641d8dd65614cf5349e9dd7207f8b660c147c975c8df332b5938d52f427030",
+    "scripts/compare_retrieval.py": "757780973564c9be073694f13aa8347e70cb33c9978afc805c79495719aca964",
+    "scripts/container_smoke.py": "448b7e385f832376847e895d12ccd6346e814b3da9b7ccec2eaafb72583c5184",
+    "scripts/evaluate.py": "c90cd3a3033ce901ffa4a2bd51b17063a71f8646918e3b470f10c93703977a7d",
+    "scripts/evaluate_attribution.py": "116ffe1f40cbb56de0f900d1bd01f169eb92e82e0663b3322957a1b8ce072e1e",
+    "scripts/evaluate_verified.py": "31be33e1d1b851a18991503d3066617ed77bce4a234fd6801349c456f24a4342",
+    "scripts/export_contracts.py": "5b5fb3a50c33d38b2b0c151cf44708f9bed9f2a588a1b74f41c727549962546f",
+    "scripts/live_smoke.py": "7b422a23af129553e8cb676f6909e18d05c63be1c87a918eb92aad584f7ea8e3",
+    "scripts/live_verified_smoke.py": "662180efd62dc70649280e0b495a60e196432ff52a422e16c31c4751f31c9164",
+    "scripts/offline_demo.py": "258dcbca1f23aaa8698c8ff1dad30eada6682c3d6f5ce25750ad1ccaec5b3bf3"
+  },
+  "dataset_sha256_lf": "3d2b239cee531cf9f2ef507ee92bcdce668865e4a141885d7bc875d05c61e14d",
+  "packages": {
+    "pydantic": "2.10.4",
+    "fastapi": "0.168.4",
+    "numpy": "2.5.5",
+    "sentence-transformers": "5.7.0",
+    "faiss-cpu": "1.16.1",
+    "openai": "2.54.0",
+    "torch": "2.8.0+cpu"
+  },
+  "fallback_used": false,
+  "native_thread_limits": {
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "NUMBA_NUM_THREADS": "2"
+  },
+  "scope": "local HTTP integration smoke; synthetic data; no deployment",
+  "provider_call_limit": 4,
+  "rows": [
+    {
+      "question": "How many days of annual leave do employees receive?",
+      "http_status": 200,
+      "answer": {
+        "api_version": "1.0",
+        "answer_id": "8366aae3aa74444a95a4535f559b3143",
+        "original_question": "How many days of annual leave do employees receive?",
+        "evidence_snapshot_id": "b48e206c759847d78a72c88a172c912f",
+        "published_claims": [
+          {
+            "claim": {
+              "claim_id": "c1",
+              "text": "Employees receive 18 days of annual leave.",
+              "type": "direct",
+              "evidence": [
+                {
+                  "passage_id": "7b325d21a8d646179c6e8380e680911c:0",
+                  "start": 0,
+                  "end": 42,
+                  "quote": "Employees receive 18 days of annual leave.",
+                  "role": "support"
+                }
+              ],
+              "requested_question_facet": "annual leave days",
+              "calculation": null
+            },
+            "verification": {
+              "status": "supported",
+              "reason": "The cited passage explicitly states that employees receive 18 days of annual leave, directly supporting the claim.",
+              "relevant_spans": [
+                {
+                  "passage_id": "7b325d21a8d646179c6e8380e680911c:0",
+                  "start": 0,
+                  "end": 42,
+                  "quote": "Employees receive 18 days of annual leave.",
+                  "role": "support"
+                }
+              ],
+              "deterministic_checks": {
+                "span_alignment": true,
+                "semantic_required": true,
+                "deterministic_rules": "Span, literal quantity and applicable rule checks passed; semantic verification still required"
+              },
+              "verifier_id": "openai/gpt-oss-20b",
+              "verifier_version": "llm-evidence-v3",
+              "raw_diagnostic_scores": {},
+              "diagnostics": {
+                "addresses_requested_facet": true
+              }
+            },
+            "raw_candidate": {
+              "text": "Employees receive 18 days of annual leave.",
+              "facet": "annual leave days",
+              "type": "direct",
+              "evidence": [
+                {
+                  "source_id": "7b325d21a8d646179c6e8380e680911c:0",
+                  "quote": "Employees receive 18 days of annual leave.",
+                  "start": null,
+                  "end": null,
+                  "role": "support"
+                }
+              ],
+              "calculation": null
+            }
+          }
+        ],
+        "withheld_claims": [],
+        "status": "answered",
+        "unmet_facets": [],
+        "usage": {
+          "generation_calls_attempted": 1,
+          "provider_calls_attempted": 2,
+          "provider_calls": 2,
+          "prompt_tokens": 1864,
+          "completion_tokens": 220,
+          "total_tokens": 2084,
+          "generation_provider_calls": 1,
+          "generation_prompt_tokens": 1057,
+          "generation_completion_tokens": 134,
+          "generation_total_tokens": 1191,
+          "verification_calls_attempted": 1,
+          "verification_provider_calls": 1,
+          "verification_prompt_tokens": 807,
+          "verification_completion_tokens": 86,
+          "verification_total_tokens": 893
+        },
+        "stage_timings_ms": {
+          "retrieval": 30.55,
+          "generation": 4123.0,
+          "verification": 1416.51,
+          "total": 5570.51
+        },
+        "failure_reason": null,
+        "published_text": "Employees receive 18 days of annual leave. [1]",
+        "warnings": [
+          "Support is relative to cited evidence and this verifier; it is not external factual truth or calibrated confidence"
+        ]
+      },
+      "snapshot": {
+        "snapshot_id": "b48e206c759847d78a72c88a172c912f",
+        "corpus_revision": 1,
+        "created_at": "2026-12-23T15:22:13.170491Z",
+        "sources": [
+          {
+            "id": "7b325d21a8d646179c6e8380e680911c:0",
+            "doc_id": "7b325d21a8d646179c6e8380e680911c",
+            "text": "Employees receive 18 days of annual leave.\r\n",
+            "metadata": {
+              "page": 1,
+              "start": 0,
+              "end": 44,
+              "token_count": 10,
+              "text_digest": "f0376a8d96f4475be007191f5a34ffe1bc96871aaf53eb86ecedb6ca8070e980",
+              "tokenizer_version": "5a0a23a94287e22389b6aceaba1a193004b56494656939914d0f0297c39023e1",
+              "embedding_version": "5a0a23a94287e22389b6aceaba1a193004b56494656939914d0f0297c39023e1",
+              "chunking_version": "token-char-v2",
+              "alignment": "retained_page_text",
+              "version": {
+                "document_id": "7b325d21a8d646179c6e8380e680911c",
+                "version_id": "7b325d21a8d646179c6e8380e680911c",
+                "content_digest": "f0376a8d96f4475be007191f5a34ffe1bc96871aaf53eb86ecedb6ca8070e980",
+                "filename": "smoke-policy.txt",
+                "title": null,
+                "extraction_version": "utf8-sig-raw-newlines-v2",
+                "imported_at": "2026-12-23T15:21:32.161338Z",
+                "effective_from": null,
+                "effective_to": null,
+                "jurisdiction": null,
+                "scope": null,
+                "supersedes_version_id": null,
+                "authority": null,
+                "authority_provenance": null,
+                "effective_date_provenance": null
+              },
+              "position": 0
+            },
+            "source": "smoke-policy.txt",
+            "similarity": 0.8598281145095825
+          }
+        ],
+        "generation_source_ids": [
+          "7b325d21a8d646179c6e8380e680911c:0"
+        ],
+        "verification_source_ids": [
+          "7b325d21a8d646179c6e8380e680911c:0"
+        ],
+        "filters": {
+          "document_id": null,
+          "version_id": null,
+          "jurisdiction": null,
+          "scope": null,
+          "as_of": null
+        },
+        "retrieval_method": "dense",
+        "embedding_fingerprint": "5a0a23a94287e22389b6aceaba1a193004b56494656939914d0f0297c39023e1",
+        "generation_settings": {
+          "model": "openai/gpt-oss-20b",
+          "temperature": 0,
+          "provider": "groq",
+          "prompt_version": "draft-v3",
+          "repair_enabled": false,
+          "fallback_used": false
+        },
+        "verifier_settings": {
+          "model": "openai/gpt-oss-20b",
+          "version": "llm-evidence-v3",
+          "kind": "LLMVerifier",
+          "fallback_used": false,
+          "timeout_seconds": 20.0,
+          "temperature": 0
+        }
+      }
+    },
+    {
+      "question": "What is the salary?",
+      "http_status": 200,
+      "answer": {
+        "api_version": "1.0",
+        "answer_id": "4076c6efda4f42b78b6d9ab42fd9a9c4",
+        "original_question": "What is the salary?",
+        "evidence_snapshot_id": "667a763946e147988f9b5d8e2c87048b",
+        "published_claims": [],
+        "withheld_claims": [],
+        "status": "abstained",
+        "unmet_facets": [
+          "salary"
+        ],
+        "usage": {
+          "generation_calls_attempted": 1,
+          "provider_calls_attempted": 1,
+          "provider_calls": 1,
+          "prompt_tokens": 1052,
+          "completion_tokens": 40,
+          "total_tokens": 1092,
+          "generation_provider_calls": 1,
+          "generation_prompt_tokens": 1052,
+          "generation_completion_tokens": 40,
+          "generation_total_tokens": 1092
+        },
+        "stage_timings_ms": {
+          "retrieval": 40.95,
+          "generation": 1133.13,
+          "verification": 0.02,
+          "total": 1174.16
+        },
+        "failure_reason": null,
+        "published_text": null,
+        "warnings": [
+          "Support is relative to cited evidence and this verifier; it is not external factual truth or calibrated confidence"
+        ]
+      },
+      "snapshot": {
+        "snapshot_id": "667a763946e147988f9b5d8e2c87048b",
+        "corpus_revision": 1,
+        "created_at": "2026-12-23T15:22:14.390176Z",
+        "sources": [
+          {
+            "id": "7b325d21a8d646179c6e8380e680911c:0",
+            "doc_id": "7b325d21a8d646179c6e8380e680911c",
+            "text": "Employees receive 18 days of annual leave.\r\n",
+            "metadata": {
+              "page": 1,
+              "start": 0,
+              "end": 44,
+              "token_count": 10,
+              "text_digest": "f0376a8d96f4475be007191f5a34ffe1bc96871aaf53eb86ecedb6ca8070e980",
+              "tokenizer_version": "5a0a23a94287e22389b6aceaba1a193004b56494656939914d0f0297c39023e1",
+              "embedding_version": "5a0a23a94287e22389b6aceaba1a193004b56494656939914d0f0297c39023e1",
+              "chunking_version": "token-char-v2",
+              "alignment": "retained_page_text",
+              "version": {
+                "document_id": "7b325d21a8d646179c6e8380e680911c",
+                "version_id": "7b325d21a8d646179c6e8380e680911c",
+                "content_digest": "f0376a8d96f4475be007191f5a34ffe1bc96871aaf53eb86ecedb6ca8070e980",
+                "filename": "smoke-policy.txt",
+                "title": null,
+                "extraction_version": "utf8-sig-raw-newlines-v2",
+                "imported_at": "2026-12-23T15:21:32.161338Z",
+                "effective_from": null,
+                "effective_to": null,
+                "jurisdiction": null,
+                "scope": null,
+                "supersedes_version_id": null,
+                "authority": null,
+                "authority_provenance": null,
+                "effective_date_provenance": null
+              },
+              "position": 0
+            },
+            "source": "smoke-policy.txt",
+            "similarity": 0.2386329174041748
+          }
+        ],
+        "generation_source_ids": [
+          "7b325d21a8d646179c6e8380e680911c:0"
+        ],
+        "verification_source_ids": [
+          "7b325d21a8d646179c6e8380e680911c:0"
+        ],
+        "filters": {
+          "document_id": null,
+          "version_id": null,
+          "jurisdiction": null,
+          "scope": null,
+          "as_of": null
+        },
+        "retrieval_method": "dense",
+        "embedding_fingerprint": "5a0a23a94287e22389b6aceaba1a193004b56494656939914d0f0297c39023e1",
+        "generation_settings": {
+          "model": "openai/gpt-oss-20b",
+          "temperature": 0,
+          "provider": "groq",
+          "prompt_version": "draft-v3",
+          "repair_enabled": false,
+          "fallback_used": false
+        },
+        "verifier_settings": {
+          "model": "openai/gpt-oss-20b",
+          "version": "llm-evidence-v3",
+          "kind": "LLMVerifier",
+          "fallback_used": false,
+          "timeout_seconds": 20.0,
+          "temperature": 0
+        }
+      }
+    }
+  ],
+  "checks": [
+    "workspace auth",
+    "real model upload",
+    "exact CRLF page round trip",
+    "supported answer",
+    "unanswerable abstention",
+    "immutable saved response round trip"
+  ],
+  "human_answer_quality": null,
+  "passed": true,
+  "provider_calls_attempted": 3,
+  "blocked_reason": null
+}

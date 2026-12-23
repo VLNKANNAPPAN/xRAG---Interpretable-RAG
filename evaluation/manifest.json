@@ -158,5 +158,10 @@
     "Document families cross historical splits; no split independence is claimed.",
     "No new holdout or 60-question development suite has been authored yet.",
     "Evidence families are derived from canonical source IDs, not independent human grouping."
-  ]
+  ],
+  "canonical_json_sha256": {
+    "corpus": "8c2980922ad7198a8a57f663986d247130e33696cbd0be365f381cded561b4f4",
+    "questions": "4485ba8e241d53379a793ad4624e3528053dd5085216443e7b9e33a1bcadd4d9"
+  },
+  "hash_note": "Raw hashes record the original Windows checkout; canonical JSON hashes identify content across line endings."
 }

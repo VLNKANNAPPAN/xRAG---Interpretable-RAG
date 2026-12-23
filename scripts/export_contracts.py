@@ -6,13 +6,18 @@ import json
 from pathlib import Path
 
 from backend.contracts import (
+    AnswerDetail,
     AnswerV1,
     Claim,
     DocumentVersion,
+    Draft,
+    EvidenceSnapshot,
     EvidenceSpan,
+    ExplanationRequest,
     Passage,
     QueryResponse,
     Verification,
+    VerifiedQueryRequest,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,6 +61,7 @@ def examples():
         "usage": {},
         "stage_timings_ms": {},
         "failure_reason": None,
+        "published_text": text + " [1]",
     }
     unavailable = {
         "claim": {**claim, "claim_id": "unverified-leave"},
@@ -102,6 +108,7 @@ def examples():
                 **base,
                 "status": "abstained",
                 "published_claims": [],
+                "published_text": None,
                 "withheld_claims": [
                     {
                         "claim": claim,
@@ -118,6 +125,7 @@ def examples():
                 **base,
                 "status": "failed",
                 "published_claims": [],
+                "published_text": None,
                 "withheld_claims": [unavailable],
                 "unmet_facets": ["annual leave", "parental leave"],
                 "failure_reason": "Illustrative verifier infrastructure failure.",
@@ -140,6 +148,11 @@ def exports():
         Verification,
         AnswerV1,
         QueryResponse,
+        AnswerDetail,
+        Draft,
+        EvidenceSnapshot,
+        ExplanationRequest,
+        VerifiedQueryRequest,
     )
     return {
         "docs/contracts/schemas.json": {

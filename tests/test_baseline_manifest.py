@@ -11,8 +11,15 @@ def test_historical_dataset_membership_and_fingerprints_are_frozen():
     manifest = json.loads((ROOT / "evaluation/manifest.json").read_text())
     for name in ("corpus", "questions"):
         assert (
-            hashlib.sha256((ROOT / f"evaluation/{name}.json").read_bytes()).hexdigest()
-            == manifest[f"{name}_sha256"]
+            hashlib.sha256(
+                json.dumps(
+                    json.loads((ROOT / f"evaluation/{name}.json").read_text()),
+                    sort_keys=True,
+                    separators=(",", ":"),
+                    ensure_ascii=False,
+                ).encode()
+            ).hexdigest()
+            == manifest["canonical_json_sha256"][name]
         )
     cases = json.loads((ROOT / "evaluation/questions.json").read_text())
     assert len({c["id"] for c in cases}) == len(cases)

@@ -23,8 +23,11 @@ import numpy as np
 from fastapi.testclient import TestClient
 import backend.store
 from backend.main import create_app
+from tests.fakes import Tokenizer
 
 backend.store.embed_texts = lambda texts: np.ones((len(texts), 8), dtype="float32") / np.sqrt(8)
+backend.store.embedding_fingerprint = lambda: "test-embedding-v1"
+backend.store.tokenizer_config = lambda: (Tokenizer(), 128, "test-embedding-v1")
 def generator(question, sources):
     if "salary" in question:
         return [], {}

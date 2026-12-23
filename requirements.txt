@@ -7,6 +7,8 @@ sentence-transformers>=3,<6
 faiss-cpu>=1.9,<2
 numpy>=1.26,<3
 pypdf>=5,<7
-pydantic>=2.10,<3
+pydantic==2.10.4
+sentencepiece>=0.2,<1
+protobuf>=5,<7
 shap>=0.48,<0.51
 lime==0.2.0.1

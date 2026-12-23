@@ -1,0 +1,41 @@
+# Standalone HTTPS deployment. Requires a configured host, DNS and workspace key.
+services:
+  backend:
+    build: .
+    env_file: .env
+    environment:
+      XRAG_DATA_DIR: /app/data
+      HF_HOME: /app/model-cache
+      XRAG_API_KEY: ${XRAG_API_KEY:?Set a workspace access key}
+      XRAG_CORS_ORIGINS: https://${XRAG_PUBLIC_HOST:?Set the public DNS hostname}
+      XRAG_WARMUP: "1"
+    volumes:
+      - rag-data:/app/data
+      - model-cache:/app/model-cache
+    restart: unless-stopped
+  frontend:
+    build: ./frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+  gateway:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      XRAG_PUBLIC_HOST: ${XRAG_PUBLIC_HOST:?Set the public DNS hostname}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - frontend
+    restart: unless-stopped
+volumes:
+  rag-data:
+  model-cache:
+  caddy-data:
+  caddy-config:

@@ -1,0 +1,2682 @@
+{
+  "created_at_utc": "2026-12-23T14:23:42.372065+00:00",
+  "code_revision": "00a7d0b50e435f898bb80497f0738f89fd792ac8",
+  "source_sha256_lf": {
+    "backend/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/config.py": "f29adb1f22cb7ca6ad3014b7335a2af57c6f82cc74706336bb26187696850f63",
+    "backend/contracts.py": "344d74649747cb7362c583b68ad6446c5e2aa854f2a18eadcf91d5b752e2fada",
+    "backend/embeddings/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/embeddings/embedder.py": "df25bafc00d4d7933d9316812b0ad9532ebb29d7d07929c716383c9ae365324d",
+    "backend/evaluation/__init__.py": "3c97b528bddfe91967b86cb2e77ee9662fc6f80d1ddcd5325f2fac8ee8e88444",
+    "backend/evaluation/metrics.py": "0e8935caa6de03c379bdb7fb73df1c326f370a1fbc2116d1e1554a46f744ac49",
+    "backend/evaluation/protocol.py": "18c8d558f8a1f4cf3608af6fe0fc18d6396d1210af3038c01172b2cac411713a",
+    "backend/evaluation/quality_gates.py": "f0b703f77543b954fd3db3fa63e1cf89240d1da115027743c78be4b424f2ef39",
+    "backend/explainability/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/explainability/ablation.py": "84b2ed3d2f4d54bdea4fe07b77333d0b6fc9863c4f72749318024b21096af209",
+    "backend/explainability/coalitions.py": "e1e4288ee016b30327db42d797600ff5f6fed5a3f565a7c1112001ea9a862037",
+    "backend/explainability/counterfactual.py": "e4e46ed9af2b39fb59f22f6a855feed8d3b52bca4d2ffddea953e3da03564b83",
+    "backend/explainability/jobs.py": "ff361f0e649fc448c8e1a2d9b6391939be3727faf14dc1d348fb3fd6f1198fca",
+    "backend/explainability/shap_attribution.py": "97e22f66bc35af2a4f4032ffde33957c68d06d556592f5d40f47d40a4d6b22e9",
+    "backend/explainability/similarity.py": "ec37cd7c0696d625c7dcd6fc972fdea79ee531ef3f9edec48c0b00841585e591",
+    "backend/explainability/token_attribution.py": "bbcdfb31618182467f0a3409b40e74337d88b3f6dc362392043b94857fb7769a",
+    "backend/generation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/generation/draft.py": "aa2b3483d41a33d3a8f6ade9175f55f74cb7dad5d96010d0db81a189037ddfa9",
+    "backend/generation/generator.py": "dd0e4b3f6ac0fd5e2212fe47a49fc54a005ce09edee57811d54c56b11dc1fe2e",
+    "backend/ingestion/chunker.py": "b2a243a579f00dd18f2d1620ccc548d8802a40c1d081eeb895c5e21fc0d36a18",
+    "backend/ingestion/loader.py": "f3569893a8698db3871cde458eb6d33e5c269c4e22d8c07732bf4ac739df64c0",
+    "backend/ingestion/token_chunks.py": "e2ba1a3c6358fab928dd415522bfc046b3a3c0d9f016a4f9250c7bb98437735d",
+    "backend/main.py": "4d832293c31972ca7ecacdf5403217882c008ea59c459f2bdcc1ed83cff938fd",
+    "backend/migrations.py": "666eb70712f8efa9e981989967134751728f7c9b269f2bd08c3555505758f09b",
+    "backend/provider.py": "4afec7af3f0a9bb57132fef91d014fc032304c6d5ebbfea0593f46e7d286194f",
+    "backend/publication.py": "a85baf696c7226fcca6c107a87700ea408120aa476a7a143c57e45cf472eec16",
+    "backend/search.py": "18ce34ec75ad16ea5a65fe9d5191a55858c08507cd7c4f70c5f05bb596b266be",
+    "backend/service.py": "af27d03686d4dfb5c9e431981d35a0536af74b870f009c4379ce5234074c86f8",
+    "backend/store.py": "a5edddfb46cfcb657ed07c778f9b8fe547c6f4aae246f4252cc6fbdd61fe8f0b",
+    "backend/test_generator.py": "1ba918ff13f5b15680c0d819d393a693a32c6f9d873d1e1bb07957a0781da0ff",
+    "backend/test_shap.py": "49ceb7a2a1e66a747b9a72897378b4994c94574a6133f7fe2c3e194d22f86f63",
+    "backend/verification/__init__.py": "40119b08ac1f4b092e9aea6915a17eb6cbff201a0d176be2847bd7d64fbaeba9",
+    "backend/verification/baseline.py": "85758275b520b43c376e08308f98e2cbc46a619b5da6094064182e3d37b0c79f",
+    "backend/verification/policy.py": "92369b8289ea6b9df7871502830d2136fc3fae0646d1845960aee28e3f42fffc",
+    "backend/verification/quantities.py": "79eb9c552b5b3f9660e250f81e2f98b000af55e2c8766fa0dd9b5892f6995bbc",
+    "backend/verification/semantic.py": "8732a00730b0d8e43f1c5144f2ccce8ba76ff2919daa4882ba9cf8a3a82273f0",
+    "backend/verification/spans.py": "05eda1fa3577cbcfacefee80d80acdd4b872f535863294d48071c021263c5ec6",
+    "backend/verified_service.py": "360c64f6be5eec07b97330adcdd3d1176a2894176bc5e4e2a15892b286c9c215",
+    "scripts/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scripts/build_development_suite.py": "32b8378cf4e3e1752cce7663de9791cbac6fe96365b1bdffc9b879c3a2ed64dd",
+    "scripts/capture_baseline.py": "a6641d8dd65614cf5349e9dd7207f8b660c147c975c8df332b5938d52f427030",
+    "scripts/compare_retrieval.py": "fab03078070b2d6241a6c78b39659c852f7c8849ad71a77f96e6f507aaa7a33e",
+    "scripts/container_smoke.py": "43e292784d01663cae170d9691d25f86e5a1081eb32df3914b28d55e3c11de1a",
+    "scripts/evaluate.py": "cbd5ccb780700c44e8743dc36cec1ac7783f4983717da5d6228df7493914ca63",
+    "scripts/evaluate_attribution.py": "116ffe1f40cbb56de0f900d1bd01f169eb92e82e0663b3322957a1b8ce072e1e",
+    "scripts/evaluate_verified.py": "a222c431f877a3bf62bf2d14a00c4c77bd785a9fcbac85612f98060e00d9a870",
+    "scripts/export_contracts.py": "5b5fb3a50c33d38b2b0c151cf44708f9bed9f2a588a1b74f41c727549962546f",
+    "scripts/live_smoke.py": "7b422a23af129553e8cb676f6909e18d05c63be1c87a918eb92aad584f7ea8e3"
+  },
+  "dataset_sha256_lf": "3d2b239cee531cf9f2ef507ee92bcdce668865e4a141885d7bc875d05c61e14d",
+  "packages": {
+    "pydantic": "2.10.4",
+    "fastapi": "0.168.4",
+    "numpy": "2.5.5",
+    "sentence-transformers": "5.7.0",
+    "faiss-cpu": "1.16.1",
+    "openai": "2.54.0",
+    "torch": "2.8.0+cpu"
+  },
+  "fallback_used": false,
+  "scope": "Self-authored synthetic development replay suite; no independent annotation or held-out quality claim",
+  "rows": [
+    {
+      "id": "dev-001",
+      "method": "dense",
+      "relevant_ids": [
+        "meridian-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "meridian-a:0",
+        "meridian-b:0",
+        "juniper-b:0",
+        "vale-a:0",
+        "juniper-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 36.14
+    },
+    {
+      "id": "dev-001",
+      "method": "hybrid",
+      "relevant_ids": [
+        "meridian-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "meridian-a:0",
+        "meridian-b:0",
+        "harbor-a:0",
+        "kite-a:0",
+        "juniper-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 29.17
+    },
+    {
+      "id": "dev-002",
+      "method": "dense",
+      "relevant_ids": [
+        "meridian-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "meridian-a:0",
+        "meridian-b:0",
+        "juniper-b:0",
+        "willow-b:0",
+        "vale-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 24.15
+    },
+    {
+      "id": "dev-002",
+      "method": "hybrid",
+      "relevant_ids": [
+        "meridian-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "meridian-a:0",
+        "meridian-b:0",
+        "harbor-a:0",
+        "juniper-a:0",
+        "maple-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 28.35
+    },
+    {
+      "id": "dev-003",
+      "method": "dense",
+      "relevant_ids": [
+        "meridian-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "meridian-a:0",
+        "meridian-b:0",
+        "juniper-a:0",
+        "juniper-b:0",
+        "vale-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 30.89
+    },
+    {
+      "id": "dev-003",
+      "method": "hybrid",
+      "relevant_ids": [
+        "meridian-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "meridian-a:0",
+        "meridian-b:0",
+        "willow-b:0",
+        "quill-c:0",
+        "juniper-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 35.35
+    },
+    {
+      "id": "dev-004",
+      "method": "dense",
+      "relevant_ids": [
+        "meridian-a:0",
+        "meridian-b:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "meridian-b:0",
+        "meridian-a:0",
+        "juniper-b:0",
+        "vale-a:0",
+        "cedar-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 35.4
+    },
+    {
+      "id": "dev-004",
+      "method": "hybrid",
+      "relevant_ids": [
+        "meridian-a:0",
+        "meridian-b:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "meridian-a:0",
+        "meridian-b:0",
+        "cedar-a:0",
+        "harbor-a:0",
+        "juniper-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 27.95
+    },
+    {
+      "id": "dev-005",
+      "method": "dense",
+      "relevant_ids": [],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "meridian-a:0",
+        "meridian-b:0",
+        "juniper-a:0",
+        "juniper-b:0",
+        "willow-b:0"
+      ],
+      "metrics": null,
+      "duration_ms": 24.76
+    },
+    {
+      "id": "dev-005",
+      "method": "hybrid",
+      "relevant_ids": [],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "meridian-a:0",
+        "meridian-b:0",
+        "willow-b:0",
+        "quill-c:0",
+        "beacon-a:0"
+      ],
+      "metrics": null,
+      "duration_ms": 28.89
+    },
+    {
+      "id": "dev-006",
+      "method": "dense",
+      "relevant_ids": [
+        "harbor-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "harbor-a:0",
+        "harbor-b:0",
+        "kite-a:0",
+        "beacon-a:0",
+        "cedar-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 29.23
+    },
+    {
+      "id": "dev-006",
+      "method": "hybrid",
+      "relevant_ids": [
+        "harbor-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "harbor-a:0",
+        "harbor-b:0",
+        "kite-a:0",
+        "vale-a:0",
+        "maple-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 34.47
+    },
+    {
+      "id": "dev-007",
+      "method": "dense",
+      "relevant_ids": [
+        "harbor-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "harbor-a:0",
+        "beacon-a:0",
+        "beacon-b:0",
+        "harbor-b:0",
+        "kite-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 28.66
+    },
+    {
+      "id": "dev-007",
+      "method": "hybrid",
+      "relevant_ids": [
+        "harbor-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "beacon-a:0",
+        "harbor-a:0",
+        "harbor-b:0",
+        "kite-a:0",
+        "beacon-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.5,
+        "ndcg_at_k": 0.6309297535714575
+      },
+      "duration_ms": 39.51
+    },
+    {
+      "id": "dev-008",
+      "method": "dense",
+      "relevant_ids": [
+        "harbor-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "harbor-a:0",
+        "cedar-b:0",
+        "willow-a:0",
+        "cedar-a:0",
+        "harbor-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 33.36
+    },
+    {
+      "id": "dev-008",
+      "method": "hybrid",
+      "relevant_ids": [
+        "harbor-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "harbor-a:0",
+        "meridian-a:0",
+        "cedar-b:0",
+        "beacon-a:0",
+        "willow-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 34.35
+    },
+    {
+      "id": "dev-009",
+      "method": "dense",
+      "relevant_ids": [
+        "harbor-a:0",
+        "harbor-b:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "harbor-b:0",
+        "juniper-b:0",
+        "kite-b:0",
+        "harbor-a:0",
+        "vale-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 0.8772153153380493
+      },
+      "duration_ms": 30.24
+    },
+    {
+      "id": "dev-009",
+      "method": "hybrid",
+      "relevant_ids": [
+        "harbor-a:0",
+        "harbor-b:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "harbor-b:0",
+        "harbor-a:0",
+        "willow-c:0",
+        "juniper-b:0",
+        "cedar-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 33.99
+    },
+    {
+      "id": "dev-010",
+      "method": "dense",
+      "relevant_ids": [],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "harbor-a:0",
+        "harbor-b:0",
+        "juniper-a:0",
+        "meridian-a:0",
+        "quill-c:0"
+      ],
+      "metrics": null,
+      "duration_ms": 28.64
+    },
+    {
+      "id": "dev-010",
+      "method": "hybrid",
+      "relevant_ids": [],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "harbor-a:0",
+        "harbor-b:0",
+        "meridian-a:0",
+        "beacon-a:0",
+        "vale-a:0"
+      ],
+      "metrics": null,
+      "duration_ms": 33.71
+    },
+    {
+      "id": "dev-011",
+      "method": "dense",
+      "relevant_ids": [
+        "juniper-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "juniper-a:0",
+        "juniper-b:0",
+        "willow-c:0",
+        "summit-b:0",
+        "cedar-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 30.27
+    },
+    {
+      "id": "dev-011",
+      "method": "hybrid",
+      "relevant_ids": [
+        "juniper-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "juniper-a:0",
+        "juniper-b:0",
+        "beacon-a:0",
+        "willow-c:0",
+        "summit-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 32.51
+    },
+    {
+      "id": "dev-012",
+      "method": "dense",
+      "relevant_ids": [
+        "juniper-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "juniper-a:0",
+        "juniper-b:0",
+        "summit-b:0",
+        "beacon-a:0",
+        "willow-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 23.65
+    },
+    {
+      "id": "dev-012",
+      "method": "hybrid",
+      "relevant_ids": [
+        "juniper-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "juniper-a:0",
+        "juniper-b:0",
+        "beacon-a:0",
+        "willow-b:0",
+        "willow-c:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 35.19
+    },
+    {
+      "id": "dev-013",
+      "method": "dense",
+      "relevant_ids": [
+        "juniper-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "juniper-a:0",
+        "summit-a:0",
+        "quill-c:0",
+        "summit-b:0",
+        "quill-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 31.71
+    },
+    {
+      "id": "dev-013",
+      "method": "hybrid",
+      "relevant_ids": [
+        "juniper-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "quill-c:0",
+        "summit-a:0",
+        "harbor-b:0",
+        "vale-b:0",
+        "beacon-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr_at_k": 0.0,
+        "ndcg_at_k": 0.0
+      },
+      "duration_ms": 38.04
+    },
+    {
+      "id": "dev-014",
+      "method": "dense",
+      "relevant_ids": [
+        "juniper-a:0",
+        "juniper-b:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "juniper-b:0",
+        "maple-b:0",
+        "juniper-a:0",
+        "maple-a:0",
+        "willow-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 0.9197207891481876
+      },
+      "duration_ms": 35.63
+    },
+    {
+      "id": "dev-014",
+      "method": "hybrid",
+      "relevant_ids": [
+        "juniper-a:0",
+        "juniper-b:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "juniper-b:0",
+        "juniper-a:0",
+        "maple-a:0",
+        "cedar-a:0",
+        "quill-c:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 37.31
+    },
+    {
+      "id": "dev-015",
+      "method": "dense",
+      "relevant_ids": [],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "juniper-a:0",
+        "summit-a:0",
+        "quill-c:0",
+        "maple-a:0",
+        "quill-a:0"
+      ],
+      "metrics": null,
+      "duration_ms": 31.89
+    },
+    {
+      "id": "dev-015",
+      "method": "hybrid",
+      "relevant_ids": [],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "quill-c:0",
+        "summit-a:0",
+        "beacon-a:0",
+        "meridian-b:0",
+        "vale-b:0"
+      ],
+      "metrics": null,
+      "duration_ms": 33.35
+    },
+    {
+      "id": "dev-016",
+      "method": "dense",
+      "relevant_ids": [
+        "cobalt-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "cobalt-a:0",
+        "cobalt-b:0",
+        "quill-c:0",
+        "quill-a:0",
+        "quill-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 33.17
+    },
+    {
+      "id": "dev-016",
+      "method": "hybrid",
+      "relevant_ids": [
+        "cobalt-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "cobalt-a:0",
+        "quill-c:0",
+        "cobalt-b:0",
+        "beacon-a:0",
+        "vale-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 37.07
+    },
+    {
+      "id": "dev-017",
+      "method": "dense",
+      "relevant_ids": [
+        "cobalt-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "cobalt-a:0",
+        "cobalt-b:0",
+        "quill-a:0",
+        "quill-c:0",
+        "quill-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 25.37
+    },
+    {
+      "id": "dev-017",
+      "method": "hybrid",
+      "relevant_ids": [
+        "cobalt-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "quill-c:0",
+        "cobalt-b:0",
+        "cobalt-a:0",
+        "vale-b:0",
+        "beacon-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.3333333333333333,
+        "ndcg_at_k": 0.5
+      },
+      "duration_ms": 26.5
+    },
+    {
+      "id": "dev-018",
+      "method": "dense",
+      "relevant_ids": [
+        "cobalt-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "cobalt-a:0",
+        "cobalt-b:0",
+        "maple-a:0",
+        "cedar-b:0",
+        "beacon-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 19.93
+    },
+    {
+      "id": "dev-018",
+      "method": "hybrid",
+      "relevant_ids": [
+        "cobalt-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "cobalt-a:0",
+        "cobalt-b:0",
+        "kite-a:0",
+        "meridian-a:0",
+        "vale-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 22.15
+    },
+    {
+      "id": "dev-019",
+      "method": "dense",
+      "relevant_ids": [
+        "cobalt-a:0",
+        "cobalt-b:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "cobalt-b:0",
+        "maple-a:0",
+        "cobalt-a:0",
+        "quill-c:0",
+        "maple-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 0.9197207891481876
+      },
+      "duration_ms": 23.28
+    },
+    {
+      "id": "dev-019",
+      "method": "hybrid",
+      "relevant_ids": [
+        "cobalt-a:0",
+        "cobalt-b:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "cobalt-b:0",
+        "cobalt-a:0",
+        "cedar-a:0",
+        "kite-a:0",
+        "quill-c:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 24.09
+    },
+    {
+      "id": "dev-020",
+      "method": "dense",
+      "relevant_ids": [],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "cobalt-a:0",
+        "cobalt-b:0",
+        "vale-b:0",
+        "willow-a:0",
+        "vale-a:0"
+      ],
+      "metrics": null,
+      "duration_ms": 20.52
+    },
+    {
+      "id": "dev-020",
+      "method": "hybrid",
+      "relevant_ids": [],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "cobalt-a:0",
+        "cobalt-b:0",
+        "cedar-b:0",
+        "beacon-b:0",
+        "kite-b:0"
+      ],
+      "metrics": null,
+      "duration_ms": 21.06
+    },
+    {
+      "id": "dev-021",
+      "method": "dense",
+      "relevant_ids": [
+        "cedar-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "cedar-a:0",
+        "cedar-b:0",
+        "harbor-a:0",
+        "beacon-a:0",
+        "juniper-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 20.32
+    },
+    {
+      "id": "dev-021",
+      "method": "hybrid",
+      "relevant_ids": [
+        "cedar-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "cedar-a:0",
+        "cedar-b:0",
+        "juniper-a:0",
+        "maple-b:0",
+        "harbor-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 21.34
+    },
+    {
+      "id": "dev-022",
+      "method": "dense",
+      "relevant_ids": [
+        "cedar-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "cedar-a:0",
+        "cedar-b:0",
+        "harbor-a:0",
+        "juniper-b:0",
+        "beacon-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 19.58
+    },
+    {
+      "id": "dev-022",
+      "method": "hybrid",
+      "relevant_ids": [
+        "cedar-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "cedar-a:0",
+        "cedar-b:0",
+        "maple-b:0",
+        "juniper-a:0",
+        "harbor-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 21.31
+    },
+    {
+      "id": "dev-023",
+      "method": "dense",
+      "relevant_ids": [
+        "cedar-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "cedar-a:0",
+        "cedar-b:0",
+        "juniper-b:0",
+        "juniper-a:0",
+        "harbor-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 20.89
+    },
+    {
+      "id": "dev-023",
+      "method": "hybrid",
+      "relevant_ids": [
+        "cedar-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "cedar-a:0",
+        "cedar-b:0",
+        "juniper-a:0",
+        "maple-a:0",
+        "willow-c:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 22.56
+    },
+    {
+      "id": "dev-024",
+      "method": "dense",
+      "relevant_ids": [
+        "cedar-a:0",
+        "cedar-b:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "cedar-b:0",
+        "cedar-a:0",
+        "harbor-a:0",
+        "beacon-a:0",
+        "beacon-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 22.72
+    },
+    {
+      "id": "dev-024",
+      "method": "hybrid",
+      "relevant_ids": [
+        "cedar-a:0",
+        "cedar-b:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "cedar-a:0",
+        "cedar-b:0",
+        "harbor-a:0",
+        "beacon-b:0",
+        "juniper-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 23.69
+    },
+    {
+      "id": "dev-025",
+      "method": "dense",
+      "relevant_ids": [],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "cedar-a:0",
+        "cedar-b:0",
+        "vale-a:0",
+        "harbor-a:0",
+        "cobalt-b:0"
+      ],
+      "metrics": null,
+      "duration_ms": 20.86
+    },
+    {
+      "id": "dev-025",
+      "method": "hybrid",
+      "relevant_ids": [],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "cedar-a:0",
+        "cedar-b:0",
+        "vale-a:0",
+        "cobalt-b:0",
+        "beacon-b:0"
+      ],
+      "metrics": null,
+      "duration_ms": 22.69
+    },
+    {
+      "id": "dev-026",
+      "method": "dense",
+      "relevant_ids": [
+        "kite-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "kite-a:0",
+        "quill-c:0",
+        "cobalt-b:0",
+        "quill-a:0",
+        "quill-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 29.93
+    },
+    {
+      "id": "dev-026",
+      "method": "hybrid",
+      "relevant_ids": [
+        "kite-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "kite-a:0",
+        "cobalt-b:0",
+        "quill-c:0",
+        "willow-c:0",
+        "beacon-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 29.87
+    },
+    {
+      "id": "dev-027",
+      "method": "dense",
+      "relevant_ids": [
+        "kite-b:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "kite-b:0",
+        "beacon-b:0",
+        "meridian-b:0",
+        "kite-a:0",
+        "harbor-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 29.91
+    },
+    {
+      "id": "dev-027",
+      "method": "hybrid",
+      "relevant_ids": [
+        "kite-b:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "kite-b:0",
+        "beacon-b:0",
+        "harbor-a:0",
+        "kite-a:0",
+        "willow-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 31.93
+    },
+    {
+      "id": "dev-028",
+      "method": "dense",
+      "relevant_ids": [
+        "kite-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "kite-a:0",
+        "beacon-a:0",
+        "beacon-b:0",
+        "meridian-b:0",
+        "meridian-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 23.42
+    },
+    {
+      "id": "dev-028",
+      "method": "hybrid",
+      "relevant_ids": [
+        "kite-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "beacon-a:0",
+        "kite-a:0",
+        "maple-b:0",
+        "juniper-a:0",
+        "harbor-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.5,
+        "ndcg_at_k": 0.6309297535714575
+      },
+      "duration_ms": 22.81
+    },
+    {
+      "id": "dev-029",
+      "method": "dense",
+      "relevant_ids": [
+        "kite-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "kite-a:0",
+        "quill-c:0",
+        "quill-a:0",
+        "quill-b:0",
+        "cobalt-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 21.5
+    },
+    {
+      "id": "dev-029",
+      "method": "hybrid",
+      "relevant_ids": [
+        "kite-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "kite-a:0",
+        "quill-c:0",
+        "quill-a:0",
+        "maple-a:0",
+        "cobalt-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 23.23
+    },
+    {
+      "id": "dev-030",
+      "method": "dense",
+      "relevant_ids": [
+        "kite-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "kite-a:0",
+        "beacon-b:0",
+        "meridian-b:0",
+        "beacon-a:0",
+        "maple-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 21.58
+    },
+    {
+      "id": "dev-030",
+      "method": "hybrid",
+      "relevant_ids": [
+        "kite-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "kite-a:0",
+        "beacon-b:0",
+        "meridian-b:0",
+        "beacon-a:0",
+        "willow-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 22.99
+    },
+    {
+      "id": "dev-031",
+      "method": "dense",
+      "relevant_ids": [
+        "vale-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "vale-a:0",
+        "cedar-a:0",
+        "beacon-b:0",
+        "beacon-a:0",
+        "meridian-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 19.72
+    },
+    {
+      "id": "dev-031",
+      "method": "hybrid",
+      "relevant_ids": [
+        "vale-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "vale-a:0",
+        "cedar-a:0",
+        "beacon-a:0",
+        "vale-b:0",
+        "harbor-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 22.08
+    },
+    {
+      "id": "dev-032",
+      "method": "dense",
+      "relevant_ids": [
+        "vale-b:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "vale-b:0",
+        "harbor-b:0",
+        "kite-b:0",
+        "vale-a:0",
+        "quill-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 19.77
+    },
+    {
+      "id": "dev-032",
+      "method": "hybrid",
+      "relevant_ids": [
+        "vale-b:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "vale-b:0",
+        "harbor-b:0",
+        "kite-b:0",
+        "vale-a:0",
+        "quill-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 20.83
+    },
+    {
+      "id": "dev-033",
+      "method": "dense",
+      "relevant_ids": [
+        "vale-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "vale-a:0",
+        "cedar-a:0",
+        "beacon-a:0",
+        "beacon-b:0",
+        "kite-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 21.9
+    },
+    {
+      "id": "dev-033",
+      "method": "hybrid",
+      "relevant_ids": [
+        "vale-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "vale-a:0",
+        "cedar-a:0",
+        "beacon-a:0",
+        "meridian-b:0",
+        "maple-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 23.17
+    },
+    {
+      "id": "dev-034",
+      "method": "dense",
+      "relevant_ids": [
+        "vale-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "vale-a:0",
+        "cedar-a:0",
+        "beacon-b:0",
+        "beacon-a:0",
+        "meridian-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 20.72
+    },
+    {
+      "id": "dev-034",
+      "method": "hybrid",
+      "relevant_ids": [
+        "vale-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "vale-a:0",
+        "cedar-a:0",
+        "meridian-b:0",
+        "beacon-a:0",
+        "meridian-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 22.86
+    },
+    {
+      "id": "dev-035",
+      "method": "dense",
+      "relevant_ids": [],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "summit-a:0",
+        "vale-a:0",
+        "harbor-b:0",
+        "willow-b:0",
+        "summit-b:0"
+      ],
+      "metrics": null,
+      "duration_ms": 20.15
+    },
+    {
+      "id": "dev-035",
+      "method": "hybrid",
+      "relevant_ids": [],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "vale-a:0",
+        "harbor-b:0",
+        "willow-b:0",
+        "summit-a:0",
+        "quill-c:0"
+      ],
+      "metrics": null,
+      "duration_ms": 21.61
+    },
+    {
+      "id": "dev-036",
+      "method": "dense",
+      "relevant_ids": [
+        "maple-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "maple-a:0",
+        "maple-b:0",
+        "juniper-b:0",
+        "cedar-b:0",
+        "juniper-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 21.18
+    },
+    {
+      "id": "dev-036",
+      "method": "hybrid",
+      "relevant_ids": [
+        "maple-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "maple-a:0",
+        "maple-b:0",
+        "cedar-b:0",
+        "harbor-b:0",
+        "willow-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 22.34
+    },
+    {
+      "id": "dev-037",
+      "method": "dense",
+      "relevant_ids": [
+        "maple-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "maple-a:0",
+        "maple-b:0",
+        "cobalt-b:0",
+        "juniper-a:0",
+        "cedar-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 22.88
+    },
+    {
+      "id": "dev-037",
+      "method": "hybrid",
+      "relevant_ids": [
+        "maple-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "maple-a:0",
+        "maple-b:0",
+        "cedar-b:0",
+        "cobalt-a:0",
+        "quill-c:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 23.92
+    },
+    {
+      "id": "dev-038",
+      "method": "dense",
+      "relevant_ids": [
+        "maple-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "maple-a:0",
+        "maple-b:0",
+        "juniper-a:0",
+        "juniper-b:0",
+        "cedar-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 21.18
+    },
+    {
+      "id": "dev-038",
+      "method": "hybrid",
+      "relevant_ids": [
+        "maple-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "maple-a:0",
+        "maple-b:0",
+        "beacon-b:0",
+        "quill-c:0",
+        "quill-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 23.03
+    },
+    {
+      "id": "dev-039",
+      "method": "dense",
+      "relevant_ids": [
+        "maple-b:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "maple-b:0",
+        "maple-a:0",
+        "juniper-b:0",
+        "cedar-b:0",
+        "juniper-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 23.53
+    },
+    {
+      "id": "dev-039",
+      "method": "hybrid",
+      "relevant_ids": [
+        "maple-b:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "maple-b:0",
+        "maple-a:0",
+        "cedar-b:0",
+        "cobalt-b:0",
+        "cobalt-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 24.92
+    },
+    {
+      "id": "dev-040",
+      "method": "dense",
+      "relevant_ids": [],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "maple-a:0",
+        "maple-b:0",
+        "juniper-a:0",
+        "willow-b:0",
+        "willow-c:0"
+      ],
+      "metrics": null,
+      "duration_ms": 29.25
+    },
+    {
+      "id": "dev-040",
+      "method": "hybrid",
+      "relevant_ids": [],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "maple-b:0",
+        "maple-a:0",
+        "willow-b:0",
+        "willow-c:0",
+        "quill-c:0"
+      ],
+      "metrics": null,
+      "duration_ms": 31.63
+    },
+    {
+      "id": "dev-041",
+      "method": "dense",
+      "relevant_ids": [
+        "beacon-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "beacon-a:0",
+        "beacon-b:0",
+        "cobalt-b:0",
+        "harbor-b:0",
+        "cobalt-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 27.43
+    },
+    {
+      "id": "dev-041",
+      "method": "hybrid",
+      "relevant_ids": [
+        "beacon-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "beacon-a:0",
+        "beacon-b:0",
+        "harbor-b:0",
+        "vale-b:0",
+        "willow-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 26.93
+    },
+    {
+      "id": "dev-042",
+      "method": "dense",
+      "relevant_ids": [
+        "beacon-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "beacon-a:0",
+        "beacon-b:0",
+        "vale-a:0",
+        "cobalt-b:0",
+        "cedar-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 31.25
+    },
+    {
+      "id": "dev-042",
+      "method": "hybrid",
+      "relevant_ids": [
+        "beacon-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "beacon-a:0",
+        "beacon-b:0",
+        "kite-a:0",
+        "vale-b:0",
+        "meridian-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 28.52
+    },
+    {
+      "id": "dev-043",
+      "method": "dense",
+      "relevant_ids": [
+        "beacon-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "beacon-a:0",
+        "beacon-b:0",
+        "cobalt-b:0",
+        "harbor-a:0",
+        "cedar-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 30.63
+    },
+    {
+      "id": "dev-043",
+      "method": "hybrid",
+      "relevant_ids": [
+        "beacon-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "beacon-a:0",
+        "beacon-b:0",
+        "cedar-a:0",
+        "summit-a:0",
+        "juniper-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 33.25
+    },
+    {
+      "id": "dev-044",
+      "method": "dense",
+      "relevant_ids": [
+        "beacon-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "beacon-a:0",
+        "beacon-b:0",
+        "cobalt-b:0",
+        "cedar-a:0",
+        "harbor-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 32.93
+    },
+    {
+      "id": "dev-044",
+      "method": "hybrid",
+      "relevant_ids": [
+        "beacon-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "beacon-a:0",
+        "beacon-b:0",
+        "vale-b:0",
+        "harbor-b:0",
+        "quill-c:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 32.51
+    },
+    {
+      "id": "dev-045",
+      "method": "dense",
+      "relevant_ids": [],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "beacon-b:0",
+        "beacon-a:0",
+        "maple-a:0",
+        "cedar-a:0",
+        "cobalt-b:0"
+      ],
+      "metrics": null,
+      "duration_ms": 31.65
+    },
+    {
+      "id": "dev-045",
+      "method": "hybrid",
+      "relevant_ids": [],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "beacon-b:0",
+        "beacon-a:0",
+        "cedar-a:0",
+        "willow-b:0",
+        "willow-a:0"
+      ],
+      "metrics": null,
+      "duration_ms": 34.15
+    },
+    {
+      "id": "dev-046",
+      "method": "dense",
+      "relevant_ids": [
+        "quill-b:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "quill-c:0",
+        "quill-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.5,
+        "ndcg_at_k": 0.6309297535714575
+      },
+      "duration_ms": 36.16
+    },
+    {
+      "id": "dev-046",
+      "method": "hybrid",
+      "relevant_ids": [
+        "quill-b:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "quill-c:0",
+        "quill-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.5,
+        "ndcg_at_k": 0.6309297535714575
+      },
+      "duration_ms": 33.32
+    },
+    {
+      "id": "dev-047",
+      "method": "dense",
+      "relevant_ids": [
+        "quill-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "quill-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 29.89
+    },
+    {
+      "id": "dev-047",
+      "method": "hybrid",
+      "relevant_ids": [
+        "quill-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "quill-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 30.0
+    },
+    {
+      "id": "dev-048",
+      "method": "dense",
+      "relevant_ids": [
+        "quill-b:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "quill-c:0",
+        "quill-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.5,
+        "ndcg_at_k": 0.6309297535714575
+      },
+      "duration_ms": 28.34
+    },
+    {
+      "id": "dev-048",
+      "method": "hybrid",
+      "relevant_ids": [
+        "quill-b:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "quill-c:0",
+        "quill-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.5,
+        "ndcg_at_k": 0.6309297535714575
+      },
+      "duration_ms": 25.58
+    },
+    {
+      "id": "dev-049",
+      "method": "dense",
+      "relevant_ids": [
+        "quill-b:0",
+        "quill-c:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "quill-c:0",
+        "quill-a:0",
+        "quill-b:0",
+        "cobalt-b:0",
+        "maple-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 0.9197207891481876
+      },
+      "duration_ms": 23.15
+    },
+    {
+      "id": "dev-049",
+      "method": "hybrid",
+      "relevant_ids": [
+        "quill-b:0",
+        "quill-c:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "quill-c:0",
+        "quill-a:0",
+        "quill-b:0",
+        "cobalt-b:0",
+        "kite-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 0.9197207891481876
+      },
+      "duration_ms": 25.89
+    },
+    {
+      "id": "dev-050",
+      "method": "dense",
+      "relevant_ids": [],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "quill-a:0",
+        "quill-b:0",
+        "quill-c:0",
+        "maple-a:0",
+        "summit-a:0"
+      ],
+      "metrics": null,
+      "duration_ms": 20.76
+    },
+    {
+      "id": "dev-050",
+      "method": "hybrid",
+      "relevant_ids": [],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "quill-a:0",
+        "quill-c:0",
+        "quill-b:0",
+        "cobalt-a:0",
+        "willow-b:0"
+      ],
+      "metrics": null,
+      "duration_ms": 22.93
+    },
+    {
+      "id": "dev-051",
+      "method": "dense",
+      "relevant_ids": [
+        "summit-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "summit-a:0",
+        "summit-b:0",
+        "cobalt-a:0",
+        "vale-b:0",
+        "beacon-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 24.32
+    },
+    {
+      "id": "dev-051",
+      "method": "hybrid",
+      "relevant_ids": [
+        "summit-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "summit-a:0",
+        "summit-b:0",
+        "vale-b:0",
+        "beacon-a:0",
+        "quill-c:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 32.67
+    },
+    {
+      "id": "dev-052",
+      "method": "dense",
+      "relevant_ids": [
+        "summit-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "summit-a:0",
+        "summit-b:0",
+        "juniper-a:0",
+        "quill-c:0",
+        "quill-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 27.84
+    },
+    {
+      "id": "dev-052",
+      "method": "hybrid",
+      "relevant_ids": [
+        "summit-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "summit-a:0",
+        "quill-c:0",
+        "juniper-a:0",
+        "vale-b:0",
+        "summit-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 25.39
+    },
+    {
+      "id": "dev-053",
+      "method": "dense",
+      "relevant_ids": [
+        "summit-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "summit-a:0",
+        "summit-b:0",
+        "juniper-a:0",
+        "quill-c:0",
+        "meridian-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 20.79
+    },
+    {
+      "id": "dev-053",
+      "method": "hybrid",
+      "relevant_ids": [
+        "summit-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "summit-a:0",
+        "juniper-a:0",
+        "summit-b:0",
+        "quill-c:0",
+        "meridian-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 22.55
+    },
+    {
+      "id": "dev-054",
+      "method": "dense",
+      "relevant_ids": [
+        "summit-b:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "summit-b:0",
+        "summit-a:0",
+        "willow-b:0",
+        "juniper-a:0",
+        "willow-c:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 20.89
+    },
+    {
+      "id": "dev-054",
+      "method": "hybrid",
+      "relevant_ids": [
+        "summit-b:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "summit-b:0",
+        "summit-a:0",
+        "juniper-a:0",
+        "beacon-a:0",
+        "maple-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 23.08
+    },
+    {
+      "id": "dev-055",
+      "method": "dense",
+      "relevant_ids": [],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "summit-b:0",
+        "summit-a:0",
+        "juniper-b:0",
+        "willow-b:0",
+        "juniper-a:0"
+      ],
+      "metrics": null,
+      "duration_ms": 20.9
+    },
+    {
+      "id": "dev-055",
+      "method": "hybrid",
+      "relevant_ids": [],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "summit-b:0",
+        "summit-a:0",
+        "juniper-a:0",
+        "harbor-a:0",
+        "beacon-a:0"
+      ],
+      "metrics": null,
+      "duration_ms": 27.63
+    },
+    {
+      "id": "dev-056",
+      "method": "dense",
+      "relevant_ids": [
+        "willow-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "willow-a:0",
+        "willow-c:0",
+        "willow-b:0",
+        "summit-b:0",
+        "juniper-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 20.98
+    },
+    {
+      "id": "dev-056",
+      "method": "hybrid",
+      "relevant_ids": [
+        "willow-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "willow-a:0",
+        "willow-c:0",
+        "willow-b:0",
+        "summit-b:0",
+        "juniper-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 22.03
+    },
+    {
+      "id": "dev-057",
+      "method": "dense",
+      "relevant_ids": [
+        "willow-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "willow-b:0",
+        "willow-a:0",
+        "willow-c:0",
+        "juniper-b:0",
+        "juniper-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.5,
+        "ndcg_at_k": 0.6309297535714575
+      },
+      "duration_ms": 21.58
+    },
+    {
+      "id": "dev-057",
+      "method": "hybrid",
+      "relevant_ids": [
+        "willow-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "willow-a:0",
+        "willow-b:0",
+        "juniper-b:0",
+        "willow-c:0",
+        "kite-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 23.03
+    },
+    {
+      "id": "dev-058",
+      "method": "dense",
+      "relevant_ids": [
+        "willow-a:0",
+        "willow-b:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "willow-b:0",
+        "willow-a:0",
+        "willow-c:0",
+        "juniper-a:0",
+        "juniper-b:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 26.9
+    },
+    {
+      "id": "dev-058",
+      "method": "hybrid",
+      "relevant_ids": [
+        "willow-a:0",
+        "willow-b:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "willow-b:0",
+        "willow-a:0",
+        "willow-c:0",
+        "cedar-a:0",
+        "juniper-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.4,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "duration_ms": 32.64
+    },
+    {
+      "id": "dev-059",
+      "method": "dense",
+      "relevant_ids": [
+        "willow-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "willow-c:0",
+        "willow-a:0",
+        "willow-b:0",
+        "juniper-a:0",
+        "cedar-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.5,
+        "ndcg_at_k": 0.6309297535714575
+      },
+      "duration_ms": 33.09
+    },
+    {
+      "id": "dev-059",
+      "method": "hybrid",
+      "relevant_ids": [
+        "willow-a:0"
+      ],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "willow-c:0",
+        "willow-a:0",
+        "willow-b:0",
+        "quill-c:0",
+        "cedar-a:0"
+      ],
+      "metrics": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.5,
+        "ndcg_at_k": 0.6309297535714575
+      },
+      "duration_ms": 24.25
+    },
+    {
+      "id": "dev-060",
+      "method": "dense",
+      "relevant_ids": [],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "willow-c:0",
+        "willow-a:0",
+        "willow-b:0",
+        "cedar-a:0",
+        "juniper-a:0"
+      ],
+      "metrics": null,
+      "duration_ms": 20.8
+    },
+    {
+      "id": "dev-060",
+      "method": "hybrid",
+      "relevant_ids": [],
+      "outcome": "completed",
+      "retrieved_ids": [
+        "willow-c:0",
+        "willow-b:0",
+        "willow-a:0",
+        "harbor-a:0",
+        "beacon-a:0"
+      ],
+      "metrics": null,
+      "duration_ms": 22.35
+    }
+  ],
+  "reranker_retained_by_default": false,
+  "cold_ingestion_ms": 48578.15,
+  "embedding_fingerprint": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+  "fts5_available": true,
+  "summary": {
+    "dense": {
+      "attempted": 60,
+      "completed": 60,
+      "questions_with_canonical_evidence": 49,
+      "means": {
+        "hit_at_k": 1.0,
+        "precision_at_k": 0.2285714285714286,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.9591836734693877,
+        "ndcg_at_k": 0.9624509530013967
+      }
+    },
+    "hybrid": {
+      "attempted": 60,
+      "completed": 60,
+      "questions_with_canonical_evidence": 49,
+      "means": {
+        "hit_at_k": 0.9795918367346939,
+        "precision_at_k": 0.22448979591836735,
+        "recall_at_k": 0.9795918367346939,
+        "mrr_at_k": 0.9149659863945578,
+        "ndcg_at_k": 0.9300891746327649
+      }
+    }
+  },
+  "limitations": [
+    "Authored development data and annotations; no locked holdout or independent transfer claim.",
+    "Downstream generation/support precision requires a separate live end-to-end evaluation.",
+    "Reranking remains optional research until validation shows useful downstream improvement."
+  ]
+}

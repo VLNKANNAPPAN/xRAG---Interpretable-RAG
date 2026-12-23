@@ -1,24 +1,26 @@
-# Deployment preparation (deployment deferred)
+# Local operations and deployment preparation
 
-The user deferred deployment. Container files and Compose syntax are included; a built/running image and cloud service have not yet been verified. Do not claim a live deployment on the resume.
+The requested scope is local verification with free provider quota. **No service was deployed.** Optional Docker/HTTPS files are preparation, not a live URL or production-readiness claim.
 
-## Local Compose
+Use the [README](README.md) for the native setup. The local release used a fresh isolated Python 3.13.1 environment, CPU Torch 2.8.0 and `requirements-lock.txt` constraints; `pip check` passed. CI and Docker use Python 3.12. One backend worker owns SQLite/FAISS and the explanation queue. Default CPU thread limits avoid oversubscribing numerical libraries.
 
-Set `GROQ_API_KEY` and a strong `XRAG_API_KEY` in an uncommitted `.env`, then:
+## Workspace data
+
+Stop the backend and copy the entire configured `XRAG_DATA_DIR` before an upgrade. Preserve SQLite sidecar files if present; use SQLite's backup API for a running database. Keep backups private: pages, chunks, answers and experiment snapshots contain document text. Automatic backup/retention is not implemented.
+
+Startup applies additive, transactional SQLite migrations. Original legacy documents/chunks remain available; missing original page text and source metadata are never fabricated. Reupload legacy sources for v1 exact verification. Persisted vectors rebuild FAISS without reembedding unchanged passages when the fingerprint matches. Deletion/reset removes dependent answers/jobs; there is no application trash.
+
+`GET /health` checks HTTP/configuration only. It does not prove provider quota, model access or successful answers. `POST /warmup` or `XRAG_WARMUP=1` loads embeddings explicitly. Model cold start includes download/load/hash work. Requests and query stages log IDs/timing/usage, not prompts or key values.
+
+## Optional local container checks
+
+The local Docker Linux daemon was unavailable during this execution. CI contains an ephemeral build/smoke job with no provider key. It uploads synthetic text with real embeddings, checks auth/page fidelity, saves an explicit provider-configuration failure, restarts the backend and verifies corpus/snapshot persistence. This is testing, not hosting deployment.
 
 ```powershell
 docker compose config --quiet
 docker compose up --build
 ```
 
-Open http://127.0.0.1:8080. Only the frontend is published, bound to localhost. Nginx forwards `/api` to the internal backend. Named volumes persist SQLite and the embedding-model cache. `docker compose down` retains those volumes. Do not delete them unless the corpus/cache is disposable.
+The frontend binds to [localhost:8080](http://127.0.0.1:8080); backend access goes through nginx. Named volumes retain data/model cache. `docker compose down` preserves them. Configure the uncommitted `.env` before running. Never delete volumes containing wanted documents.
 
-The backend runs one worker as an unprivileged user. Its health endpoint verifies that the HTTP process is responding; it does not prove a valid provider key, available model, or successful answer generation. After startup, upload a small known document, ask an answerable and unanswerable question, inspect citations, restart the service, and verify the document persists.
-
-## Before a cloud release
-
-Choose a hosting account, CPU/memory allocation and cost budget. A CPU embedding model requires more memory than a simple REST service. Provide persistent storage for SQLite, retain one application process, terminate HTTPS, configure auth and gateway request limits, keep secrets in the host's secret store, and monitor latency/errors/tokens. Put an HTTPS reverse proxy in front instead of publicly binding this local-demo configuration unchanged.
-
-Build/scan the images and rerun the app smoke test in the deployment environment. Test restart, backups, log redaction, access control and model download/cold start. Only then add a live URL to the resume.
-
-Reference: [FastAPI container deployment](https://fastapi.tiangolo.com/deployment/docker/).
+`compose.https.yml` and `deploy/Caddyfile` are optional HTTPS preparation requiring a real host/DNS/account. They were not activated. A future remote release needs verified HTTPS, secrets, gateway limits, storage backups, resource budgets and monitoring. The shared workspace key is not multi-user identity or per-document access control.

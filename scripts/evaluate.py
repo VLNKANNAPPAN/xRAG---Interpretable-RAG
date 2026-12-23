@@ -104,11 +104,17 @@ def main():
                         "metadata": metadata,
                     }
                 )
+            ingestion_started = time.perf_counter()
             store.add_documents(prepared)
+            report["ingestion_ms"] = round(
+                (time.perf_counter() - ingestion_started) * 1000, 2
+            )
             t = time.perf_counter()
             store.snapshot()
             report["source_sha256"] = {
-                p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                p.relative_to(ROOT).as_posix(): hashlib.sha256(
+                    p.read_bytes()
+                ).hexdigest()
                 for p in [
                     ROOT / "backend/service.py",
                     ROOT / "backend/store.py",

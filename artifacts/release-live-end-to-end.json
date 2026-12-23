@@ -1,0 +1,720 @@
+{
+  "created_at_utc": "2026-12-23T14:32:23.196762+00:00",
+  "code_revision": "00a7d0b50e435f898bb80497f0738f89fd792ac8",
+  "source_sha256_lf": {
+    "backend/__init__.py": "8270f6317d07dae3e1922f97a01c87ce49d06c57daa117327c241bf0cb670545",
+    "backend/config.py": "f29adb1f22cb7ca6ad3014b7335a2af57c6f82cc74706336bb26187696850f63",
+    "backend/contracts.py": "7006517b28e83374f622be6617f657c43a0b6ff58f5549d7251b0cb522b570f6",
+    "backend/embeddings/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/embeddings/embedder.py": "df25bafc00d4d7933d9316812b0ad9532ebb29d7d07929c716383c9ae365324d",
+    "backend/evaluation/__init__.py": "3c97b528bddfe91967b86cb2e77ee9662fc6f80d1ddcd5325f2fac8ee8e88444",
+    "backend/evaluation/metrics.py": "0e8935caa6de03c379bdb7fb73df1c326f370a1fbc2116d1e1554a46f744ac49",
+    "backend/evaluation/protocol.py": "627f9fce63d60344d425a42d7d7a38c63cc92e5c4a1e265eb78e5bb163f8a7f7",
+    "backend/evaluation/quality_gates.py": "f0b703f77543b954fd3db3fa63e1cf89240d1da115027743c78be4b424f2ef39",
+    "backend/explainability/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/explainability/ablation.py": "84b2ed3d2f4d54bdea4fe07b77333d0b6fc9863c4f72749318024b21096af209",
+    "backend/explainability/coalitions.py": "e1e4288ee016b30327db42d797600ff5f6fed5a3f565a7c1112001ea9a862037",
+    "backend/explainability/counterfactual.py": "e4e46ed9af2b39fb59f22f6a855feed8d3b52bca4d2ffddea953e3da03564b83",
+    "backend/explainability/jobs.py": "8e36e1ee4493861d49e3cb0f529f9d684b6450ad76692b4aa7f56b0eb95bf5ca",
+    "backend/explainability/shap_attribution.py": "97e22f66bc35af2a4f4032ffde33957c68d06d556592f5d40f47d40a4d6b22e9",
+    "backend/explainability/similarity.py": "ec37cd7c0696d625c7dcd6fc972fdea79ee531ef3f9edec48c0b00841585e591",
+    "backend/explainability/token_attribution.py": "bbcdfb31618182467f0a3409b40e74337d88b3f6dc362392043b94857fb7769a",
+    "backend/generation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/generation/draft.py": "aa2b3483d41a33d3a8f6ade9175f55f74cb7dad5d96010d0db81a189037ddfa9",
+    "backend/generation/generator.py": "1999a606f0d418d38132b983317a08f16154de0983740b0fdd4a99101296892a",
+    "backend/ingestion/chunker.py": "b2a243a579f00dd18f2d1620ccc548d8802a40c1d081eeb895c5e21fc0d36a18",
+    "backend/ingestion/loader.py": "f3569893a8698db3871cde458eb6d33e5c269c4e22d8c07732bf4ac739df64c0",
+    "backend/ingestion/token_chunks.py": "e2ba1a3c6358fab928dd415522bfc046b3a3c0d9f016a4f9250c7bb98437735d",
+    "backend/main.py": "4d832293c31972ca7ecacdf5403217882c008ea59c459f2bdcc1ed83cff938fd",
+    "backend/migrations.py": "666eb70712f8efa9e981989967134751728f7c9b269f2bd08c3555505758f09b",
+    "backend/provider.py": "65a02c48e5e55764399891e963aa9d2baf093d7d473e52929db9bbf1562a249a",
+    "backend/publication.py": "a85baf696c7226fcca6c107a87700ea408120aa476a7a143c57e45cf472eec16",
+    "backend/search.py": "18ce34ec75ad16ea5a65fe9d5191a55858c08507cd7c4f70c5f05bb596b266be",
+    "backend/service.py": "af27d03686d4dfb5c9e431981d35a0536af74b870f009c4379ce5234074c86f8",
+    "backend/store.py": "a5edddfb46cfcb657ed07c778f9b8fe547c6f4aae246f4252cc6fbdd61fe8f0b",
+    "backend/test_generator.py": "1ba918ff13f5b15680c0d819d393a693a32c6f9d873d1e1bb07957a0781da0ff",
+    "backend/test_shap.py": "49ceb7a2a1e66a747b9a72897378b4994c94574a6133f7fe2c3e194d22f86f63",
+    "backend/verification/__init__.py": "40119b08ac1f4b092e9aea6915a17eb6cbff201a0d176be2847bd7d64fbaeba9",
+    "backend/verification/baseline.py": "85758275b520b43c376e08308f98e2cbc46a619b5da6094064182e3d37b0c79f",
+    "backend/verification/policy.py": "92369b8289ea6b9df7871502830d2136fc3fae0646d1845960aee28e3f42fffc",
+    "backend/verification/quantities.py": "79eb9c552b5b3f9660e250f81e2f98b000af55e2c8766fa0dd9b5892f6995bbc",
+    "backend/verification/semantic.py": "9aabcdaecb8edae6283cb2386820be7c2313f6cf9e2c20cbeb92d1c769193bec",
+    "backend/verification/spans.py": "05eda1fa3577cbcfacefee80d80acdd4b872f535863294d48071c021263c5ec6",
+    "backend/verified_service.py": "71ebaa4e9e627caa060fc0cd6d572a0b644738258f10424e3be5ef2cb5a1420c",
+    "scripts/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scripts/build_development_suite.py": "32b8378cf4e3e1752cce7663de9791cbac6fe96365b1bdffc9b879c3a2ed64dd",
+    "scripts/capture_baseline.py": "a6641d8dd65614cf5349e9dd7207f8b660c147c975c8df332b5938d52f427030",
+    "scripts/compare_retrieval.py": "fab03078070b2d6241a6c78b39659c852f7c8849ad71a77f96e6f507aaa7a33e",
+    "scripts/container_smoke.py": "43e292784d01663cae170d9691d25f86e5a1081eb32df3914b28d55e3c11de1a",
+    "scripts/evaluate.py": "cbd5ccb780700c44e8743dc36cec1ac7783f4983717da5d6228df7493914ca63",
+    "scripts/evaluate_attribution.py": "116ffe1f40cbb56de0f900d1bd01f169eb92e82e0663b3322957a1b8ce072e1e",
+    "scripts/evaluate_verified.py": "fdd8b6678276b40b9cbf743a905abcbc87f72de0be52b888d9fc753541552b56",
+    "scripts/export_contracts.py": "5b5fb3a50c33d38b2b0c151cf44708f9bed9f2a588a1b74f41c727549962546f",
+    "scripts/live_smoke.py": "7b422a23af129553e8cb676f6909e18d05c63be1c87a918eb92aad584f7ea8e3",
+    "scripts/offline_demo.py": "5a12150ffa35292161635fea6c76b105577faee44dd7997d707df3309a86054e"
+  },
+  "dataset_sha256_lf": "3d2b239cee531cf9f2ef507ee92bcdce668865e4a141885d7bc875d05c61e14d",
+  "packages": {
+    "pydantic": "2.10.4",
+    "fastapi": "0.168.4",
+    "numpy": "2.5.5",
+    "sentence-transformers": "5.7.0",
+    "faiss-cpu": "1.16.1",
+    "openai": "2.54.0",
+    "torch": "2.8.0+cpu"
+  },
+  "fallback_used": false,
+  "native_thread_limits": {
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "NUMBA_NUM_THREADS": "2"
+  },
+  "mode": "end-to-end",
+  "component": "llm",
+  "dataset_scope": "Self-authored synthetic development replay suite; no independent annotation or held-out quality claim",
+  "annotation_status": "independent human adjudication pending",
+  "split": "dev",
+  "model": "openai/gpt-oss-20b",
+  "verifier_version": "llm-evidence-v2",
+  "retrieval_method": "dense",
+  "repair_enabled": false,
+  "configuration": {
+    "XRAG_EMBEDDING_MODEL": "sentence-transformers/all-MiniLM-L6-v2",
+    "XRAG_EMBEDDING_REVISION": null,
+    "XRAG_LOCAL_MODELS_ONLY": "1",
+    "XRAG_NLI_MODEL": null,
+    "XRAG_NLI_REVISION": null,
+    "XRAG_NLI_THRESHOLD": null,
+    "GROQ_MODEL": "openai/gpt-oss-20b",
+    "XRAG_VERIFIER_MODEL": null
+  },
+  "rows": [
+    {
+      "id": "dev-001",
+      "family": "meridian",
+      "category": "direct",
+      "question": "What annual leave do permanent Meridian staff receive?",
+      "gold_status": "supported",
+      "response": {
+        "answer": {
+          "api_version": "1.0",
+          "answer_id": "571df27327b24468968b72cb64fba068",
+          "original_question": "What annual leave do permanent Meridian staff receive?",
+          "evidence_snapshot_id": "661d1f3a386a4585a9e132d0523a9f16",
+          "published_claims": [
+            {
+              "claim": {
+                "claim_id": "c1",
+                "text": "Permanent staff at Meridian receive 18 days of annual leave.",
+                "type": "direct",
+                "evidence": [
+                  {
+                    "passage_id": "meridian-a:0",
+                    "start": 0,
+                    "end": 153,
+                    "quote": "Permanent staff at Meridian receive 18 days of annual leave. Contractors receive 0 days of annual leave. Up to 4 unused annual leave days can carry over.",
+                    "role": "support"
+                  }
+                ],
+                "requested_question_facet": "What annual leave do permanent Meridian staff receive?",
+                "calculation": null
+              },
+              "verification": {
+                "status": "supported",
+                "reason": "The cited passage from meridian-a:0 explicitly states that permanent staff receive 18 days of annual leave, matching the claim.",
+                "relevant_spans": [
+                  {
+                    "passage_id": "meridian-a:0",
+                    "start": 0,
+                    "end": 153,
+                    "quote": "Permanent staff at Meridian receive 18 days of annual leave. Contractors receive 0 days of annual leave. Up to 4 unused annual leave days can carry over.",
+                    "role": "support"
+                  }
+                ],
+                "deterministic_checks": {
+                  "span_alignment": true,
+                  "semantic_required": true,
+                  "deterministic_rules": "Span, literal quantity and applicable rule checks passed; semantic verification still required"
+                },
+                "verifier_id": "openai/gpt-oss-20b",
+                "verifier_version": "llm-evidence-v2",
+                "raw_diagnostic_scores": {},
+                "diagnostics": {
+                  "addresses_requested_facet": true
+                }
+              },
+              "raw_candidate": {
+                "text": "Permanent staff at Meridian receive 18 days of annual leave.",
+                "facet": "What annual leave do permanent Meridian staff receive?",
+                "type": "direct",
+                "evidence": [
+                  {
+                    "source_id": "meridian-a:0",
+                    "quote": "Permanent staff at Meridian receive 18 days of annual leave. Contractors receive 0 days of annual leave. Up to 4 unused annual leave days can carry over.",
+                    "start": null,
+                    "end": null,
+                    "role": "support"
+                  }
+                ],
+                "calculation": null
+              }
+            }
+          ],
+          "withheld_claims": [],
+          "status": "answered",
+          "unmet_facets": [],
+          "usage": {
+            "generation_calls_attempted": 1,
+            "provider_calls_attempted": 2,
+            "provider_calls": 2,
+            "prompt_tokens": 7701,
+            "completion_tokens": 222,
+            "total_tokens": 7923,
+            "verification_calls_attempted": 1
+          },
+          "stage_timings_ms": {
+            "retrieval": 2527.06,
+            "generation": 10240.32,
+            "verification": 1600.0,
+            "total": 14367.88
+          },
+          "failure_reason": null,
+          "published_text": "Permanent staff at Meridian receive 18 days of annual leave. [1]",
+          "warnings": [
+            "Support is relative to cited evidence and this verifier; it is not external factual truth or calibrated confidence"
+          ]
+        },
+        "snapshot": {
+          "snapshot_id": "661d1f3a386a4585a9e132d0523a9f16",
+          "corpus_revision": 1,
+          "created_at": "2026-12-23T14:32:58.490011Z",
+          "sources": [
+            {
+              "id": "meridian-a:0",
+              "doc_id": "meridian-a",
+              "text": "Permanent staff at Meridian receive 18 days of annual leave. Contractors receive 0 days of annual leave. Up to 4 unused annual leave days can carry over.",
+              "metadata": {
+                "page": 1,
+                "start": 0,
+                "end": 153,
+                "token_count": 32,
+                "text_digest": "fdb3997d1f36add3be3eaa109c51f7b51c6a803800faa29379858235f7a54b36",
+                "tokenizer_version": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+                "embedding_version": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+                "alignment": "retained_page_text",
+                "version": {
+                  "document_id": "meridian",
+                  "version_id": "meridian-a",
+                  "content_digest": "fdb3997d1f36add3be3eaa109c51f7b51c6a803800faa29379858235f7a54b36",
+                  "filename": "meridian-a.txt",
+                  "title": null,
+                  "extraction_version": "pypdf-or-utf8-v2",
+                  "imported_at": "2026-12-23T14:32:41.551255Z",
+                  "effective_from": null,
+                  "effective_to": null,
+                  "jurisdiction": null,
+                  "scope": "synthetic-development",
+                  "supersedes_version_id": null,
+                  "authority": null,
+                  "authority_provenance": null,
+                  "effective_date_provenance": null
+                },
+                "position": 0
+              },
+              "source": "meridian-a.txt",
+              "similarity": 0.8030174970626831
+            },
+            {
+              "id": "meridian-b:0",
+              "doc_id": "meridian-b",
+              "text": "Carried-over Meridian leave expires on March 31, 2026. Sick leave is a separate allowance of 10 days.",
+              "metadata": {
+                "page": 1,
+                "start": 0,
+                "end": 101,
+                "token_count": 27,
+                "text_digest": "bba9120250cfa7b542b2bb4630537658fdab12b22688134f451f0cbafe3a6231",
+                "tokenizer_version": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+                "embedding_version": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+                "alignment": "retained_page_text",
+                "version": {
+                  "document_id": "meridian",
+                  "version_id": "meridian-b",
+                  "content_digest": "bba9120250cfa7b542b2bb4630537658fdab12b22688134f451f0cbafe3a6231",
+                  "filename": "meridian-b.txt",
+                  "title": null,
+                  "extraction_version": "pypdf-or-utf8-v2",
+                  "imported_at": "2026-12-23T14:32:41.552257Z",
+                  "effective_from": null,
+                  "effective_to": null,
+                  "jurisdiction": null,
+                  "scope": "synthetic-development",
+                  "supersedes_version_id": null,
+                  "authority": null,
+                  "authority_provenance": null,
+                  "effective_date_provenance": null
+                },
+                "position": 0
+              },
+              "source": "meridian-b.txt",
+              "similarity": 0.6337270736694336
+            },
+            {
+              "id": "juniper-b:0",
+              "doc_id": "juniper-b",
+              "text": "Submit Juniper travel expense claims within 30 days of travel. Approval comes from the employee's manager.",
+              "metadata": {
+                "page": 1,
+                "start": 0,
+                "end": 106,
+                "token_count": 22,
+                "text_digest": "dbb5b08a970a456523ef8178142fe935052ba4370ff81bc6735bf0f2d20d29b1",
+                "tokenizer_version": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+                "embedding_version": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+                "alignment": "retained_page_text",
+                "version": {
+                  "document_id": "juniper",
+                  "version_id": "juniper-b",
+                  "content_digest": "dbb5b08a970a456523ef8178142fe935052ba4370ff81bc6735bf0f2d20d29b1",
+                  "filename": "juniper-b.txt",
+                  "title": null,
+                  "extraction_version": "pypdf-or-utf8-v2",
+                  "imported_at": "2026-12-23T14:32:41.554732Z",
+                  "effective_from": null,
+                  "effective_to": null,
+                  "jurisdiction": null,
+                  "scope": "synthetic-development",
+                  "supersedes_version_id": null,
+                  "authority": null,
+                  "authority_provenance": null,
+                  "effective_date_provenance": null
+                },
+                "position": 0
+              },
+              "source": "juniper-b.txt",
+              "similarity": 0.31950893998146057
+            },
+            {
+              "id": "vale-a:0",
+              "doc_id": "vale-a",
+              "text": "Vale employees must finish security training within 7 days of joining. Their laptop must be issued within 3 days. The manager assigns an onboarding mentor.",
+              "metadata": {
+                "page": 1,
+                "start": 0,
+                "end": 155,
+                "token_count": 31,
+                "text_digest": "a1c401f95463f881e809086667d0f6b63933fd65a66efc28bd5666d54d599f0c",
+                "tokenizer_version": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+                "embedding_version": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+                "alignment": "retained_page_text",
+                "version": {
+                  "document_id": "vale",
+                  "version_id": "vale-a",
+                  "content_digest": "a1c401f95463f881e809086667d0f6b63933fd65a66efc28bd5666d54d599f0c",
+                  "filename": "vale-a.txt",
+                  "title": null,
+                  "extraction_version": "pypdf-or-utf8-v2",
+                  "imported_at": "2026-12-23T14:32:41.558998Z",
+                  "effective_from": null,
+                  "effective_to": null,
+                  "jurisdiction": null,
+                  "scope": "synthetic-development",
+                  "supersedes_version_id": null,
+                  "authority": null,
+                  "authority_provenance": null,
+                  "effective_date_provenance": null
+                },
+                "position": 0
+              },
+              "source": "vale-a.txt",
+              "similarity": 0.3031025528907776
+            },
+            {
+              "id": "juniper-a:0",
+              "doc_id": "juniper-a",
+              "text": "Juniper reimburses meals up to 700 INR per day and hotels up to 5000 INR per night. Itemized receipts are required.",
+              "metadata": {
+                "page": 1,
+                "start": 0,
+                "end": 115,
+                "token_count": 31,
+                "text_digest": "e1c2c8330fd472e82ffc12470b8bbd3dea299b4a7b66c40cfeb212f1d3ae638a",
+                "tokenizer_version": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+                "embedding_version": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+                "alignment": "retained_page_text",
+                "version": {
+                  "document_id": "juniper",
+                  "version_id": "juniper-a",
+                  "content_digest": "e1c2c8330fd472e82ffc12470b8bbd3dea299b4a7b66c40cfeb212f1d3ae638a",
+                  "filename": "juniper-a.txt",
+                  "title": null,
+                  "extraction_version": "pypdf-or-utf8-v2",
+                  "imported_at": "2026-12-23T14:32:41.554177Z",
+                  "effective_from": null,
+                  "effective_to": null,
+                  "jurisdiction": null,
+                  "scope": "synthetic-development",
+                  "supersedes_version_id": null,
+                  "authority": null,
+                  "authority_provenance": null,
+                  "effective_date_provenance": null
+                },
+                "position": 0
+              },
+              "source": "juniper-a.txt",
+              "similarity": 0.2750996947288513
+            },
+            {
+              "id": "willow-b:0",
+              "doc_id": "willow-b",
+              "text": "A completed induction is required before Willow access approval. Temporary visitor passes allow entry to the lobby only.",
+              "metadata": {
+                "page": 1,
+                "start": 0,
+                "end": 120,
+                "token_count": 22,
+                "text_digest": "6e93611a9934adced188d43218ce9a03935f96936a68fd1b92c3680c09604d69",
+                "tokenizer_version": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+                "embedding_version": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+                "alignment": "retained_page_text",
+                "version": {
+                  "document_id": "willow",
+                  "version_id": "willow-b",
+                  "content_digest": "6e93611a9934adced188d43218ce9a03935f96936a68fd1b92c3680c09604d69",
+                  "filename": "willow-b.txt",
+                  "title": null,
+                  "extraction_version": "pypdf-or-utf8-v2",
+                  "imported_at": "2026-12-23T14:32:41.565538Z",
+                  "effective_from": null,
+                  "effective_to": null,
+                  "jurisdiction": null,
+                  "scope": "synthetic-development",
+                  "supersedes_version_id": null,
+                  "authority": null,
+                  "authority_provenance": null,
+                  "effective_date_provenance": null
+                },
+                "position": 0
+              },
+              "source": "willow-b.txt",
+              "similarity": 0.26807475090026855
+            },
+            {
+              "id": "cedar-a:0",
+              "doc_id": "cedar-a",
+              "text": "Cedar retains application logs for 90 days and audit logs for 365 days. The retention policy gives no duration for training data.",
+              "metadata": {
+                "page": 1,
+                "start": 0,
+                "end": 129,
+                "token_count": 26,
+                "text_digest": "ce35d60c726dce15fb4184be32ff383423233ce9f7f28d2d4240217945553af8",
+                "tokenizer_version": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+                "embedding_version": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+                "alignment": "retained_page_text",
+                "version": {
+                  "document_id": "cedar",
+                  "version_id": "cedar-a",
+                  "content_digest": "ce35d60c726dce15fb4184be32ff383423233ce9f7f28d2d4240217945553af8",
+                  "filename": "cedar-a.txt",
+                  "title": null,
+                  "extraction_version": "pypdf-or-utf8-v2",
+                  "imported_at": "2026-12-23T14:32:41.556537Z",
+                  "effective_from": null,
+                  "effective_to": null,
+                  "jurisdiction": null,
+                  "scope": "synthetic-development",
+                  "supersedes_version_id": null,
+                  "authority": null,
+                  "authority_provenance": null,
+                  "effective_date_provenance": null
+                },
+                "position": 0
+              },
+              "source": "cedar-a.txt",
+              "similarity": 0.25899702310562134
+            },
+            {
+              "id": "harbor-a:0",
+              "doc_id": "harbor-a",
+              "text": "Harbor staff must report security incidents to SecOps within 60 minutes. Customer records must never be stored in personal cloud accounts.",
+              "metadata": {
+                "page": 1,
+                "start": 0,
+                "end": 138,
+                "token_count": 26,
+                "text_digest": "dd1583453d83270d9f6d66c321b279b1a5ea3bad5fbc132f3436a9f30e4ccdbc",
+                "tokenizer_version": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+                "embedding_version": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+                "alignment": "retained_page_text",
+                "version": {
+                  "document_id": "harbor",
+                  "version_id": "harbor-a",
+                  "content_digest": "dd1583453d83270d9f6d66c321b279b1a5ea3bad5fbc132f3436a9f30e4ccdbc",
+                  "filename": "harbor-a.txt",
+                  "title": null,
+                  "extraction_version": "pypdf-or-utf8-v2",
+                  "imported_at": "2026-12-23T14:32:41.552953Z",
+                  "effective_from": null,
+                  "effective_to": null,
+                  "jurisdiction": null,
+                  "scope": "synthetic-development",
+                  "supersedes_version_id": null,
+                  "authority": null,
+                  "authority_provenance": null,
+                  "effective_date_provenance": null
+                },
+                "position": 0
+              },
+              "source": "harbor-a.txt",
+              "similarity": 0.22435900568962097
+            },
+            {
+              "id": "summit-b:0",
+              "doc_id": "summit-b",
+              "text": "Summit group Alpha has 15 travelers. Group Beta has 9 travelers. The size of group Gamma has not been recorded.",
+              "metadata": {
+                "page": 1,
+                "start": 0,
+                "end": 111,
+                "token_count": 25,
+                "text_digest": "01b8d3c1dd94e5abfdb1d04c3011d0236d16c9c6ac7d3741b42ee8f1e5fff508",
+                "tokenizer_version": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+                "embedding_version": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+                "alignment": "retained_page_text",
+                "version": {
+                  "document_id": "summit",
+                  "version_id": "summit-b",
+                  "content_digest": "01b8d3c1dd94e5abfdb1d04c3011d0236d16c9c6ac7d3741b42ee8f1e5fff508",
+                  "filename": "summit-b.txt",
+                  "title": null,
+                  "extraction_version": "pypdf-or-utf8-v2",
+                  "imported_at": "2026-12-23T14:32:41.564478Z",
+                  "effective_from": null,
+                  "effective_to": null,
+                  "jurisdiction": null,
+                  "scope": "synthetic-development",
+                  "supersedes_version_id": null,
+                  "authority": null,
+                  "authority_provenance": null,
+                  "effective_date_provenance": null
+                },
+                "position": 0
+              },
+              "source": "summit-b.txt",
+              "similarity": 0.21542079746723175
+            },
+            {
+              "id": "beacon-b:0",
+              "doc_id": "beacon-b",
+              "text": "Beacon performs a restore test on the first Monday of each month. This schedule does not state whether the most recent restore test succeeded.",
+              "metadata": {
+                "page": 1,
+                "start": 0,
+                "end": 142,
+                "token_count": 28,
+                "text_digest": "39dc3b1211d73f3b83461f6c67a61a2b6f7bde9b9bdf4da4e92952c6433fe9b3",
+                "tokenizer_version": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+                "embedding_version": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+                "alignment": "retained_page_text",
+                "version": {
+                  "document_id": "beacon",
+                  "version_id": "beacon-b",
+                  "content_digest": "39dc3b1211d73f3b83461f6c67a61a2b6f7bde9b9bdf4da4e92952c6433fe9b3",
+                  "filename": "beacon-b.txt",
+                  "title": null,
+                  "extraction_version": "pypdf-or-utf8-v2",
+                  "imported_at": "2026-12-23T14:32:41.561788Z",
+                  "effective_from": null,
+                  "effective_to": null,
+                  "jurisdiction": null,
+                  "scope": "synthetic-development",
+                  "supersedes_version_id": null,
+                  "authority": null,
+                  "authority_provenance": null,
+                  "effective_date_provenance": null
+                },
+                "position": 0
+              },
+              "source": "beacon-b.txt",
+              "similarity": 0.2033761441707611
+            },
+            {
+              "id": "harbor-b:0",
+              "doc_id": "harbor-b",
+              "text": "After a Harbor incident is reported, SecOps assigns the incident owner. The owner then notifies the team lead.",
+              "metadata": {
+                "page": 1,
+                "start": 0,
+                "end": 110,
+                "token_count": 25,
+                "text_digest": "6d9ecc312064c93ccaa6c789093aced892ad3cac52d003ad583ad55a710b9faf",
+                "tokenizer_version": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+                "embedding_version": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+                "alignment": "retained_page_text",
+                "version": {
+                  "document_id": "harbor",
+                  "version_id": "harbor-b",
+                  "content_digest": "6d9ecc312064c93ccaa6c789093aced892ad3cac52d003ad583ad55a710b9faf",
+                  "filename": "harbor-b.txt",
+                  "title": null,
+                  "extraction_version": "pypdf-or-utf8-v2",
+                  "imported_at": "2026-12-23T14:32:41.553571Z",
+                  "effective_from": null,
+                  "effective_to": null,
+                  "jurisdiction": null,
+                  "scope": "synthetic-development",
+                  "supersedes_version_id": null,
+                  "authority": null,
+                  "authority_provenance": null,
+                  "effective_date_provenance": null
+                },
+                "position": 0
+              },
+              "source": "harbor-b.txt",
+              "similarity": 0.20253902673721313
+            },
+            {
+              "id": "kite-b:0",
+              "doc_id": "kite-b",
+              "text": "Mira reports to Noel. Noel reports to director Sana. Mira does not supervise Noel.",
+              "metadata": {
+                "page": 1,
+                "start": 0,
+                "end": 82,
+                "token_count": 20,
+                "text_digest": "bde4c2087132a979ce2e7001dfb7cf65e0381ef3675b5f83194f54f0f39e9880",
+                "tokenizer_version": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+                "embedding_version": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+                "alignment": "retained_page_text",
+                "version": {
+                  "document_id": "kite",
+                  "version_id": "kite-b",
+                  "content_digest": "bde4c2087132a979ce2e7001dfb7cf65e0381ef3675b5f83194f54f0f39e9880",
+                  "filename": "kite-b.txt",
+                  "title": null,
+                  "extraction_version": "pypdf-or-utf8-v2",
+                  "imported_at": "2026-12-23T14:32:41.558349Z",
+                  "effective_from": null,
+                  "effective_to": null,
+                  "jurisdiction": null,
+                  "scope": "synthetic-development",
+                  "supersedes_version_id": null,
+                  "authority": null,
+                  "authority_provenance": null,
+                  "effective_date_provenance": null
+                },
+                "position": 0
+              },
+              "source": "kite-b.txt",
+              "similarity": 0.19951152801513672
+            },
+            {
+              "id": "beacon-a:0",
+              "doc_id": "beacon-a",
+              "text": "Beacon runs full database backups daily at 02:00 UTC in Mumbai. The recovery point objective is 24 hours. The recovery time objective is 4 hours.",
+              "metadata": {
+                "page": 1,
+                "start": 0,
+                "end": 145,
+                "token_count": 33,
+                "text_digest": "12c9eda32966271e3cc3cd594937a451cbe50c972cb5909f31a44c1225828289",
+                "tokenizer_version": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+                "embedding_version": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+                "alignment": "retained_page_text",
+                "version": {
+                  "document_id": "beacon",
+                  "version_id": "beacon-a",
+                  "content_digest": "12c9eda32966271e3cc3cd594937a451cbe50c972cb5909f31a44c1225828289",
+                  "filename": "beacon-a.txt",
+                  "title": null,
+                  "extraction_version": "pypdf-or-utf8-v2",
+                  "imported_at": "2026-12-23T14:32:41.561213Z",
+                  "effective_from": null,
+                  "effective_to": null,
+                  "jurisdiction": null,
+                  "scope": "synthetic-development",
+                  "supersedes_version_id": null,
+                  "authority": null,
+                  "authority_provenance": null,
+                  "effective_date_provenance": null
+                },
+                "position": 0
+              },
+              "source": "beacon-a.txt",
+              "similarity": 0.19278499484062195
+            }
+          ],
+          "generation_source_ids": [
+            "meridian-a:0",
+            "meridian-b:0",
+            "juniper-b:0",
+            "vale-a:0",
+            "juniper-a:0"
+          ],
+          "verification_source_ids": [
+            "meridian-a:0",
+            "meridian-b:0",
+            "juniper-b:0",
+            "vale-a:0",
+            "juniper-a:0",
+            "willow-b:0",
+            "cedar-a:0",
+            "harbor-a:0",
+            "summit-b:0",
+            "beacon-b:0",
+            "harbor-b:0",
+            "kite-b:0",
+            "beacon-a:0"
+          ],
+          "filters": {
+            "document_id": null,
+            "version_id": null,
+            "jurisdiction": null,
+            "scope": null,
+            "as_of": null
+          },
+          "retrieval_method": "dense",
+          "embedding_fingerprint": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+          "generation_settings": {
+            "model": "openai/gpt-oss-20b",
+            "temperature": 0,
+            "provider": "groq",
+            "prompt_version": "draft-v1",
+            "repair_enabled": false,
+            "fallback_used": false
+          },
+          "verifier_settings": {
+            "model": "openai/gpt-oss-20b",
+            "version": "llm-evidence-v2",
+            "kind": "BudgetVerifier",
+            "fallback_used": false
+          }
+        }
+      },
+      "outcome": "completed",
+      "duration_ms": 14391.65
+    }
+  ],
+  "limitations": [
+    "Self-authored synthetic development cases; independent human adjudication remains pending.",
+    "Replay evaluates provided candidates, not the generator's ability to produce a complete correct answer.",
+    "All attempted cases and unavailable checks remain visible. No holdout tuning or blind generalization claim.",
+    "The legacy adapter uses the first cited quote because the historical generator supported one quote per claim."
+  ],
+  "embedding_fingerprint": "6e032f3ee087a052944173eaebab24389ce8838ae31aa3ab7a0558a798032b8c",
+  "provider_budget": {
+    "limit": 4,
+    "attempted_calls": 2,
+    "skipped_calls": 0,
+    "blocked_reason": null,
+    "pacing_seconds": 0
+  },
+  "metrics": {
+    "attempted": 1,
+    "completed": 1,
+    "human_answer_quality": null
+  },
+  "release_decision": "qualified development demonstration; independent validation and locked holdout not completed"
+}

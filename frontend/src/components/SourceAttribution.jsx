@@ -46,14 +46,21 @@ export default function SourceAttribution({ explanation }) {
           : explanation.method.toUpperCase()}
       </h3>
       <p className="text-sm text-slate-600 mt-2">
-        Explains how passages affect similarity to this answer. Positive values
-        increase answer retention; negative values decrease it. These are score
-        contributions, not confidence percentages.
+        {explanation.mode === "claim_support_attribution"
+          ? "Explains how the available passages affect the verifier's supported verdict for the original fixed claim."
+          : "Explains how passages affect similarity to this published answer. Inspect actual subset claims because cosine similarity can miss contradictions."}{" "}
+        These are score contributions, not confidence percentages.
       </p>
+      {explanation.conditional && (
+        <p className="text-sm bg-amber-50 p-3 rounded mt-2">
+          Conditional attribution: {explanation.fixed_source_ids.length} other
+          passages stayed fixed.
+        </p>
+      )}
       <div className="text-xs bg-indigo-50 rounded p-3 mt-3 space-y-1">
         <p>
-          Baseline (no sources): {explanation.baseline.toFixed(4)} | Full
-          context: {explanation.full_context_score.toFixed(4)}
+          Baseline (selected groups absent): {explanation.baseline.toFixed(4)} |
+          Full context: {explanation.full_context_score.toFixed(4)}
         </p>
         {explanation.shap && (
           <p>
@@ -74,6 +81,12 @@ export default function SourceAttribution({ explanation }) {
           {explanation.additional_generation_calls} additional generation calls
           | {explanation.duration_ms} ms
         </p>
+        {explanation.verification_calls_attempted !== undefined && (
+          <p>
+            {explanation.verification_calls_attempted} verification attempts |{" "}
+            {explanation.usage.total_tokens || 0} reported provider tokens
+          </p>
+        )}
       </div>
       <div className="space-y-4 mt-4">
         {explanation.sources.map((s) => (

@@ -1,7 +1,7 @@
 """Versioned evidence records for the verification slice.
 
-AnswerV1 is a target contract, not a claim that the baseline API implements
-semantic verification or persistence. QueryResponse describes today's wire API.
+AnswerV1 describes the supported verified path. QueryResponse is the deprecated
+baseline used only for historical comparison and existing clients.
 """
 
 from datetime import date, datetime
@@ -37,11 +37,16 @@ class DocumentVersion(Record):
 
     @model_validator(mode="after")
     def metadata_provenance(self):
-        if self.authority is not None and not self.authority_provenance:
+        if self.authority is not None and (
+            not self.authority.strip()
+            or not self.authority_provenance
+            or not self.authority_provenance.strip()
+        ):
             raise ValueError("Authority requires supplied provenance")
-        if (
-            self.effective_from or self.effective_to
-        ) and not self.effective_date_provenance:
+        if (self.effective_from or self.effective_to) and (
+            not self.effective_date_provenance
+            or not self.effective_date_provenance.strip()
+        ):
             raise ValueError("Effective dates require supplied provenance")
         if (
             self.effective_from
@@ -102,8 +107,9 @@ class Claim(Record):
     claim_id: Identifier
     text: str = Field(min_length=1)
     type: Literal["direct", "comparison", "derived"]
-    evidence: tuple[EvidenceSpan, ...] = Field(min_length=1)
+    evidence: tuple[EvidenceSpan, ...] = ()
     requested_question_facet: Identifier
+    calculation: dict[str, Any] | None = None
 
 
 class Verification(Record):
@@ -116,11 +122,13 @@ class Verification(Record):
     verifier_id: Identifier
     verifier_version: Identifier
     raw_diagnostic_scores: dict[str, float] = Field(default_factory=dict)
+    diagnostics: dict[str, Any] = Field(default_factory=dict)
 
 
 class AssessedClaim(Record):
     claim: Claim
     verification: Verification
+    raw_candidate: dict[str, Any] | None = None
 
 
 class AnswerV1(Record):
@@ -137,11 +145,15 @@ class AnswerV1(Record):
         default_factory=dict
     )
     failure_reason: str | None = None
+    published_text: str | None = None
+    warnings: tuple[str, ...] = ()
 
     @model_validator(mode="after")
     def publication_invariants(self):
         if any(c.verification.status != "supported" for c in self.published_claims):
             raise ValueError("Only supported claims may be published in v1")
+        if any(not c.claim.evidence for c in self.published_claims):
+            raise ValueError("Published claims require evidence spans")
         if any(c.verification.status == "supported" for c in self.withheld_claims):
             raise ValueError(
                 "Withheld diagnostics must describe unsupported or unavailable claims"
@@ -161,6 +173,16 @@ class AnswerV1(Record):
             raise ValueError("Infrastructure failures require an explicit reason")
         if self.status != "failed" and self.failure_reason is not None:
             raise ValueError("Failure reasons belong to failed responses")
+        expected = (
+            " ".join(
+                f"{c.claim.text} [{i + 1}]" for i, c in enumerate(self.published_claims)
+            )
+            or None
+        )
+        if self.published_text != expected:
+            raise ValueError(
+                "Published text must contain exactly the published claims and citation markers"
+            )
         return self
 
 
@@ -200,3 +222,152 @@ class QueryResponse(Record):
     source_ablation: list[dict[str, Any]] | None = None
     explanation: dict[str, Any] | None = None
     explanation_error: str | None = None
+
+
+class SourceFilter(Record):
+    document_id: Identifier | None = None
+    version_id: Identifier | None = None
+    jurisdiction: Identifier | None = None
+    scope: Identifier | None = None
+    as_of: date | None = None
+
+
+class DocumentMetadata(Record):
+    document_id: Identifier | None = None
+    title: str | None = None
+    effective_from: date | None = None
+    effective_to: date | None = None
+    jurisdiction: str | None = None
+    scope: str | None = None
+    supersedes_version_id: Identifier | None = None
+    authority: str | None = None
+    authority_provenance: str | None = None
+    effective_date_provenance: str | None = None
+
+
+class EvidenceCandidate(Record):
+    source_id: Identifier
+    quote: str = Field(min_length=1, max_length=12000)
+    start: Nonnegative | None = None
+    end: Nonnegative | None = None
+    role: Literal["support", "operand", "qualifier"] = "support"
+
+
+class Operand(Record):
+    value: str = Field(min_length=1, max_length=40)
+    unit: str = Field(max_length=40)
+    evidence_index: Nonnegative
+
+
+class Calculation(Record):
+    operation: Literal["sum", "difference", "ratio", "percent", "product"]
+    operands: tuple[Operand, ...] = Field(min_length=2, max_length=8)
+    result: str = Field(min_length=1, max_length=40)
+    unit: str = Field(max_length=40)
+
+
+class DraftClaim(Record):
+    text: str = Field(min_length=1, max_length=2000)
+    facet: Identifier
+    type: Literal["direct", "comparison", "derived"] = "direct"
+    evidence: tuple[EvidenceCandidate, ...] = Field(min_length=1, max_length=8)
+    calculation: Calculation | None = None
+
+
+class Draft(Record):
+    requested_facets: tuple[Identifier, ...] = Field(min_length=1, max_length=12)
+    claims: tuple[DraftClaim, ...] = Field(max_length=12)
+    unmet_facets: tuple[Identifier, ...] = ()
+
+    @model_validator(mode="after")
+    def facets_are_declared(self):
+        if len(set(self.requested_facets)) != len(self.requested_facets):
+            raise ValueError("Question facets must be unique")
+        if any(c.facet not in self.requested_facets for c in self.claims):
+            raise ValueError("Every claim must reference a requested facet")
+        if any(f not in self.requested_facets for f in self.unmet_facets):
+            raise ValueError("Unmet facets must reference requested facets")
+        return self
+
+
+class VerifiedQueryRequest(Record):
+    query: str = Field(min_length=1, max_length=2000)
+    k: int = Field(default=5, ge=1, le=10)
+    retrieval_method: Literal["dense", "hybrid"] = "dense"
+    filters: SourceFilter = Field(default_factory=SourceFilter)
+    requested_facets: tuple[Identifier, ...] = Field(default=(), max_length=12)
+
+    @model_validator(mode="after")
+    def nonblank(self):
+        if not self.query.strip():
+            raise ValueError("Question cannot be blank")
+        return self
+
+
+class EvidenceSnapshot(Record):
+    snapshot_id: Identifier
+    corpus_revision: Nonnegative
+    created_at: datetime
+    sources: tuple[RetrievedChunk, ...]
+    generation_source_ids: tuple[Identifier, ...]
+    verification_source_ids: tuple[Identifier, ...]
+    filters: SourceFilter
+    retrieval_method: str
+    embedding_fingerprint: str | None
+    generation_settings: dict[str, Any]
+    verifier_settings: dict[str, Any]
+
+    @model_validator(mode="after")
+    def source_identity(self):
+        ids = [s.id for s in self.sources]
+        if len(ids) != len(set(ids)):
+            raise ValueError("Snapshot passage IDs must be unique")
+        for context in (self.generation_source_ids, self.verification_source_ids):
+            if len(context) != len(set(context)) or not set(context) <= set(ids):
+                raise ValueError(
+                    "Snapshot context IDs must identify its retained passages"
+                )
+        return self
+
+
+class AnswerDetail(Record):
+    answer: AnswerV1
+    snapshot: EvidenceSnapshot
+
+    @model_validator(mode="after")
+    def exact_published_evidence(self):
+        if self.answer.evidence_snapshot_id != self.snapshot.snapshot_id:
+            raise ValueError("Answer and evidence snapshot identities differ")
+        sources = {s.id: s for s in self.snapshot.sources}
+        for assessed in (*self.answer.published_claims, *self.answer.withheld_claims):
+            for span in (
+                *assessed.claim.evidence,
+                *assessed.verification.relevant_spans,
+            ):
+                source = sources.get(span.passage_id)
+                if (
+                    source is None
+                    or source.text[span.start : span.end] != span.quote
+                    or span.end > len(source.text)
+                ):
+                    raise ValueError(
+                        "Assessed evidence must align exactly with the saved snapshot"
+                    )
+        return self
+
+
+class ExplanationRequest(Record):
+    mode: Literal["generator_sensitivity", "claim_support_attribution"] = (
+        "generator_sensitivity"
+    )
+    groups: tuple[tuple[Identifier, ...], ...] = Field(min_length=1, max_length=4)
+    claim_id: Identifier | None = None
+
+    @model_validator(mode="after")
+    def distinct_groups(self):
+        ids = [key for group in self.groups for key in group]
+        if any(not group for group in self.groups) or len(ids) != len(set(ids)):
+            raise ValueError("Groups must be nonempty and disjoint")
+        if self.mode == "claim_support_attribution" and not self.claim_id:
+            raise ValueError("Support attribution requires an original claim ID")
+        return self

@@ -9,7 +9,11 @@ from openai import OpenAI
 
 
 class ProviderError(RuntimeError):
-    pass
+    def __init__(self, message, usage=None, kind="provider_error", diagnostics=None):
+        super().__init__(message)
+        self.usage = usage or {}
+        self.kind = kind
+        self.diagnostics = diagnostics or {}
 
 
 CLAIM_SCHEMA = {
